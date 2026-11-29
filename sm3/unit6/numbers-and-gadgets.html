@@ -35,6 +35,9 @@
     .lesson-card { border-left: 5px solid #10b981; }
     .answer { display: none; }
     .answer.show { display: inline; }
+    .numbers-lesson .answer-button { display: inline-block; max-width: 100%; margin: .35rem 0 .35rem .25rem; padding: .5rem .75rem; border: 0; border-radius: .5rem; background: #dcfce7; color: #1f2937; font: inherit; line-height: inherit; text-align: left; text-decoration: none; white-space: normal; vertical-align: middle; cursor: pointer; }
+    .numbers-lesson .answer-button:hover { background: #bbf7d0; }
+    .numbers-lesson .answer-button:focus-visible { outline: 2px solid #047857; outline-offset: 2px; }
   </style>
 </head>
 <body class="numbers-lesson text-gray-800">
@@ -86,37 +89,37 @@
       <p class="mt-2">先自己完成，再点击“显示答案”。</p>
       <h3 class="font-bold mt-5">英译汉 · English to Chinese</h3>
       <ol class="list-decimal pl-6 space-y-2 mt-3">
-        <li>imagine <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：想象</span></button></li>
-        <li>a world with no numbers <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：一个没有数字的世界</span></button></li>
-        <li>no counting <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有计数</span></button></li>
-        <li>no money <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有金钱</span></button></li>
-        <li>no maths <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有数学</span></button></li>
-        <li>important <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：重要的</span></button></li>
-        <li>the numbers we use today <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：我们今天使用的数字</span></button></li>
-        <li>are called <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：被称为</span></button></li>
-        <li>Hindu-Arabic numbers <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：印度-阿拉伯数字</span></button></li>
-        <li>the 12th century <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：12 世纪</span></button></li>
-        <li>professor <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：教授</span></button></li>
-        <li>travels <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：旅行（动词第三人称单数）</span></button></li>
-        <li>easier to use <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：更容易使用</span></button></li>
-        <li>all over the world <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：全世界</span></button></li>
+        <li>imagine <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：想象</span></button></li>
+        <li>a world with no numbers <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：一个没有数字的世界</span></button></li>
+        <li>no counting <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有计数</span></button></li>
+        <li>no money <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有金钱</span></button></li>
+        <li>no maths <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：没有数学</span></button></li>
+        <li>important <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：重要的</span></button></li>
+        <li>the numbers we use today <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：我们今天使用的数字</span></button></li>
+        <li>are called <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：被称为</span></button></li>
+        <li>Hindu-Arabic numbers <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：印度-阿拉伯数字</span></button></li>
+        <li>the 12th century <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：12 世纪</span></button></li>
+        <li>professor <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：教授</span></button></li>
+        <li>travels <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：旅行（动词第三人称单数）</span></button></li>
+        <li>easier to use <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：更容易使用</span></button></li>
+        <li>all over the world <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：全世界</span></button></li>
       </ol>
       <h3 class="font-bold mt-6">汉译英 · Chinese to English</h3>
       <ol class="list-decimal pl-6 space-y-2 mt-3">
-        <li>想象 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：imagine</span></button></li>
-        <li>一个没有数字的世界 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：a world with no numbers</span></button></li>
-        <li>没有计数 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no counting</span></button></li>
-        <li>没有金钱 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no money</span></button></li>
-        <li>没有数学 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no maths</span></button></li>
-        <li>重要的 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：important</span></button></li>
-        <li>我们今天使用的数字 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：the numbers we use today</span></button></li>
-        <li>被称为 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：are called</span></button></li>
-        <li>印度-阿拉伯数字 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：Hindu-Arabic numbers</span></button></li>
-        <li>12 世纪 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：the 12th century</span></button></li>
-        <li>教授 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：professor</span></button></li>
-        <li>旅行（动词第三人称单数） <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：travels</span></button></li>
-        <li>更容易使用 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：easier to use</span></button></li>
-        <li>全世界 <button type="button" class="answer-button text-emerald-700 underline" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：all over the world</span></button></li>
+        <li>想象 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：imagine</span></button></li>
+        <li>一个没有数字的世界 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：a world with no numbers</span></button></li>
+        <li>没有计数 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no counting</span></button></li>
+        <li>没有金钱 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no money</span></button></li>
+        <li>没有数学 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：no maths</span></button></li>
+        <li>重要的 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：important</span></button></li>
+        <li>我们今天使用的数字 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：the numbers we use today</span></button></li>
+        <li>被称为 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：are called</span></button></li>
+        <li>印度-阿拉伯数字 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：Hindu-Arabic numbers</span></button></li>
+        <li>12 世纪 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：the 12th century</span></button></li>
+        <li>教授 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：professor</span></button></li>
+        <li>旅行（动词第三人称单数） <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：travels</span></button></li>
+        <li>更容易使用 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：easier to use</span></button></li>
+        <li>全世界 <button type="button" class="answer-button" data-lesson-action="toggle-answer" aria-expanded="false">显示答案<span class="answer">：all over the world</span></button></li>
       </ol>
     </section>
     <section class="lesson-card bg-white rounded-2xl shadow p-6">
