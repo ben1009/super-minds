@@ -368,6 +368,33 @@ function switchTab(tabName, options = {}) {
 // Navigation
 // ============================================
 
+const SM3_NAV_PAGES = [
+    { key: 'sm3-unit0', path: 'unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers', compactLabel: '🧭 SM3 Unit 0 Explorers' },
+    { key: 'sm3-unit1', path: 'unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects', compactLabel: '📚 SM3 Unit 1 Subjects' },
+    { key: 'sm3-unit1-story', path: 'unit1/story-part.html', label: '📖 Unit 1 Story', compactLabel: '📖 SM3 Unit 1 Story' },
+    { key: 'sm3-unit2', path: 'unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be', compactLabel: '🧺 SM3 Unit 2 There be' },
+    { key: 'sm3-unit2-breakfast', path: 'unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast', compactLabel: '🍳 SM3 Unit 2 Breakfast' },
+    { key: 'sm3-unit3-routines', path: 'unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines', compactLabel: '⏰ SM3 Unit 3 Routines' },
+    { key: 'sm3-unit3-saving-water', path: 'unit3/saving-water.html', label: '💧 Unit 3 Saving Water', compactLabel: '💧 SM3 Unit 3 Saving Water' },
+    { key: 'sm3-unit5-past', path: 'unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were', compactLabel: '🕰️ SM3 Unit 5 Was / Were' },
+    { key: 'sm3-unit5-trap', path: 'unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap', compactLabel: '🦈 SM3 Unit 5 The Trap' },
+    { key: 'sm3-unit6-comparatives', path: 'unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives', compactLabel: '📏 SM3 Unit 6 Comparatives' },
+    { key: 'sm3-unit6-numbers', path: 'unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers', compactLabel: '🔢 SM3 Unit 6 Numbers' }
+];
+
+function buildSm3Menu(relativePrefix) {
+    const pages = SM3_NAV_PAGES.map(function(page) {
+        return { key: page.key, href: relativePrefix + page.path, label: page.label };
+    });
+    return { label: 'SM3', triggerHref: pages[0].href, pages: pages };
+}
+
+function buildSm3CompactLinks(relativePrefix) {
+    return SM3_NAV_PAGES.map(function(page) {
+        return { href: relativePrefix + page.path, label: page.compactLabel };
+    });
+}
+
 const NAV_LINKS = {
     A: {
         home: { href: '../../index.html', label: '首页 Home' },
@@ -397,23 +424,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../../sm3/unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../../sm3/unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../../sm3/unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../../sm3/unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../../sm3/unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../../sm3/unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../../sm3/unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../../sm3/unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../../sm3/unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../../sm3/'),
 
         review: {
             label: '复习 Review',
@@ -454,23 +465,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../../sm3/unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../../sm3/unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../../sm3/unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../../sm3/unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../../sm3/unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../../sm3/unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../../sm3/unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../../sm3/unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../../sm3/unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../../sm3/'),
 
         review: {
             label: '复习 Review',
@@ -511,23 +506,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: 'fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../../sm3/unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../../sm3/unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../../sm3/unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../../sm3/unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../../sm3/unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../../sm3/unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../../sm3/unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../../sm3/unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../../sm3/unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../../sm3/'),
 
         review: {
             label: '复习 Review',
@@ -568,23 +547,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../../sm3/unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../../sm3/unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../../sm3/unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../../sm3/unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../../sm3/unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../../sm3/unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../../sm3/unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../../sm3/unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../../sm3/unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../../sm3/'),
 
         review: {
             label: '复习 Review',
@@ -622,23 +585,7 @@ const NAV_LINKS = {
                 { key: 'baseball-unit9-fairytales', href: '../../unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../../../sm3/unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../../../sm3/unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../../../sm3/unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../../../sm3/unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../../../sm3/unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../../../sm3/unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../../../sm3/unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../../../sm3/unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../../../sm3/unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../../../sm3/'),
 
         review: {
             label: '复习 Review',
@@ -679,23 +626,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../../sm2/unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: 'explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: 'explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../'),
         review: {
             label: '复习 Review',
             triggerHref: '../../sm2/review/review-units-1-3.html',
@@ -735,23 +666,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../../sm2/unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: 'school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: 'story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: '../unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: '../unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../'),
         review: {
             label: '复习 Review',
             triggerHref: '../../sm2/review/review-units-1-3.html',
@@ -791,23 +706,7 @@ const NAV_LINKS = {
                 { key: 'unit9-fairytales', href: '../../sm2/unit9/fairy-tales-reading.html', label: '🏰 Fairy Tales 童话' }
             ]
         },
-        sm3: {
-            label: 'SM3',
-            triggerHref: '../unit0/explorers-be-good-at.html',
-            pages: [
-                { key: 'sm3-unit0', href: '../unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-                { key: 'sm3-unit1', href: '../unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-                { key: 'sm3-unit1-story', href: '../unit1/story-part.html', label: '📖 Unit 1 Story' },
-                { key: 'sm3-unit2', href: 'there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-                { key: 'sm3-unit2-breakfast', href: 'breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-                { key: 'sm3-unit3-routines', href: '../unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-                { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-                { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-                { key: 'sm3-unit6-comparatives', href: '../unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-                { key: 'sm3-unit6-numbers', href: '../unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-                { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-            ]
-        },
+        sm3: buildSm3Menu('../'),
         review: {
             label: '复习 Review',
             triggerHref: '../../sm2/review/review-units-1-3.html',
@@ -832,11 +731,7 @@ const NAV_LINKS = {
                 { href: '../../review/review-unit-4.html', label: '🍎 复习 4' },
                 { href: '../../review/review-unit-5.html', label: '🛏️ 复习 5' },
                 { href: '../../review/review-unit-5-lecture2.html', label: '❓ Unit 5 第二讲' },
-                { href: '../../../sm3/unit1/story-part.html', label: '📖 SM3 Unit 1 Story' },
-                { href: '../../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 SM3 Unit 2 There be' },
-                { href: '../../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 SM3 Unit 2 Breakfast' },
-                { href: '../../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ SM3 Unit 3 Routines' },
-                { href: '../../../sm3/unit3/saving-water.html', label: '💧 SM3 Unit 3 Saving Water' }
+                ...buildSm3CompactLinks('../../../sm3/')
             ],
             activeLabel: '⚾ Unit 7',
             separators: [0, 1, 2, 3, 4, 5, 8]
@@ -853,11 +748,7 @@ const NAV_LINKS = {
                 { href: '../../review/review-unit-4.html', label: '🍎 复习 4' },
                 { href: '../../review/review-unit-5.html', label: '🛏️ 复习 5' },
                 { href: '../../review/review-unit-5-lecture2.html', label: '❓ Unit 5 第二讲' },
-                { href: '../../../sm3/unit1/story-part.html', label: '📖 SM3 Unit 1 Story' },
-                { href: '../../../sm3/unit2/there-is-there-are-picnic.html', label: '🧺 SM3 Unit 2 There be' },
-                { href: '../../../sm3/unit2/breakfast-foods-simple-present.html', label: '🍳 SM3 Unit 2 Breakfast' },
-                { href: '../../../sm3/unit3/daily-routines-frequency-adverbs.html', label: '⏰ SM3 Unit 3 Routines' },
-                { href: '../../../sm3/unit3/saving-water.html', label: '💧 SM3 Unit 3 Saving Water' }
+                ...buildSm3CompactLinks('../../../sm3/')
             ],
             activeLabel: '📚 课后作业',
             separators: [0, 1, 2, 3, 4, 5, 8]
@@ -867,62 +758,17 @@ const NAV_LINKS = {
 
 NAV_LINKS.B_sm3_unit3 = {
     ...NAV_LINKS.B_sm3_unit2,
-    sm3: {
-        ...NAV_LINKS.B_sm3_unit2.sm3,
-        pages: [
-            { key: 'sm3-unit0', href: '../unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-            { key: 'sm3-unit1', href: '../unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-            { key: 'sm3-unit1-story', href: '../unit1/story-part.html', label: '📖 Unit 1 Story' },
-            { key: 'sm3-unit2', href: '../unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-            { key: 'sm3-unit2-breakfast', href: '../unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-            { key: 'sm3-unit3-routines', href: 'daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-            { key: 'sm3-unit3-saving-water', href: 'saving-water.html', label: '💧 Unit 3 Saving Water' },
-            { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-            { key: 'sm3-unit6-comparatives', href: '../unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-            { key: 'sm3-unit6-numbers', href: '../unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-            { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-        ]
-    }
+    sm3: buildSm3Menu('../')
 };
 
 NAV_LINKS.B_sm3_unit5 = {
     ...NAV_LINKS.B_sm3_unit3,
-    sm3: {
-        ...NAV_LINKS.B_sm3_unit3.sm3,
-        pages: [
-            { key: 'sm3-unit0', href: '../unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-            { key: 'sm3-unit1', href: '../unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-            { key: 'sm3-unit1-story', href: '../unit1/story-part.html', label: '📖 Unit 1 Story' },
-            { key: 'sm3-unit2', href: '../unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 There be' },
-            { key: 'sm3-unit2-breakfast', href: '../unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-            { key: 'sm3-unit3-routines', href: '../unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-            { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-            { key: 'sm3-unit5-past', href: 'past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-            { key: 'sm3-unit6-comparatives', href: '../unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-            { key: 'sm3-unit6-numbers', href: '../unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' },
-            { key: 'sm3-unit5-trap', href: 'the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' }
-        ]
-    }
+    sm3: buildSm3Menu('../')
 };
 
 NAV_LINKS.B_sm3_unit6 = {
     ...NAV_LINKS.B_sm3_unit5,
-    sm3: {
-        ...NAV_LINKS.B_sm3_unit5.sm3,
-        pages: [
-            { key: 'sm3-unit0', href: '../unit0/explorers-be-good-at.html', label: '🧭 Unit 0 Explorers' },
-            { key: 'sm3-unit1', href: '../unit1/school-subjects-like-doing.html', label: '📚 Unit 1 Subjects' },
-            { key: 'sm3-unit1-story', href: '../unit1/story-part.html', label: '📖 Unit 1 Story' },
-            { key: 'sm3-unit2', href: '../unit2/there-is-there-are-picnic.html', label: '🧺 Unit 2 Picnic' },
-            { key: 'sm3-unit2-breakfast', href: '../unit2/breakfast-foods-simple-present.html', label: '🍳 Unit 2 Breakfast' },
-            { key: 'sm3-unit3-routines', href: '../unit3/daily-routines-frequency-adverbs.html', label: '⏰ Unit 3 Routines' },
-            { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
-            { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
-            { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' },
-            { key: 'sm3-unit6-comparatives', href: 'comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
-            { key: 'sm3-unit6-numbers', href: 'numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers' }
-        ]
-    }
+    sm3: buildSm3Menu('../')
 };
 
 function getUnitFromActive(active) {

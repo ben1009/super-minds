@@ -503,7 +503,7 @@ jobs:
             await page.locator('#sm3-course-list > summary').click();
             await page.locator('a[href="sm3/unit6/comparatives-superlatives.html"]').click();
             await expect(page.locator('#site-nav')).toBeVisible();
-            await expect(page.locator('#site-nav a[href="comparatives-superlatives.html"]')).toHaveCount(2);
+            await expect(page.locator('#site-nav a[href$="comparatives-superlatives.html"]')).toHaveCount(2);
 
             const hrefs = await page.locator('#site-nav a[href]').evaluateAll(anchors =>
               [...new Set(anchors.map(anchor => anchor.href).filter(href => !href.endsWith('#')))]
@@ -677,6 +677,50 @@ jobs:
               await expect(page).toHaveURL(lessonUrl);
             });
           }
+
+          for (const source of [
+            'sm2/baseball/unit7/baseball-present-continuous-course.html',
+            'sm2/baseball/unit7/baseball-present-continuous-homework.html',
+          ]) {
+            test(`Pattern C desktop and mobile navigation reaches Numbers from ${source}`, async ({ page }) => {
+              const href = '../../../sm3/unit6/numbers-and-gadgets.html';
+              await page.setViewportSize({ width: 1280, height: 720 });
+              await page.goto('http://localhost:8000/' + source);
+              const links = page.locator('#site-nav a[href="' + href + '"]');
+              await expect(links).toHaveCount(2);
+              await expect(links.nth(0)).toBeVisible();
+              await links.nth(0).click();
+              await expect(page).toHaveURL(lessonUrl);
+
+              await page.setViewportSize({ width: 375, height: 667 });
+              await page.goto('http://localhost:8000/' + source);
+              const mobileLinks = page.locator('#site-nav a[href="' + href + '"]');
+              await expect(mobileLinks).toHaveCount(2);
+              await page.locator('#site-nav button[data-action="toggle-mobile-menu"]').click();
+              await expect(mobileLinks.nth(1)).toBeVisible();
+              await mobileLinks.nth(1).click();
+              await expect(page).toHaveURL(lessonUrl);
+            });
+          }
+
+          test('lesson layout and table scrolling survive a Tailwind CDN outage', async ({ page }) => {
+            await page.route('https://cdn.tailwindcss.com', route => route.abort());
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(lessonUrl);
+
+            const main = page.locator('#main-content');
+            const card = page.locator('.lesson-card').first();
+            const grid = page.locator('.ordinal-grid');
+            const tableWrap = page.locator('.overflow-x-auto').first();
+            await expect(main).toBeVisible();
+            await expect(card).toBeVisible();
+            await expect(grid).toHaveCSS('display', 'grid');
+            expect(await card.evaluate(element => element.getBoundingClientRect().width)).toBeLessThanOrEqual(375);
+            expect(await tableWrap.evaluate(element => element.scrollWidth)).toBeGreaterThan(
+              await tableWrap.evaluate(element => element.clientWidth)
+            );
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+          });
 
           test('all answers reveal and hide with click and keyboard independently of navigation', async ({ page }) => {
             const errors = [];
