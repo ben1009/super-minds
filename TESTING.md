@@ -217,6 +217,12 @@ Open http://localhost:8000 in the browser.
 - [ ] Lesson controls do not change the mobile menu state
 - [ ] Links from Unit 6 back to SM2 and other SM3 units reach the intended lessons
 
+#### Unit 6 Numbers and Gadgets
+
+- [ ] `http://localhost:8000/sm3/unit6/numbers-and-gadgets.html` loads with shared navigation
+- [ ] All 14 English-to-Chinese and 14 Chinese-to-English answers reveal and hide correctly
+- [ ] Unit 6 dropdown and homepage link open the lesson
+
 ## Regression Matrix
 
 | Feature | Expected Current Behavior |

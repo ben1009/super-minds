@@ -909,7 +909,8 @@ NAV_LINKS.B_sm3_unit6 = {
             { key: 'sm3-unit3-saving-water', href: '../unit3/saving-water.html', label: '💧 Unit 3 Saving Water' },
             { key: 'sm3-unit5-past', href: '../unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were' },
             { key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap' },
-            { key: 'sm3-unit6-comparatives', href: 'comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' }
+            { key: 'sm3-unit6-comparatives', href: 'comparatives-superlatives.html', label: '📏 Unit 6 Comparatives' },
+            { key: 'sm3-unit6-numbers', href: 'numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers and Gadgets' }
         ]
     }
 };

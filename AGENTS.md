@@ -88,6 +88,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 | `sm3/unit5/past-was-were.html` | SM3 Unit 5 Lesson 2 was/were、there was/there were 与厨房故事，基于新增 PDF |
 | `sm3/unit5/the-trap-vocabulary.html` | SM3 Unit 5 The Trap 词汇、语言点与句子练习，基于新增 PDF |
 | `sm3/unit6/comparatives-superlatives.html` | SM3 Unit 6 比较级/最高级、家庭照片与 Friendly Farm 漫画、例句与练习，基于新增 PDF |
+| `sm3/unit6/numbers-and-gadgets.html` | SM3 Unit 6 数字词汇、Hindu-Arabic numbers、序数词与 Gadgets 作业，基于新增 PDF |
 
 ## Shared Architecture
 
@@ -242,6 +243,18 @@ Required content:
 - Preserve the supplied first image's cropped left edge and identify the incomplete source line without inventing dialogue.
 - Story adjective forms such as `curlier`, `thinner`, `nicer`, `angriest`, and `naughtiest`.
 - The 50 comparison examples, 15 source cloze questions, and 50-question comparative worksheet.
+
+Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate.
+
+`sm3/unit6/numbers-and-gadgets.html` is based on `Superminds 3 unit 6-3.pdf`.
+
+Required content:
+
+- The PDF vocabulary list, including `imagine`, number phrases, `are called`, `professor`, `travels`, and `easier to use`.
+- Grammar notes for third-person singular `travels`, comparative adjective + infinitive, `When`, and passive `are called`.
+- Ordinal numbers from `the first` through `the tenth`.
+- All 14 English-to-Chinese and 14 Chinese-to-English vocabulary prompts with answer reveals.
+- Homework directions for Student's Book pages 78 and 81 and Grammar Book Unit 6.
 
 Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate.
 

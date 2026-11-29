@@ -17,6 +17,7 @@ SM3_U3_ROUTINES = ROOT / 'sm3' / 'unit3' / 'daily-routines-frequency-adverbs.htm
 SM3_U3_WATER = ROOT / 'sm3' / 'unit3' / 'saving-water.html'
 SM3_U5_PAST = ROOT / 'sm3' / 'unit5' / 'past-was-were.html'
 SM3_U6_COMPARATIVES = ROOT / 'sm3' / 'unit6' / 'comparatives-superlatives.html'
+SM3_U6_NUMBERS = ROOT / 'sm3' / 'unit6' / 'numbers-and-gadgets.html'
 SM3_U5_TRAP = ROOT / 'sm3' / 'unit5' / 'the-trap-vocabulary.html'
 
 # SM2 sample pages for cross-ref checks
@@ -898,6 +899,7 @@ class TestSM3Unit6Comparatives(unittest.TestCase):
         self.assertEqual(worksheet.count('<li '), 50)
         self.assertEqual(cloze.count('class="reading-card'), 15)
 
+
     def test_lesson_appears_in_shared_navigation_and_homepage(self):
         self.assertIn("active:'sm3-unit6-comparatives'", self.html)
         self.assertEqual(self.js.count("key: 'sm3-unit6-comparatives'"),
@@ -921,7 +923,39 @@ class TestSM3Unit6Comparatives(unittest.TestCase):
         self.assertIn('We must all be nicer to everyone.', self.html)
         self.assertIn('the longest tail.', self.html)
         self.assertIn('the naughtiest animal in this barn!', self.html)
-        self.assertIn('一处台词被裁切', self.html)
+        self.assertIn('原图第 3 格左侧的气泡文字被裁切', self.html)
+
+
+class TestSM3Unit6NumbersAndGadgets(unittest.TestCase):
+    """Verify the Unit 6 vocabulary lesson, PDF content, and course links."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read(SM3_U6_NUMBERS)
+        cls.js = read(COMMON_JS)
+        cls.index = read(INDEX_HTML)
+
+    def test_pdf_vocabulary_and_grammar_are_present(self):
+        for phrase in ('imagine', 'a world with no numbers', 'no counting', 'no money',
+                       'no maths', 'important', 'the numbers we use today', 'are called',
+                       'Hindu-Arabic numbers', 'the 12th century', 'professor', 'travels',
+                       'soon', 'easier to use', 'all over the world'):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.html)
+        self.assertIn('When I came back, my mom cooked a lot of delicious food for me.', self.html)
+        self.assertIn('Math is easier to learn than physics.', self.html)
+        self.assertIn('the tenth', self.html)
+
+    def test_translation_practice_covers_all_pdf_items(self):
+        practice = self.html.split('4. Vocabulary practice', 1)[1].split('5. Homework', 1)[0]
+        self.assertEqual(practice.count('<li>'), 28)
+        self.assertIn('aria-expanded="false"', practice)
+        self.assertIn('data-lesson-action="toggle-answer"', practice)
+
+    def test_page_is_linked_from_unit6_navigation_and_homepage(self):
+        self.assertIn("active:'sm3-unit6-numbers'", self.html)
+        self.assertIn("key: 'sm3-unit6-numbers', href: 'numbers-and-gadgets.html'", self.js)
+        self.assertIn('sm3/unit6/numbers-and-gadgets.html', self.index)
 
 
 class TestSM3Unit1Cloze(unittest.TestCase):
@@ -1222,6 +1256,7 @@ class TestIndexPage(unittest.TestCase):
                 )),
                 ('sm3-unit-6-heading', (
                     'sm3/unit6/comparatives-superlatives.html',
+                    'sm3/unit6/numbers-and-gadgets.html',
                 )),
             )),
         )
