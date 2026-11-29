@@ -104,6 +104,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 `js/common.js` owns shared behavior:
 
 - `renderNav(config)` renders shared nav when `window.NAV_CONFIG` and `<nav id="site-nav"></nav>` are present.
+- `SM3_NAV_PAGES` defines the shared SM3 destinations; each navigation context supplies its relative path prefix.
 - `toggleMobileMenu()` opens/closes the generated mobile menu.
 - `buildNavPatternA()` and `buildNavPatternB()` generate desktop dropdown nav and compact mobile nav.
 - Mobile nav uses native `<details>` sections for `SM2` and `SM3`; the active course family is open by default.
@@ -116,7 +117,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 
 - Pattern A: SM2 Unit 7 pages with blue styling.
 - Pattern B: SM2 Unit 8/9 and SM3 pages with green/baseball-themed styling.
-- Pattern C: Baseball Unit 7 flat navigation.
+- Pattern C: Baseball Unit 7 shortcuts with a grouped desktop SM3 dropdown and a mobile menu that scrolls within the viewport.
 - Pattern D: Baseball Unit 8 generated page.
 
 When adding a page, prefer `window.NAV_CONFIG` plus `<nav id="site-nav"></nav>` instead of copying nav HTML.

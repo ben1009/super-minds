@@ -391,7 +391,7 @@ function buildSm3Menu(relativePrefix) {
 
 function buildSm3CompactLinks(relativePrefix) {
     return SM3_NAV_PAGES.map(function(page) {
-        return { href: relativePrefix + page.path, label: page.compactLabel };
+        return { key: page.key, href: relativePrefix + page.path, label: page.compactLabel };
     });
 }
 
@@ -1064,22 +1064,38 @@ function buildNavPatternB(active, brandIcon) {
 function buildNavPatternC(active) {
     const config = NAV_LINKS.C[active];
     if (!config) return '';
-    
-    const desktopLinks = config.links.map(function(link, index) {
+
+    const sm3Links = config.links.filter(function(link) { return link.key && link.key.startsWith('sm3-'); });
+    const shortcutLinks = config.links.filter(function(link) { return !link.key || !link.key.startsWith('sm3-'); });
+    const desktopLinks = shortcutLinks.map(function(link, index) {
         var sep = config.separators.indexOf(index) !== -1 ? '\n                    <span>|</span>' : '';
         return '<a href="' + link.href + '" class="hover:text-yellow-400 transition-colors">' + link.label + '</a>' + sep;
     }).join('\n                    ');
-    
+
+    let previousUnit = '';
+    const desktopSm3Links = sm3Links.map(function(link) {
+        const unit = link.key.match(/^sm3-unit(\d+)/)[1];
+        const heading = unit !== previousUnit ? '<div class="px-3 pt-2 pb-1 text-xs font-bold text-white/70">Unit ' + unit + '</div>' : '';
+        previousUnit = unit;
+        return heading + '<a href="' + link.href + '" class="block px-3 py-2 hover:bg-red-700 hover:text-yellow-400 focus:bg-red-700">' + link.label + '</a>';
+    }).join('\n');
+
     const mobileLinks = config.links.map(function(link) {
         return '<a href="' + link.href + '" class="hover:text-yellow-400 transition-colors py-1">' + link.label + '</a>';
     }).join('\n                    ');
     
     return '<nav id="site-nav" class="bg-red-800 text-white py-4 sticky top-0 z-50 shadow-lg">\n' +
         '        <div class="max-w-6xl mx-auto px-4">\n' +
-        '            <div class="flex justify-between items-center">\n' +
-        '                <a href="' + config.home.href + '" class="text-xl font-bold baseball-font">' + config.home.label + '</a>\n' +
-        '                <div class="hidden md:flex gap-4 text-sm items-center">\n' +
+        '            <div class="flex justify-between items-center gap-4">\n' +
+        '                <a href="' + config.home.href + '" class="text-xl font-bold baseball-font shrink-0">' + config.home.label + '</a>\n' +
+        '                <div class="hidden md:flex flex-1 flex-wrap justify-end gap-x-4 gap-y-2 text-sm items-center min-w-0">\n' +
         '                    ' + desktopLinks + '\n' +
+        '                    <div class="relative group">\n' +
+        '                        <a href="' + sm3Links[0].href + '" class="hover:text-yellow-400" aria-haspopup="true">SM3 <span aria-hidden="true">▾</span></a>\n' +
+        '                        <div class="absolute right-0 top-full min-w-72 max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain bg-red-900 rounded-lg shadow-lg py-2 hidden group-hover:block group-focus-within:block z-50">\n' +
+        '                            ' + desktopSm3Links + '\n' +
+        '                        </div>\n' +
+        '                    </div>\n' +
         '                    <span>|</span>\n' +
         '                    <span class="text-yellow-400">' + config.activeLabel + '</span>\n' +
         '                </div>\n' +
@@ -1087,7 +1103,7 @@ function buildNavPatternC(active) {
         '                    ☰\n' +
         '                </button>\n' +
         '            </div>\n' +
-        '            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-2 border-t border-red-700 pt-2">\n' +
+        '            <div id="mobileMenu" class="hidden md:hidden max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain mt-4 pb-2 border-t border-red-700 pt-2">\n' +
         '                <div class="flex flex-col space-y-2 text-sm">\n' +
         '                    ' + mobileLinks + '\n' +
         '                    <span class="text-yellow-400 py-1 border-l-4 border-yellow-400 pl-2">' + config.activeLabel + '</span>\n' +

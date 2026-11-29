@@ -222,10 +222,13 @@ Open http://localhost:8000 in the browser.
 - [ ] `http://localhost:8000/sm3/unit6/numbers-and-gadgets.html` loads with shared navigation
 - [ ] All 14 English-to-Chinese and 14 Chinese-to-English answers reveal and hide correctly
 - [ ] Each answer toggles by click, Enter, and Space, updates its label and `aria-expanded`, and leaves other answers and the mobile menu unchanged
-- [ ] Unit 6 dropdown links open the lesson from SM2, SM3, review, and baseball Unit 8 pages on desktop and mobile
+- [ ] Unit 6 links open the lesson from SM2, SM3, review, and baseball Unit 7/8 pages on desktop and mobile
+- [ ] Baseball Unit 7 desktop navigation fits at 768, 1024, and 1280 pixels; its SM3 dropdown opens with hover and keyboard focus, and Numbers stays reachable
+- [ ] Baseball Unit 7 mobile navigation fits short screens and scrolls internally to reach Numbers
+- [ ] Numbers lesson cards, ordinal grid, and table scrolling remain usable when the Tailwind CDN fails
 - [ ] SM3 homepage summary count matches the 11 lesson cards
 
-The browser workflow checks all 11 shared SM3 navigation contexts and the Numbers answer controls. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
+The browser workflow checks the 11 shared dropdown contexts, both baseball Unit 7 menus, the Numbers answer controls, and the layout fallback. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
 
 ## Regression Matrix
 
