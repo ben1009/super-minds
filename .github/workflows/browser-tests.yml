@@ -626,6 +626,101 @@ jobs:
         });
 
         // ============================================
+        // SM3 Unit 6 Numbers Tests
+        // ============================================
+        test.describe('SM3 Unit 6 Numbers', () => {
+          const lessonPath = 'sm3/unit6/numbers-and-gadgets.html';
+          const lessonUrl = 'http://localhost:8000/' + lessonPath;
+
+          test('homepage count and card reach the numbers lesson', async ({ page }) => {
+            await page.goto('http://localhost:8000/');
+            const group = page.locator('#sm3-course-list');
+            const cards = group.locator('a[href]');
+            await expect(group.locator('summary')).toContainText(`${await cards.count()} 项`);
+            await group.locator('summary').click();
+            await group.locator(`a[href="${lessonPath}"]`).click();
+            await expect(page).toHaveURL(lessonUrl);
+            await expect(page).toHaveTitle('Super Minds 3 · Unit 6 Numbers');
+          });
+
+          for (const source of [
+            'sm2/unit7/present-continuous-course.html',
+            'sm2/unit8/gerunds-ball-sports.html',
+            'sm2/unit9/holiday-plans-grammar-review.html',
+            'sm2/review/review-units-1-3.html',
+            'sm2/baseball/unit8/baseball-gerunds-ball-sports.html',
+            'sm3/unit0/explorers-be-good-at.html',
+            'sm3/unit1/school-subjects-like-doing.html',
+            'sm3/unit2/there-is-there-are-picnic.html',
+            'sm3/unit3/daily-routines-frequency-adverbs.html',
+            'sm3/unit5/past-was-were.html',
+            'sm3/unit6/comparatives-superlatives.html',
+          ]) {
+            test(`desktop and mobile dropdowns reach Numbers from ${source}`, async ({ page }) => {
+              await page.setViewportSize({ width: 1280, height: 720 });
+              await page.goto('http://localhost:8000/' + source);
+              const links = page.locator('#site-nav a[href$="numbers-and-gadgets.html"]');
+              await expect(links).toHaveCount(2);
+              for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
+                expect(href).toBe(lessonUrl);
+              }
+              await page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' }).hover();
+              await links.first().click();
+              await expect(page).toHaveURL(lessonUrl);
+
+              await page.setViewportSize({ width: 375, height: 667 });
+              await page.goto('http://localhost:8000/' + source);
+              await page.locator('#site-nav button[data-action="toggle-mobile-menu"]').click();
+              const section = page.locator('#mobileMenu details').filter({ has: page.locator('summary', { hasText: 'SM3' }) });
+              if (!(await section.evaluate(element => element.open))) await section.locator('summary').click();
+              await section.locator('a[href$="numbers-and-gadgets.html"]').click();
+              await expect(page).toHaveURL(lessonUrl);
+            });
+          }
+
+          test('all answers reveal and hide with click and keyboard independently of navigation', async ({ page }) => {
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(lessonUrl);
+            const menu = page.locator('#mobileMenu');
+            const menuButton = page.locator('#site-nav button[data-action="toggle-mobile-menu"]');
+            await menuButton.click();
+            await expect(menu).not.toHaveClass(/(^|\s)hidden(\s|$)/);
+            await menuButton.click();
+
+            const controls = page.locator('[data-lesson-action="toggle-answer"]');
+            await expect(controls).toHaveCount(28);
+            for (const button of await controls.all()) {
+              const answer = button.locator('.answer');
+              await expect(answer).toBeHidden();
+              await expect(button).toHaveAttribute('aria-expanded', 'false');
+              await expect(button).toHaveText('显示答案', { useInnerText: true });
+              await button.click();
+              await expect(answer).toBeVisible();
+              await expect(button).toHaveAttribute('aria-expanded', 'true');
+              await expect(button).toContainText('隐藏答案');
+              await button.press('Enter');
+              await expect(answer).toBeHidden();
+              await expect(button).toHaveAttribute('aria-expanded', 'false');
+              await expect(button).toHaveText('显示答案', { useInnerText: true });
+              await button.press('Space');
+              await expect(answer).toBeVisible();
+              await expect(button).toHaveAttribute('aria-expanded', 'true');
+              await button.click();
+              await expect(answer).toBeHidden();
+            }
+            await controls.nth(0).click();
+            await controls.nth(1).click();
+            await controls.nth(1).click();
+            await expect(controls.nth(0).locator('.answer')).toBeVisible();
+            await expect(controls.nth(1).locator('.answer')).toBeHidden();
+            await expect(menu).toHaveClass(/(^|\s)hidden(\s|$)/);
+            expect(errors).toEqual([]);
+          });
+        });
+
+        // ============================================
         // SM3 Saving Water Tests
         // ============================================
         test.describe('SM3 Saving Water', () => {

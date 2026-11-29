@@ -217,11 +217,15 @@ Open http://localhost:8000 in the browser.
 - [ ] Lesson controls do not change the mobile menu state
 - [ ] Links from Unit 6 back to SM2 and other SM3 units reach the intended lessons
 
-#### Unit 6 Numbers and Gadgets
+#### Unit 6 Numbers
 
 - [ ] `http://localhost:8000/sm3/unit6/numbers-and-gadgets.html` loads with shared navigation
 - [ ] All 14 English-to-Chinese and 14 Chinese-to-English answers reveal and hide correctly
-- [ ] Unit 6 dropdown and homepage link open the lesson
+- [ ] Each answer toggles by click, Enter, and Space, updates its label and `aria-expanded`, and leaves other answers and the mobile menu unchanged
+- [ ] Unit 6 dropdown links open the lesson from SM2, SM3, review, and baseball Unit 8 pages on desktop and mobile
+- [ ] SM3 homepage summary count matches the 11 lesson cards
+
+The browser workflow checks all 11 shared SM3 navigation contexts and the Numbers answer controls. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
 
 ## Regression Matrix
 

@@ -3,6 +3,7 @@
 
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,6 +31,39 @@ SM2_BASEBALL_U8 = ROOT / 'sm2' / 'baseball' / 'unit8' / 'baseball-gerunds-ball-s
 
 def read(path):
     return path.read_text(encoding='utf-8')
+
+
+class PracticeParser(HTMLParser):
+    """Read translation prompts and answers separately from their button labels."""
+
+    def __init__(self):
+        super().__init__()
+        self.items = []
+        self.in_item = self.in_button = self.in_answer = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'li':
+            self.in_item = True
+            self.prompt, self.answer = [], []
+        elif tag == 'button':
+            self.in_button = True
+        elif tag == 'span' and 'answer' in dict(attrs).get('class', '').split():
+            self.in_answer = True
+
+    def handle_endtag(self, tag):
+        if tag == 'li':
+            self.items.append((''.join(self.prompt).strip(), ''.join(self.answer).lstrip('：')))
+            self.in_item = False
+        elif tag == 'button':
+            self.in_button = False
+        elif tag == 'span':
+            self.in_answer = False
+
+    def handle_data(self, data):
+        if self.in_item and self.in_answer:
+            self.answer.append(data)
+        elif self.in_item and not self.in_button:
+            self.prompt.append(data)
 
 
 # ============================================================
@@ -948,14 +982,31 @@ class TestSM3Unit6NumbersAndGadgets(unittest.TestCase):
 
     def test_translation_practice_covers_all_pdf_items(self):
         practice = self.html.split('4. Vocabulary practice', 1)[1].split('5. Homework', 1)[0]
-        self.assertEqual(practice.count('<li>'), 28)
-        self.assertIn('aria-expanded="false"', practice)
-        self.assertIn('data-lesson-action="toggle-answer"', practice)
+        pairs = [
+            ('imagine', '想象'),
+            ('a world with no numbers', '一个没有数字的世界'),
+            ('no counting', '没有计数'),
+            ('no money', '没有金钱'),
+            ('no maths', '没有数学'),
+            ('important', '重要的'),
+            ('the numbers we use today', '我们今天使用的数字'),
+            ('are called', '被称为'),
+            ('Hindu-Arabic numbers', '印度-阿拉伯数字'),
+            ('the 12th century', '12 世纪'),
+            ('professor', '教授'),
+            ('travels', '旅行（动词第三人称单数）'),
+            ('easier to use', '更容易使用'),
+            ('all over the world', '全世界'),
+        ]
+        parser = PracticeParser()
+        parser.feed(practice)
+        self.assertEqual(parser.items, pairs + [(zh, en) for en, zh in pairs])
 
     def test_page_is_linked_from_unit6_navigation_and_homepage(self):
         self.assertIn("active:'sm3-unit6-numbers'", self.html)
         self.assertIn("key: 'sm3-unit6-numbers', href: 'numbers-and-gadgets.html'", self.js)
-        self.assertIn('sm3/unit6/numbers-and-gadgets.html', self.index)
+        hrefs = re.findall(r'\bhref="([^"]+)"', self.index)
+        self.assertEqual(hrefs.count('sm3/unit6/numbers-and-gadgets.html'), 1)
 
 
 class TestSM3Unit1Cloze(unittest.TestCase):
@@ -1196,8 +1247,12 @@ class TestIndexPage(unittest.TestCase):
         """Check the homepage groups course cards under SM2 and SM3."""
         self.assertIn('<details id="sm2-course-list"', self.html)
         self.assertIn('<details id="sm3-course-list"', self.html)
-        self.assertIn('12 项', self.html)
-        self.assertIn('10 项', self.html)
+        for course in ('sm2', 'sm3'):
+            group = self.html.split(f'<details id="{course}-course-list"', 1)[1].split('</details>', 1)[0]
+            summary = group.split('</summary>', 1)[0]
+            badge_count = int(re.search(r'>(\d+) 项</span>', summary).group(1))
+            lesson_links = re.findall(r'\bhref="([^"]+)"', group)
+            self.assertEqual(badge_count, len(lesson_links), f'{course} summary count must match its cards')
         self.assertNotIn('快速链接', self.html)
 
         for href in (

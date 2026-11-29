@@ -248,6 +248,8 @@ Lesson controls use `data-lesson-action`, keeping shared navigation's `data-acti
 
 `sm3/unit6/numbers-and-gadgets.html` is based on `Superminds 3 unit 6-3.pdf`.
 
+The displayed lesson title is Numbers / 数字词汇. The PDF mentions Gadgets only as the Student's Book page 81 writing assignment.
+
 Required content:
 
 - The PDF vocabulary list, including `imagine`, number phrases, `are called`, `professor`, `travels`, and `easier to use`.
