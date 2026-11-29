@@ -88,6 +88,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 | `sm3/unit5/past-was-were.html` | SM3 Unit 5 Lesson 2 was/were、there was/there were 与厨房故事，基于新增 PDF |
 | `sm3/unit5/the-trap-vocabulary.html` | SM3 Unit 5 The Trap 词汇、语言点与句子练习，基于新增 PDF |
 | `sm3/unit6/comparatives-superlatives.html` | SM3 Unit 6 比较级/最高级、家庭照片与 Friendly Farm 漫画、例句与练习，基于新增 PDF |
+| `sm3/unit6/numbers-and-gadgets.html` | SM3 Unit 6 数字词汇、Hindu-Arabic numbers、序数词与 Gadgets 作业，基于新增 PDF |
 
 ## Shared Architecture
 
@@ -103,6 +104,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 `js/common.js` owns shared behavior:
 
 - `renderNav(config)` renders shared nav when `window.NAV_CONFIG` and `<nav id="site-nav"></nav>` are present.
+- `SM3_NAV_PAGES` defines the shared SM3 destinations; each navigation context supplies its relative path prefix.
 - `toggleMobileMenu()` opens/closes the generated mobile menu.
 - `buildNavPatternA()` and `buildNavPatternB()` generate desktop dropdown nav and compact mobile nav.
 - Mobile nav uses native `<details>` sections for `SM2` and `SM3`; the active course family is open by default.
@@ -115,7 +117,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 
 - Pattern A: SM2 Unit 7 pages with blue styling.
 - Pattern B: SM2 Unit 8/9 and SM3 pages with green/baseball-themed styling.
-- Pattern C: Baseball Unit 7 flat navigation.
+- Pattern C: Baseball Unit 7 shortcuts with a grouped desktop SM3 dropdown and a mobile menu that scrolls within the viewport.
 - Pattern D: Baseball Unit 8 generated page.
 
 When adding a page, prefer `window.NAV_CONFIG` plus `<nav id="site-nav"></nav>` instead of copying nav HTML.
@@ -242,6 +244,20 @@ Required content:
 - Preserve the supplied first image's cropped left edge and identify the incomplete source line without inventing dialogue.
 - Story adjective forms such as `curlier`, `thinner`, `nicer`, `angriest`, and `naughtiest`.
 - The 50 comparison examples, 15 source cloze questions, and 50-question comparative worksheet.
+
+Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate.
+
+`sm3/unit6/numbers-and-gadgets.html` is based on `Superminds 3 unit 6-3.pdf`.
+
+The displayed lesson title is Numbers / 数字词汇. The PDF mentions Gadgets only as the Student's Book page 81 writing assignment.
+
+Required content:
+
+- The PDF vocabulary list, including `imagine`, number phrases, `are called`, `professor`, `travels`, and `easier to use`.
+- Grammar notes for third-person singular `travels`, comparative adjective + infinitive, `When`, and passive `are called`.
+- Ordinal numbers from `the first` through `the tenth`.
+- All 14 English-to-Chinese and 14 Chinese-to-English vocabulary prompts with answer reveals.
+- Homework directions for Student's Book pages 78 and 81 and Grammar Book Unit 6.
 
 Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate.
 

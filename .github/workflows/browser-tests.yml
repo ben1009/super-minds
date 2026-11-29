@@ -503,7 +503,7 @@ jobs:
             await page.locator('#sm3-course-list > summary').click();
             await page.locator('a[href="sm3/unit6/comparatives-superlatives.html"]').click();
             await expect(page.locator('#site-nav')).toBeVisible();
-            await expect(page.locator('#site-nav a[href="comparatives-superlatives.html"]')).toHaveCount(2);
+            await expect(page.locator('#site-nav a[href$="comparatives-superlatives.html"]')).toHaveCount(2);
 
             const hrefs = await page.locator('#site-nav a[href]').evaluateAll(anchors =>
               [...new Set(anchors.map(anchor => anchor.href).filter(href => !href.endsWith('#')))]
@@ -622,6 +622,165 @@ jobs:
             await expect(cards.first().locator('.quiz-answer-box')).not.toHaveClass(/show/);
             await expect(page.locator('#comparison-cloze .quiz-answer-box.show')).toHaveCount(14);
             await expect(menu).toHaveClass(/(^|\s)hidden(\s|$)/);
+          });
+        });
+
+        // ============================================
+        // SM3 Unit 6 Numbers Tests
+        // ============================================
+        test.describe('SM3 Unit 6 Numbers', () => {
+          const lessonPath = 'sm3/unit6/numbers-and-gadgets.html';
+          const lessonUrl = 'http://localhost:8000/' + lessonPath;
+
+          test('homepage count and card reach the numbers lesson', async ({ page }) => {
+            await page.goto('http://localhost:8000/');
+            const group = page.locator('#sm3-course-list');
+            const cards = group.locator('a[href]');
+            await expect(group.locator('summary')).toContainText(`${await cards.count()} 项`);
+            await group.locator('summary').click();
+            await group.locator(`a[href="${lessonPath}"]`).click();
+            await expect(page).toHaveURL(lessonUrl);
+            await expect(page).toHaveTitle('Super Minds 3 · Unit 6 Numbers');
+          });
+
+          for (const source of [
+            'sm2/unit7/present-continuous-course.html',
+            'sm2/unit8/gerunds-ball-sports.html',
+            'sm2/unit9/holiday-plans-grammar-review.html',
+            'sm2/review/review-units-1-3.html',
+            'sm2/baseball/unit8/baseball-gerunds-ball-sports.html',
+            'sm3/unit0/explorers-be-good-at.html',
+            'sm3/unit1/school-subjects-like-doing.html',
+            'sm3/unit2/there-is-there-are-picnic.html',
+            'sm3/unit3/daily-routines-frequency-adverbs.html',
+            'sm3/unit5/past-was-were.html',
+            'sm3/unit6/comparatives-superlatives.html',
+          ]) {
+            test(`desktop and mobile dropdowns reach Numbers from ${source}`, async ({ page }) => {
+              await page.setViewportSize({ width: 1280, height: 720 });
+              await page.goto('http://localhost:8000/' + source);
+              const links = page.locator('#site-nav a[href$="numbers-and-gadgets.html"]');
+              await expect(links).toHaveCount(2);
+              for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
+                expect(href).toBe(lessonUrl);
+              }
+              await page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' }).hover();
+              await links.first().click();
+              await expect(page).toHaveURL(lessonUrl);
+
+              await page.setViewportSize({ width: 375, height: 667 });
+              await page.goto('http://localhost:8000/' + source);
+              await page.locator('#site-nav button[data-action="toggle-mobile-menu"]').click();
+              const section = page.locator('#mobileMenu details').filter({ has: page.locator('summary', { hasText: 'SM3' }) });
+              if (!(await section.evaluate(element => element.open))) await section.locator('summary').click();
+              await section.locator('a[href$="numbers-and-gadgets.html"]').click();
+              await expect(page).toHaveURL(lessonUrl);
+            });
+          }
+
+          for (const source of [
+            'sm2/baseball/unit7/baseball-present-continuous-course.html',
+            'sm2/baseball/unit7/baseball-present-continuous-homework.html',
+          ]) {
+            test(`Pattern C desktop and mobile navigation reaches Numbers from ${source}`, async ({ page }) => {
+              const href = '../../../sm3/unit6/numbers-and-gadgets.html';
+              await page.goto('http://localhost:8000/' + source);
+              const links = page.locator('#site-nav a[href="' + href + '"]');
+              await expect(links).toHaveCount(2);
+              const trigger = page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' });
+              const dropdown = trigger.locator('..').locator('div').first();
+              for (const width of [768, 1024, 1280]) {
+                await page.setViewportSize({ width, height: 720 });
+                expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+                if (width === 1024) await trigger.focus();
+                else await trigger.hover();
+                await expect(dropdown).toBeVisible();
+                await dropdown.hover();
+                await page.mouse.wheel(0, 1500);
+                await expect(links.nth(0)).toBeInViewport({ ratio: 1 });
+              }
+              await links.nth(0).focus();
+              await links.nth(0).press('Enter');
+              await expect(page).toHaveURL(lessonUrl);
+
+              await page.setViewportSize({ width: 375, height: 667 });
+              await page.goto('http://localhost:8000/' + source);
+              const mobileLinks = page.locator('#site-nav a[href="' + href + '"]');
+              await expect(mobileLinks).toHaveCount(2);
+              await page.locator('#site-nav button[data-action="toggle-mobile-menu"]').click();
+              const menu = page.locator('#mobileMenu');
+              for (const height of [667, 480]) {
+                await page.setViewportSize({ width: 375, height });
+                const bounds = await menu.boundingBox();
+                expect(bounds.y + bounds.height).toBeLessThanOrEqual(height);
+                await menu.evaluate(element => { element.scrollTop = 0; });
+                await menu.hover();
+                await page.mouse.wheel(0, 1500);
+                await expect(mobileLinks.nth(1)).toBeInViewport({ ratio: 1 });
+              }
+              await mobileLinks.nth(1).click();
+              await expect(page).toHaveURL(lessonUrl);
+            });
+          }
+
+          test('lesson layout and table scrolling survive a Tailwind CDN outage', async ({ page }) => {
+            await page.route('https://cdn.tailwindcss.com', route => route.abort());
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(lessonUrl);
+
+            const main = page.locator('#main-content');
+            const card = page.locator('.lesson-card').first();
+            const grid = page.locator('.ordinal-grid');
+            const tableWrap = page.locator('.overflow-x-auto').first();
+            await expect(main).toBeVisible();
+            await expect(card).toBeVisible();
+            await expect(grid).toHaveCSS('display', 'grid');
+            expect(await card.evaluate(element => element.getBoundingClientRect().width)).toBeLessThanOrEqual(375);
+            expect(await tableWrap.evaluate(element => element.scrollWidth)).toBeGreaterThan(
+              await tableWrap.evaluate(element => element.clientWidth)
+            );
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+          });
+
+          test('all answers reveal and hide with click and keyboard independently of navigation', async ({ page }) => {
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(lessonUrl);
+            const menu = page.locator('#mobileMenu');
+            const menuButton = page.locator('#site-nav button[data-action="toggle-mobile-menu"]');
+            await menuButton.click();
+            await expect(menu).not.toHaveClass(/(^|\s)hidden(\s|$)/);
+            await menuButton.click();
+
+            const controls = page.locator('[data-lesson-action="toggle-answer"]');
+            await expect(controls).toHaveCount(28);
+            for (const button of await controls.all()) {
+              const answer = button.locator('.answer');
+              await expect(answer).toBeHidden();
+              await expect(button).toHaveAttribute('aria-expanded', 'false');
+              await expect(button).toHaveText('显示答案', { useInnerText: true });
+              await button.click();
+              await expect(answer).toBeVisible();
+              await expect(button).toHaveAttribute('aria-expanded', 'true');
+              await expect(button).toContainText('隐藏答案');
+              await button.press('Enter');
+              await expect(answer).toBeHidden();
+              await expect(button).toHaveAttribute('aria-expanded', 'false');
+              await expect(button).toHaveText('显示答案', { useInnerText: true });
+              await button.press('Space');
+              await expect(answer).toBeVisible();
+              await expect(button).toHaveAttribute('aria-expanded', 'true');
+              await button.click();
+              await expect(answer).toBeHidden();
+            }
+            await controls.nth(0).click();
+            await controls.nth(1).click();
+            await controls.nth(1).click();
+            await expect(controls.nth(0).locator('.answer')).toBeVisible();
+            await expect(controls.nth(1).locator('.answer')).toBeHidden();
+            await expect(menu).toHaveClass(/(^|\s)hidden(\s|$)/);
+            expect(errors).toEqual([]);
           });
         });
 

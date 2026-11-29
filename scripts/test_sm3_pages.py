@@ -3,6 +3,7 @@
 
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,7 @@ SM3_U3_ROUTINES = ROOT / 'sm3' / 'unit3' / 'daily-routines-frequency-adverbs.htm
 SM3_U3_WATER = ROOT / 'sm3' / 'unit3' / 'saving-water.html'
 SM3_U5_PAST = ROOT / 'sm3' / 'unit5' / 'past-was-were.html'
 SM3_U6_COMPARATIVES = ROOT / 'sm3' / 'unit6' / 'comparatives-superlatives.html'
+SM3_U6_NUMBERS = ROOT / 'sm3' / 'unit6' / 'numbers-and-gadgets.html'
 SM3_U5_TRAP = ROOT / 'sm3' / 'unit5' / 'the-trap-vocabulary.html'
 
 # SM2 sample pages for cross-ref checks
@@ -29,6 +31,39 @@ SM2_BASEBALL_U8 = ROOT / 'sm2' / 'baseball' / 'unit8' / 'baseball-gerunds-ball-s
 
 def read(path):
     return path.read_text(encoding='utf-8')
+
+
+class PracticeParser(HTMLParser):
+    """Read translation prompts and answers separately from their button labels."""
+
+    def __init__(self):
+        super().__init__()
+        self.items = []
+        self.in_item = self.in_button = self.in_answer = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'li':
+            self.in_item = True
+            self.prompt, self.answer = [], []
+        elif tag == 'button':
+            self.in_button = True
+        elif tag == 'span' and 'answer' in dict(attrs).get('class', '').split():
+            self.in_answer = True
+
+    def handle_endtag(self, tag):
+        if tag == 'li':
+            self.items.append((''.join(self.prompt).strip(), ''.join(self.answer).lstrip('：')))
+            self.in_item = False
+        elif tag == 'button':
+            self.in_button = False
+        elif tag == 'span':
+            self.in_answer = False
+
+    def handle_data(self, data):
+        if self.in_item and self.in_answer:
+            self.answer.append(data)
+        elif self.in_item and not self.in_button:
+            self.prompt.append(data)
 
 
 # ============================================================
@@ -596,9 +631,9 @@ class TestSM3Unit3RoutinesStructure(unittest.TestCase):
         homework = re.search(r"'baseball-unit7-homework': \{.*?\n        \}\n    \}", js, re.DOTALL)
         self.assertIsNotNone(course)
         self.assertIsNotNone(homework)
-        target = '../../../sm3/unit3/daily-routines-frequency-adverbs.html'
-        self.assertIn(target, course.group(0))
-        self.assertIn(target, homework.group(0))
+        self.assertIn("path: 'unit3/daily-routines-frequency-adverbs.html'", js)
+        self.assertIn("...buildSm3CompactLinks('../../../sm3/')", course.group(0))
+        self.assertIn("...buildSm3CompactLinks('../../../sm3/')", homework.group(0))
 
     def test_desktop_nav_supports_keyboard_focus_within(self):
         js = read(COMMON_JS)
@@ -808,9 +843,9 @@ class TestSM3Unit5TrapStructure(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
         self.assertNotIn('data-action=', self.html)
-        self.assertIn("{ key: 'sm3-unit5-trap', href: 'the-trap-vocabulary.html'", self.js)
-        self.assertIn("{ key: 'sm3-unit5-trap', href: '../unit5/the-trap-vocabulary.html'", self.js)
-        self.assertIn("{ key: 'sm3-unit5-trap', href: '../../sm3/unit5/the-trap-vocabulary.html'", self.js)
+        self.assertIn("{ key: 'sm3-unit5-trap', path: 'unit5/the-trap-vocabulary.html'", self.js)
+        self.assertIn("sm3: buildSm3Menu('../')", self.js)
+        self.assertIn("sm3: buildSm3Menu('../../sm3/')", self.js)
 
     def test_pdf_vocabulary_and_language_points(self):
         """Check the required story vocabulary and language points from the source PDF."""
@@ -898,6 +933,7 @@ class TestSM3Unit6Comparatives(unittest.TestCase):
         self.assertEqual(worksheet.count('<li '), 50)
         self.assertEqual(cloze.count('class="reading-card'), 15)
 
+
     def test_lesson_appears_in_shared_navigation_and_homepage(self):
         self.assertIn("active:'sm3-unit6-comparatives'", self.html)
         self.assertEqual(self.js.count("key: 'sm3-unit6-comparatives'"),
@@ -921,7 +957,70 @@ class TestSM3Unit6Comparatives(unittest.TestCase):
         self.assertIn('We must all be nicer to everyone.', self.html)
         self.assertIn('the longest tail.', self.html)
         self.assertIn('the naughtiest animal in this barn!', self.html)
-        self.assertIn('一处台词被裁切', self.html)
+        self.assertIn('原图第 3 格左侧的气泡文字被裁切', self.html)
+
+
+class TestSM3Unit6NumbersAndGadgets(unittest.TestCase):
+    """Verify the Unit 6 vocabulary lesson, PDF content, and course links."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read(SM3_U6_NUMBERS)
+        cls.js = read(COMMON_JS)
+        cls.index = read(INDEX_HTML)
+
+    def test_pdf_vocabulary_and_grammar_are_present(self):
+        for phrase in ('imagine', 'a world with no numbers', 'no counting', 'no money',
+                       'no maths', 'important', 'the numbers we use today', 'are called',
+                       'Hindu-Arabic numbers', 'the 12th century', 'professor', 'travels',
+                       'soon', 'easier to use', 'all over the world'):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.html)
+        self.assertIn('When I came back, my mom cooked a lot of delicious food for me.', self.html)
+        self.assertIn('Math is easier to learn than physics.', self.html)
+        self.assertIn('the tenth', self.html)
+
+    def test_translation_practice_covers_all_pdf_items(self):
+        practice = self.html.split('4. Vocabulary practice', 1)[1].split('5. Homework', 1)[0]
+        pairs = [
+            ('imagine', '想象'),
+            ('a world with no numbers', '一个没有数字的世界'),
+            ('no counting', '没有计数'),
+            ('no money', '没有金钱'),
+            ('no maths', '没有数学'),
+            ('important', '重要的'),
+            ('the numbers we use today', '我们今天使用的数字'),
+            ('are called', '被称为'),
+            ('Hindu-Arabic numbers', '印度-阿拉伯数字'),
+            ('the 12th century', '12 世纪'),
+            ('professor', '教授'),
+            ('travels', '旅行（动词第三人称单数）'),
+            ('easier to use', '更容易使用'),
+            ('all over the world', '全世界'),
+        ]
+        parser = PracticeParser()
+        parser.feed(practice)
+        self.assertEqual(parser.items, pairs + [(zh, en) for en, zh in pairs])
+
+    def test_page_is_linked_from_unit6_navigation_and_homepage(self):
+        self.assertIn("active:'sm3-unit6-numbers'", self.html)
+        self.assertIn("key: 'sm3-unit6-numbers', path: 'unit6/numbers-and-gadgets.html'", self.js)
+        self.assertIn("sm3: buildSm3Menu('../')", self.js)
+        hrefs = re.findall(r'\bhref="([^"]+)"', self.index)
+        self.assertEqual(hrefs.count('sm3/unit6/numbers-and-gadgets.html'), 1)
+
+    def test_tailwind_fallback_keeps_lesson_layout_and_table_scrollable(self):
+        for text in (
+            'class="numbers-lesson text-gray-800"',
+            '.numbers-lesson main#main-content',
+            '.numbers-lesson .grid { display: grid;',
+            '.numbers-lesson .ordinal-grid',
+            '.numbers-lesson .overflow-x-auto { max-width: 100%; overflow-x: auto;',
+            '.numbers-lesson table { width: 100%; min-width: 42rem;',
+            'class="grid ordinal-grid',
+        ):
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
 
 
 class TestSM3Unit1Cloze(unittest.TestCase):
@@ -989,7 +1088,8 @@ class TestCommonJSNavStructure(unittest.TestCase):
         self.assertIn("daily-routines-frequency-adverbs.html", self.js)
 
     def test_sm3_unit5_nav_uses_page_local_href(self):
-        self.assertIn("{ key: 'sm3-unit5-past', href: 'past-was-were.html'", self.js)
+        self.assertIn("{ key: 'sm3-unit5-past', path: 'unit5/past-was-were.html'", self.js)
+        self.assertIn("NAV_LINKS.B_sm3_unit5 = {\n    ...NAV_LINKS.B_sm3_unit3,\n    sm3: buildSm3Menu('../')", self.js)
 
     def test_sm3_patterns_have_sm2_cross_refs(self):
         """SM3 patterns should have sm2/ prefix in cross-refs."""
@@ -1000,10 +1100,11 @@ class TestCommonJSNavStructure(unittest.TestCase):
 
     def test_sm3_patterns_have_sibling_refs(self):
         """SM3 unit0 should link to ../unit1/ and vice versa."""
-        self.assertIn('../unit1/school-subjects-like-doing.html', self.js)
-        self.assertIn('../unit1/story-part.html', self.js)
-        self.assertIn('../unit0/explorers-be-good-at.html', self.js)
-        self.assertIn('../unit2/there-is-there-are-picnic.html', self.js)
+        self.assertIn("sm3: buildSm3Menu('../')", self.js)
+        self.assertIn("path: 'unit0/explorers-be-good-at.html'", self.js)
+        self.assertIn("path: 'unit1/school-subjects-like-doing.html'", self.js)
+        self.assertIn("path: 'unit1/story-part.html'", self.js)
+        self.assertIn("path: 'unit2/there-is-there-are-picnic.html'", self.js)
 
     def test_data_speak_has_keyboard_support(self):
         self.assertIn("closest('[data-speak]')", self.js)
@@ -1012,9 +1113,10 @@ class TestCommonJSNavStructure(unittest.TestCase):
 
     def test_sm2_patterns_have_sm3_section(self):
         """All SM2 NAV_LINKS patterns should have sm3: section."""
-        sm3_count = len(re.findall(r'^\s+sm3:\s*\{', self.js, re.MULTILINE))
-        # A, B_unit8, B_unit9, B_review, B_baseball-unit8, B_sm3_unit0, B_sm3_unit1, B_sm3_unit2 = 8
-        self.assertGreaterEqual(sm3_count, 8)
+        self.assertEqual(self.js.count("buildSm3Menu('../../sm3/')"), 4)
+        self.assertEqual(self.js.count("buildSm3Menu('../../../sm3/')"), 1)
+        self.assertEqual(self.js.count("buildSm3CompactLinks('../../../sm3/')"), 2)
+        self.assertEqual(self.js.count("buildSm3Menu('../')"), 6)
 
     def test_build_pattern_b_has_sm3_rendering(self):
         self.assertIn('hasSm3', self.js)
@@ -1162,8 +1264,12 @@ class TestIndexPage(unittest.TestCase):
         """Check the homepage groups course cards under SM2 and SM3."""
         self.assertIn('<details id="sm2-course-list"', self.html)
         self.assertIn('<details id="sm3-course-list"', self.html)
-        self.assertIn('12 项', self.html)
-        self.assertIn('10 项', self.html)
+        for course in ('sm2', 'sm3'):
+            group = self.html.split(f'<details id="{course}-course-list"', 1)[1].split('</details>', 1)[0]
+            summary = group.split('</summary>', 1)[0]
+            badge_count = int(re.search(r'>(\d+) 项</span>', summary).group(1))
+            lesson_links = re.findall(r'\bhref="([^"]+)"', group)
+            self.assertEqual(badge_count, len(lesson_links), f'{course} summary count must match its cards')
         self.assertNotIn('快速链接', self.html)
 
         for href in (
@@ -1222,6 +1328,7 @@ class TestIndexPage(unittest.TestCase):
                 )),
                 ('sm3-unit-6-heading', (
                     'sm3/unit6/comparatives-superlatives.html',
+                    'sm3/unit6/numbers-and-gadgets.html',
                 )),
             )),
         )
@@ -1273,28 +1380,25 @@ class TestCrossPageNavigation(unittest.TestCase):
         html = read(SM3_U0)
         # The NAV_CONFIG will generate the link, so check NAV_LINKS in common.js
         js = read(COMMON_JS)
-        self.assertIn('../unit1/school-subjects-like-doing.html', js)
+        self.assertIn("sm3: buildSm3Menu('../')", js)
+        self.assertIn("path: 'unit1/school-subjects-like-doing.html'", js)
 
     def test_sm2_pages_have_sm3_in_navlinks(self):
         """Every SM2 B-pattern should have sm3 entries in NAV_LINKS."""
         js = read(COMMON_JS)
-        # SM3 link paths in SM2 depth-2 context should point to ../../sm3/unit0/...
-        self.assertIn('../../sm3/unit0/explorers-be-good-at.html', js)
-        self.assertIn('../../sm3/unit1/school-subjects-like-doing.html', js)
-        self.assertIn('../../sm3/unit1/story-part.html', js)
-        self.assertIn('../../sm3/unit2/there-is-there-are-picnic.html', js)
-        self.assertIn('../../sm3/unit2/breakfast-foods-simple-present.html', js)
+        self.assertIn("sm3: buildSm3Menu('../../sm3/')", js)
+        self.assertIn("path: 'unit0/explorers-be-good-at.html'", js)
+        self.assertIn("path: 'unit1/school-subjects-like-doing.html'", js)
+        self.assertIn("path: 'unit1/story-part.html'", js)
+        self.assertIn("path: 'unit2/there-is-there-are-picnic.html'", js)
+        self.assertIn("path: 'unit2/breakfast-foods-simple-present.html'", js)
 
     def test_baseball_sm3_paths_at_depth_3(self):
         """B_baseball-unit8 SM3 paths must use ../../../sm3/ (depth 3)."""
         js = read(COMMON_JS)
-        self.assertIn("../../../sm3/unit0/explorers-be-good-at.html", js,
+        self.assertIn("sm3: buildSm3Menu('../../../sm3/')", js,
                       "B_baseball-unit8 SM3 paths must use ../../../sm3/ for depth 3")
-        self.assertIn("../../../sm3/unit1/school-subjects-like-doing.html", js)
-        self.assertIn("../../../sm3/unit1/story-part.html", js)
-        self.assertIn("../../../sm3/unit2/there-is-there-are-picnic.html", js)
-        self.assertIn("../../../sm3/unit2/breakfast-foods-simple-present.html", js)
-        self.assertIn("🍳 SM3 Unit 2 Breakfast", js)
+        self.assertIn("compactLabel: '🍳 SM3 Unit 2 Breakfast'", js)
 
     def test_sm3_pages_have_sm2_in_navlinks(self):
         """SM3 patterns should have cross-references to SM2 pages."""

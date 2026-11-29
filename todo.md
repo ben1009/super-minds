@@ -29,6 +29,14 @@
 - [x] Added the lesson to the homepage and shared SM3 dropdown.
 - [x] Updated course documentation and SM3 regression coverage.
 
+### SM3 Unit 6 Numbers Vocabulary From PDF ✅
+
+- [x] Created `sm3/unit6/numbers-and-gadgets.html` from the Unit 6-3 PDF.
+- [x] Added vocabulary, grammar notes, ordinals, and the full bilingual translation homework with answer reveals.
+- [x] Added the lesson to the Unit 6 homepage group and shared dropdown.
+- [x] Kept the baseball Unit 7 menus within the screen with a desktop SM3 dropdown and mobile scrolling.
+- [x] Updated course documentation and focused regression coverage.
+
 ### SM3 Unit 3 Daily Routines Lesson From PDF ✅
 
 - [x] Created `sm3/unit3/daily-routines-frequency-adverbs.html` from the Unit 3 PDF.

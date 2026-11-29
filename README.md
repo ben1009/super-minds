@@ -123,6 +123,10 @@ The baseball Unit 8 page is generated from `sm2/unit8/gerunds-ball-sports.html` 
     - 50 bilingual examples, answer reveals, and 15 multiple-choice questions
     - 50-question comparative worksheet
 
+11. **Unit 6 - Numbers Vocabulary:** `sm3/unit6/numbers-and-gadgets.html`
+    - Numbers and Hindu-Arabic numerals vocabulary, grammar notes, and ordinals
+    - Full bilingual translation practice and homework directions from the Unit 6-3 PDF
+
 ## Access
 
 Open the published site here:
