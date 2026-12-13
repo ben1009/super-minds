@@ -1211,7 +1211,11 @@ if (typeof window.speak !== 'function') {
 
         try {
             if (typeof synthesis.resume === 'function') {
-                try { synthesis.resume(); } catch (resumeError) { }
+                try {
+                    synthesis.resume();
+                } catch (resumeError) {
+                    // Continue to speak even if this browser cannot resume playback.
+                }
             }
             synthesis.speak(utter);
             return true;
