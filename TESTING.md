@@ -8,7 +8,7 @@ Use this guide to verify the static Super Minds site after page, navigation, or 
 
 | Workflow | File | Coverage |
 |----------|------|----------|
-| Quick Validation | `.github/workflows/quick-test.yml` | File structure, generated files, references, basic HTML checks |
+| Quick Validation | `.github/workflows/quick-test.yml` | File structure, generated files, references, basic HTML checks, SM3 lessons and shared navigation |
 | Full CI | `.github/workflows/ci.yml` | HTML/CSS/JS validation, links, functional checks |
 | Browser Tests | `.github/workflows/browser-tests.yml` | Playwright E2E, Lighthouse, visual regression, accessibility |
 | Unit 8 Reading | `.github/workflows/unit8-reading-test.yml` | SM2 Unit 8 reading page behavior |
@@ -30,7 +30,7 @@ python3 scripts/test_generate_baseball.py
 node --check js/common.js
 ```
 
-`scripts/test_sm3_pages.py` covers SM3 Unit 0, Unit 1, Unit 1 Story, Unit 2 There Be, Unit 2 Breakfast, both Unit 3 lessons, both Unit 5 lessons, and the Unit 6 comparatives lesson. It also verifies that the mobile menu uses compact collapsible SM2/SM3 sections and that SM3 lesson controls use `data-lesson-action` instead of the shared nav `data-action` attribute.
+`scripts/test_sm3_pages.py` covers SM3 Units 0, 1, 2, 3, 5, 6, and 7, including the position of each Unit 7 blank and both sets of answers in worksheet order. It also checks homepage grouping, the collapsible SM2/SM3 mobile menu, and separation of lesson controls from shared navigation.
 
 The Browser Tests workflow also checks Unit 6 navigation from SM2 and SM3, links back to other lessons, both PDF comic images, story translation toggles, answer buttons, keyboard activation, quiz feedback, and independence from the mobile menu.
 
@@ -75,6 +75,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Desktop navigation remains visible at desktop width and the mobile menu is hidden
 - [ ] SM3 dropdowns include both Unit 5 lessons on desktop and mobile
 - [ ] SM3 dropdowns include Unit 6 on desktop and mobile, and its links work from both SM2 and SM3 pages
+- [ ] SM3 dropdowns include Unit 7 on desktop and mobile, and its links open the In the Hospital lesson
 - [ ] Long mobile menus scroll within the viewport so the final unit link remains reachable
 - [ ] SM3 Unit 2 lesson clicks do not open or close the mobile nav accidentally
 
@@ -84,7 +85,7 @@ Open http://localhost:8000 in the browser.
 - [ ] SM2 and SM3 course groups start collapsed and open independently with click, Enter, and Space
 - [ ] Each unit heading appears above its lesson cards, and item counts match the cards
 - [ ] SM2 course cards link to `sm2/unit7/`, `sm2/unit8/`, `sm2/unit9/`, and `sm2/review/`
-- [ ] SM3 course cards link to `sm3/unit0/`, `sm3/unit1/`, `sm3/unit2/`, both Unit 3 lessons, `sm3/unit5/`, and `sm3/unit6/`
+- [ ] SM3 course cards link to `sm3/unit0/`, `sm3/unit1/`, `sm3/unit2/`, both Unit 3 lessons, `sm3/unit5/`, `sm3/unit6/`, and `sm3/unit7/`
 - [ ] Opened course groups fit mobile and desktop viewports without horizontal scrolling
 - [ ] Baseball entry links to `sm2/baseball/`
 
@@ -226,9 +227,24 @@ Open http://localhost:8000 in the browser.
 - [ ] Baseball Unit 7 desktop navigation fits at 768, 1024, and 1280 pixels; its SM3 dropdown opens with hover and keyboard focus, and Numbers stays reachable
 - [ ] Baseball Unit 7 mobile navigation fits short screens and scrolls internally to reach Numbers
 - [ ] Numbers lesson cards, ordinal grid, and table scrolling remain usable when the Tailwind CDN fails
-- [ ] SM3 homepage summary count matches the 11 lesson cards
+- [ ] SM3 homepage summary count matches the 12 lesson cards
 
-The browser workflow checks the 11 shared dropdown contexts, both baseball Unit 7 menus, the Numbers answer controls, and the layout fallback. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
+The browser workflow checks the Numbers and In the Hospital links from 12 shared navigation contexts and both baseball Unit 7 menus. It also covers the Numbers answer controls and layout fallback. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
+
+#### Unit 7 In the Hospital
+
+- [ ] `http://localhost:8000/sm3/unit7/in-the-hospital-vocabulary.html` loads with the shared navigation
+- [ ] The phrase list includes all 23 numbered entries and the unnumbered “Thanks so much” phrase from the PDF
+- [ ] The two practice sections each contain all 23 source prompts in the original order
+- [ ] Typed attempts remain visible when answers are revealed and hidden. Cloze 18 starts with `For`, while translation 7 reads `for a moment`.
+- [ ] Answer controls toggle between “显示答案” and “隐藏答案” and update `aria-expanded`
+- [ ] On mobile, Escape returns focus to the menu button even after clicking the site title, and tabbing past the last link closes the menu
+- [ ] With the mobile menu open and the SM3 group collapsed, clicking a visible phrase plays it once and leaves the menu open. Keyboard playback also works.
+- [ ] Homework points learners to the Student's Book page 85 story and does not supply invented story text
+- [ ] The checklist saves with `sm3Unit7HospitalTodos` and still works if browser storage is unavailable
+- [ ] The checklist count fits on one line at 320 px, tapping the row padding toggles the checkbox, and a second tab updates the count and status
+- [ ] Completed tasks remain legible and checking a new task preserves changes already saved in another tab
+- [ ] The SM3 homepage summary shows 12 lessons, with Unit 7 grouped under its own heading
 
 ## Regression Matrix
 

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Minds 3 Unit 7 Lesson 3: In the Hospital vocabulary, useful phrases, and bilingual practice.">
+    <title>Super Minds 3 Unit 7 · In the Hospital</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <script src="../../ga.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/baseball-theme.css">
+    <style>
+        .hospital-card { border-left: 5px solid #16a34a; }
+        .hospital-card:nth-child(3n + 2) { border-left-color: #0ea5e9; }
+        .hospital-card:nth-child(3n) { border-left-color: #f59e0b; }
+        .phrase-play {
+            color: #14532d;
+            font: inherit;
+            font-weight: 700;
+            text-align: left;
+            text-decoration: underline;
+            text-decoration-color: #86efac;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+        .phrase-play:hover { color: #15803d; }
+        .answer-toggle {
+            border: 0;
+            border-radius: 9999px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+            padding: .55rem 1rem;
+            transition: background-color .2s, transform .2s;
+        }
+        .answer-toggle:hover { background: #bbf7d0; transform: translateY(-1px); }
+        .answer-toggle:focus-visible, .answer-line:focus-visible, .phrase-play:focus-visible, .todo-check:focus-visible {
+            outline: 3px solid #047857;
+            outline-offset: 3px;
+        }
+        .answer-line {
+            width: 100%;
+            margin-top: .5rem;
+            padding: .35rem;
+            border: 0;
+            border-bottom: 2px solid #64748b;
+            background: #f8fafc;
+            font: inherit;
+        }
+        input.answer-line { width: 11ch; max-width: 100%; text-align: center; }
+        textarea.answer-line { display: block; resize: vertical; field-sizing: content; }
+        .answer-pill {
+            border-radius: .75rem;
+            background: #f0fdf4;
+            color: #166534;
+            font-weight: 700;
+            padding: .55rem .8rem;
+        }
+        .practice-card {
+            border: 1px solid #d1fae5;
+            border-radius: 1rem;
+            background: #fff;
+            padding: 1rem;
+        }
+        .todo-progress-track { background: #dcfce7; }
+        .todo-item.completed { opacity: 1; }
+    </style>
+</head>
+<body class="text-gray-800">
+    <script>window.NAV_CONFIG = {pattern:'B', active:'sm3-unit7-hospital', brandIcon:'fa-hospital'};</script>
+    <nav id="site-nav"></nav>
+
+    <header class="relative py-12 px-4 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="stitch-border p-6 sm:p-8 rounded-3xl shadow-2xl bg-white/95">
+                <h1 class="text-4xl md:text-5xl font-bold text-green-800 mb-2">Super Minds 3 · Unit 7</h1>
+                <p class="text-2xl text-green-700 font-medium mb-4">Lesson 3 · In the Hospital</p>
+                <div class="flex flex-wrap justify-center gap-3 text-4xl sm:text-5xl" aria-hidden="true">
+                    <span>🏥</span><span>💬</span><span>📩</span><span>🩹</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="max-w-6xl mx-auto px-4 pb-16 space-y-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="hint-bar">
+                <div class="text-2xl mb-2">🔊📖✍️</div>
+                <p class="text-sm md:text-base">点英文短语听发音；完成练习后点“显示答案”，再点“隐藏答案”收起答案。</p>
+            </div>
+        </div>
+
+        <section class="leather-card p-6 rounded-2xl" aria-labelledby="phrases-heading">
+            <h2 id="phrases-heading" class="text-3xl font-bold text-green-900 mb-3 text-center">🏥 Useful Phrases · 词汇与习惯用语</h2>
+            <p class="text-center text-gray-600 mb-6">按 PDF 顺序复习 Unit 7-3 的短语。点带下划线的英文可以听发音。</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">01 · ARRIVING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Here we are.">Here we are.</button></h3>
+                    <p class="mt-2 text-gray-700">我们到了。</p>
+                    <p class="mt-2 text-sm text-gray-500">到达目的地时可以这样说。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">02 · GOING IN</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Go right in.">go right in</button></h3>
+                    <p class="mt-2 text-gray-700">直接进去吧。</p>
+                    <p class="mt-2 text-sm text-gray-500">这里的 <strong>right</strong> 表示“径直地、直接地”。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">03 · SAYING GOODBYE</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="See you later.">see you later</button></h3>
+                    <p class="mt-2 text-gray-700">回头见 / 待会儿见。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">PDF EXTRA PHRASE</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Thanks so much.">Thanks so much.</button></h3>
+                    <p class="mt-2 text-gray-700">多谢。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">04 · NO REPLY</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="There's no answer.">There's no answer.</button></h3>
+                    <p class="mt-2 text-gray-700">没有回应 / 没人答应。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">05 · GOING IN</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Go in quietly.">go in quietly</button></h3>
+                    <p class="mt-2 text-gray-700">安静地进去。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>quietly</strong> 修饰动作 go in。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">06 · CHECKING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Are you all right?">Are you all right?</button></h3>
+                    <p class="mt-2 text-gray-700">你没事吧？/ 你还好吗？</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">07 · A MESSAGE</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Get a text message.">get a text message</button></h3>
+                    <p class="mt-2 text-gray-700">收到一条短信。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>get</strong> 在这里表示“收到”。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">08 · IN HOSPITAL</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="in hospital">in hospital</button></h3>
+                    <p class="mt-2 text-gray-700">住院。</p>
+                    <p class="mt-2 text-sm text-gray-500">按 PDF 的用法，这里不加 <strong>the</strong>，表示生病住院的状态。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">09 · SOMETHING IS WRONG</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Something isn't right.">Something isn't right.</button></h3>
+                    <p class="mt-2 text-gray-700">有点不对劲 / 事情有些反常。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">10 · A WARNING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="It's a trap!">It's a trap!</button></h3>
+                    <p class="mt-2 text-gray-700">这是个陷阱！</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">11 · A TRICK</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="play a trick on somebody">play a trick on somebody</button></h3>
+                    <p class="mt-2 text-gray-700">捉弄某人 / 搞恶作剧。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">12 · BEING KIND</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="It's so nice of you to help me.">It's so nice of you to...</button></h3>
+                    <p class="mt-2 text-gray-700">你（做某事）真是太好了。</p>
+                    <div class="mt-3 space-y-1 text-sm text-gray-600">
+                        <p>It is so nice of you to help me!</p>
+                        <p>It is so nice of you to give me a gift!</p>
+                        <p>It is so nice of you to give me a ride.</p>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-500">表达感谢或客套：<strong>It's so nice of you to + 动词原形</strong>。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">13 · ASKING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="What do you want from us?">What do you want from us?</button></h3>
+                    <p class="mt-2 text-gray-700">你想从我们这里得到什么？</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">14 · ASKING FOR SPACE</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Leave us alone!">Leave us alone!</button></h3>
+                    <p class="mt-2 text-gray-700">别烦我们！/ 离我们远点！</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">15 · SAYING WHAT YOU WANT</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="You know what I want.">You know what I want.</button></h3>
+                    <p class="mt-2 text-gray-700">你知道我想要什么。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">16 · REFUSING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="No way.">No way.</button></h3>
+                    <p class="mt-2 text-gray-700">没门！/ 休想！/ 决不！</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">17 · GOING OUT</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Go outside.">go outside</button></h3>
+                    <p class="mt-2 text-gray-700">出去。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">18 · TIME</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="for a moment">for a moment</button></h3>
+                    <p class="mt-2 text-gray-700">一会儿 / 片刻。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">19 · MEDICINE</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="need an injection">need an injection</button></h3>
+                    <p class="mt-2 text-gray-700">需要打针。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>injection</strong> 是“注射、打针”。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">20 · EXPLAINING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="I mean">I mean...</button></h3>
+                    <p class="mt-2 text-gray-700">我是说……</p>
+                    <p class="mt-2 text-sm text-gray-500">用于纠正自己说错的话或进一步解释。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">21 · RESTING</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="Lie down on the bed.">lie down on the bed</button></h3>
+                    <p class="mt-2 text-gray-700">躺在床上 / 躺到床上。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>lie down</strong> 意为“躺下”。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">22 · NECESSITY</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="have to">have to</button></h3>
+                    <p class="mt-2 text-gray-700">必须 / 不得不。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>We have to go now.</strong> 我们现在必须得走了。</p>
+                </article>
+                <article class="hospital-card grammar-card p-4 rounded-xl">
+                    <div class="text-xs font-bold text-gray-500 mb-2">23 · GETTING WELL</div>
+                    <h3><button type="button" class="phrase-play" data-lesson-action="speak" data-word="get better">get better</button></h3>
+                    <p class="mt-2 text-gray-700">好起来 / 康复。</p>
+                    <p class="mt-2 text-sm text-gray-500"><strong>Hope you get better soon!</strong> 祝你早日康复！</p>
+                </article>
+            </div>
+        </section>
+
+        <template id="answer-line-template">
+            <input class="answer-line" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <textarea class="answer-line" rows="2" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
+        </template>
+        <section class="leather-card p-6 rounded-2xl" aria-labelledby="translation-heading">
+            <h2 id="translation-heading" class="text-3xl font-bold text-green-900 mb-3 text-center">✍️ Translate · 根据中文写英文</h2>
+            <p class="text-center text-gray-600 mb-6">根据中文写出英文短语或句子，再点“显示答案”核对。注意单词拼写、大小写和标点符号。</p>
+            <div class="grid md:grid-cols-2 gap-3">
+                <article class="practice-card"><p><strong>1.</strong> 我们到了。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-01" aria-expanded="false">显示答案</button><span id="translation-answer-01" class="answer-pill" hidden>Here we are.</span></div></article>
+                <article class="practice-card"><p><strong>2.</strong> 没门！/ 休想！</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-02" aria-expanded="false">显示答案</button><span id="translation-answer-02" class="answer-pill" hidden>No way.</span></div></article>
+                <article class="practice-card"><p><strong>3.</strong> 收到一条短信。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-03" aria-expanded="false">显示答案</button><span id="translation-answer-03" class="answer-pill" hidden>get a text message</span></div></article>
+                <article class="practice-card"><p><strong>4.</strong> 别烦我们！/ 离我们远点！</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-04" aria-expanded="false">显示答案</button><span id="translation-answer-04" class="answer-pill" hidden>Leave us alone!</span></div></article>
+                <article class="practice-card"><p><strong>5.</strong> 你没事吧？/ 你还好吗？</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-05" aria-expanded="false">显示答案</button><span id="translation-answer-05" class="answer-pill" hidden>Are you all right?</span></div></article>
+                <article class="practice-card"><p><strong>6.</strong> 住院。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-06" aria-expanded="false">显示答案</button><span id="translation-answer-06" class="answer-pill" hidden>in hospital</span></div></article>
+                <article class="practice-card"><p><strong>7.</strong> 一会儿 / 片刻。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-07" aria-expanded="false">显示答案</button><span id="translation-answer-07" class="answer-pill" hidden>for a moment</span></div></article>
+                <article class="practice-card"><p><strong>8.</strong> 直接进去吧。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-08" aria-expanded="false">显示答案</button><span id="translation-answer-08" class="answer-pill" hidden>Go right in.</span></div></article>
+                <article class="practice-card"><p><strong>9.</strong> 我是说……</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-09" aria-expanded="false">显示答案</button><span id="translation-answer-09" class="answer-pill" hidden>I mean...</span></div></article>
+                <article class="practice-card"><p><strong>10.</strong> 这是个陷阱！</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-10" aria-expanded="false">显示答案</button><span id="translation-answer-10" class="answer-pill" hidden>It's a trap!</span></div></article>
+                <article class="practice-card"><p><strong>11.</strong> 有点不对劲。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-11" aria-expanded="false">显示答案</button><span id="translation-answer-11" class="answer-pill" hidden>Something isn't right.</span></div></article>
+                <article class="practice-card"><p><strong>12.</strong> 必须 / 不得不。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-12" aria-expanded="false">显示答案</button><span id="translation-answer-12" class="answer-pill" hidden>have to</span></div></article>
+                <article class="practice-card"><p><strong>13.</strong> 回头见 / 待会儿见。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-13" aria-expanded="false">显示答案</button><span id="translation-answer-13" class="answer-pill" hidden>See you later.</span></div></article>
+                <article class="practice-card"><p><strong>14.</strong> 捉弄某人 / 搞恶作剧。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-14" aria-expanded="false">显示答案</button><span id="translation-answer-14" class="answer-pill" hidden>play a trick on somebody</span></div></article>
+                <article class="practice-card"><p><strong>15.</strong> 需要打针。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-15" aria-expanded="false">显示答案</button><span id="translation-answer-15" class="answer-pill" hidden>need an injection</span></div></article>
+                <article class="practice-card"><p><strong>16.</strong> 你知道我想要什么。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-16" aria-expanded="false">显示答案</button><span id="translation-answer-16" class="answer-pill" hidden>You know what I want.</span></div></article>
+                <article class="practice-card"><p><strong>17.</strong> 安静地进去。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-17" aria-expanded="false">显示答案</button><span id="translation-answer-17" class="answer-pill" hidden>Go in quietly.</span></div></article>
+                <article class="practice-card"><p><strong>18.</strong> 躺在床上 / 躺到床上。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-18" aria-expanded="false">显示答案</button><span id="translation-answer-18" class="answer-pill" hidden>Lie down on the bed.</span></div></article>
+                <article class="practice-card"><p><strong>19.</strong> 出去。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-19" aria-expanded="false">显示答案</button><span id="translation-answer-19" class="answer-pill" hidden>Go outside.</span></div></article>
+                <article class="practice-card"><p><strong>20.</strong> 你想从……得到什么？</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-20" aria-expanded="false">显示答案</button><span id="translation-answer-20" class="answer-pill" hidden>What do you want from us?</span></div></article>
+                <article class="practice-card"><p><strong>21.</strong> 好起来 / 康复。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-21" aria-expanded="false">显示答案</button><span id="translation-answer-21" class="answer-pill" hidden>get better</span></div></article>
+                <article class="practice-card"><p><strong>22.</strong> 你做某事真是太好了。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-22" aria-expanded="false">显示答案</button><span id="translation-answer-22" class="answer-pill" hidden>It's so nice of you to...</span></div></article>
+                <article class="practice-card"><p><strong>23.</strong> 没有回应 / 没人答应。</p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="translation-answer-23" aria-expanded="false">显示答案</button><span id="translation-answer-23" class="answer-pill" hidden>There's no answer.</span></div></article>
+            </div>
+        </section>
+
+        <section class="leather-card p-6 rounded-2xl" aria-labelledby="cloze-heading">
+            <h2 id="cloze-heading" class="text-3xl font-bold text-green-900 mb-3 text-center">🧩 Fill in the Missing Word · 填入缺失的单词</h2>
+            <p class="text-center text-gray-600 mb-6">根据中文提示，每空填一个单词。注意大小写，句首的单词要大写。</p>
+            <div class="grid md:grid-cols-2 gap-3">
+                <article class="practice-card"><p><strong>1.</strong> 我们到了。<br><span class="font-medium">Here we ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-01" aria-expanded="false">显示答案</button><span id="cloze-answer-01" class="answer-pill" hidden>are</span></div></article>
+                <article class="practice-card"><p><strong>2.</strong> 直接进去吧。<br><span class="font-medium">Go ________ in.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-02" aria-expanded="false">显示答案</button><span id="cloze-answer-02" class="answer-pill" hidden>right</span></div></article>
+                <article class="practice-card"><p><strong>3.</strong> 回头见 / 待会儿见。<br><span class="font-medium">See you ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-03" aria-expanded="false">显示答案</button><span id="cloze-answer-03" class="answer-pill" hidden>later</span></div></article>
+                <article class="practice-card"><p><strong>4.</strong> 没有回应 / 没人答应。<br><span class="font-medium">There ________ no answer.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-04" aria-expanded="false">显示答案</button><span id="cloze-answer-04" class="answer-pill" hidden>is</span></div></article>
+                <article class="practice-card"><p><strong>5.</strong> 安静地进去。<br><span class="font-medium">Go in ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-05" aria-expanded="false">显示答案</button><span id="cloze-answer-05" class="answer-pill" hidden>quietly</span></div></article>
+                <article class="practice-card"><p><strong>6.</strong> 你没事吧？/ 你还好吗？<br><span class="font-medium">________ you all right?</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-06" aria-expanded="false">显示答案</button><span id="cloze-answer-06" class="answer-pill" hidden>Are</span></div></article>
+                <article class="practice-card"><p><strong>7.</strong> 收到一条短信。<br><span class="font-medium">Get a text ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-07" aria-expanded="false">显示答案</button><span id="cloze-answer-07" class="answer-pill" hidden>message</span></div></article>
+                <article class="practice-card"><p><strong>8.</strong> 住院。<br><span class="font-medium">In ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-08" aria-expanded="false">显示答案</button><span id="cloze-answer-08" class="answer-pill" hidden>hospital</span></div></article>
+                <article class="practice-card"><p><strong>9.</strong> 有点不对劲。<br><span class="font-medium">Something ________ right.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-09" aria-expanded="false">显示答案</button><span id="cloze-answer-09" class="answer-pill" hidden>isn't</span></div></article>
+                <article class="practice-card"><p><strong>10.</strong> 这是个陷阱！<br><span class="font-medium">It's a ________!</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-10" aria-expanded="false">显示答案</button><span id="cloze-answer-10" class="answer-pill" hidden>trap</span></div></article>
+                <article class="practice-card"><p><strong>11.</strong> 捉弄某人 / 搞恶作剧。<br><span class="font-medium">Play a ________ on sb.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-11" aria-expanded="false">显示答案</button><span id="cloze-answer-11" class="answer-pill" hidden>trick</span></div></article>
+                <article class="practice-card"><p><strong>12.</strong> 你做某事真是太好了。<br><span class="font-medium">It's so nice ________ you to...</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-12" aria-expanded="false">显示答案</button><span id="cloze-answer-12" class="answer-pill" hidden>of</span></div></article>
+                <article class="practice-card"><p><strong>13.</strong> 你想从……得到什么？<br><span class="font-medium">What do you want ________...?</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-13" aria-expanded="false">显示答案</button><span id="cloze-answer-13" class="answer-pill" hidden>from</span></div></article>
+                <article class="practice-card"><p><strong>14.</strong> 别烦我们！/ 离我们远点！<br><span class="font-medium">Leave us ________!</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-14" aria-expanded="false">显示答案</button><span id="cloze-answer-14" class="answer-pill" hidden>alone</span></div></article>
+                <article class="practice-card"><p><strong>15.</strong> 你知道我想要什么。<br><span class="font-medium">You know what I ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-15" aria-expanded="false">显示答案</button><span id="cloze-answer-15" class="answer-pill" hidden>want</span></div></article>
+                <article class="practice-card"><p><strong>16.</strong> 没门！/ 休想！<br><span class="font-medium">No ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-16" aria-expanded="false">显示答案</button><span id="cloze-answer-16" class="answer-pill" hidden>way</span></div></article>
+                <article class="practice-card"><p><strong>17.</strong> 出去。<br><span class="font-medium">Go ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-17" aria-expanded="false">显示答案</button><span id="cloze-answer-17" class="answer-pill" hidden>outside</span></div></article>
+                <article class="practice-card"><p><strong>18.</strong> 一会儿 / 片刻。<br><span class="font-medium">________ a moment.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-18" aria-expanded="false">显示答案</button><span id="cloze-answer-18" class="answer-pill" hidden>For</span></div></article>
+                <article class="practice-card"><p><strong>19.</strong> 需要打针。<br><span class="font-medium">Need an ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-19" aria-expanded="false">显示答案</button><span id="cloze-answer-19" class="answer-pill" hidden>injection</span></div></article>
+                <article class="practice-card"><p><strong>20.</strong> 我是说……<br><span class="font-medium">I ________...</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-20" aria-expanded="false">显示答案</button><span id="cloze-answer-20" class="answer-pill" hidden>mean</span></div></article>
+                <article class="practice-card"><p><strong>21.</strong> 躺在床上。<br><span class="font-medium">Lie ________ on the bed.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-21" aria-expanded="false">显示答案</button><span id="cloze-answer-21" class="answer-pill" hidden>down</span></div></article>
+                <article class="practice-card"><p><strong>22.</strong> 必须 / 不得不。<br><span class="font-medium">Have ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-22" aria-expanded="false">显示答案</button><span id="cloze-answer-22" class="answer-pill" hidden>to</span></div></article>
+                <article class="practice-card"><p><strong>23.</strong> 好起来 / 康复。<br><span class="font-medium">Get ________.</span></p><div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="answer-toggle" data-lesson-action="toggle-answer" data-answer-target="cloze-answer-23" aria-expanded="false">显示答案</button><span id="cloze-answer-23" class="answer-pill" hidden>better</span></div></article>
+            </div>
+        </section>
+
+        <section class="leather-card p-6 rounded-2xl" aria-labelledby="homework-heading">
+            <h2 id="homework-heading" class="text-3xl font-bold text-green-900 mb-5 text-center">📚 Homework · 作业提醒</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="grammar-card p-5"><div class="text-3xl mb-2">📖</div><h3 class="font-bold text-green-800">Read · 熟读课文</h3><p class="mt-2 text-gray-600">阅读 Student's Book 第 85 页的课文，并争取背诵。</p></div>
+                <div class="grammar-card p-5"><div class="text-3xl mb-2">📝</div><h3 class="font-bold text-green-800">Review · 复习短语</h3><p class="mt-2 text-gray-600">掌握 PDF 上的习惯用语和词组，完成 PDF 上的词语练习。</p></div>
+                <div class="grammar-card p-5"><div class="text-3xl mb-2">🗣️</div><h3 class="font-bold text-green-800">Retell · 复述故事</h3><p class="mt-2 text-gray-600">熟读课本第 85 页后，试着用自己的话复述故事 <strong>In the Hospital</strong>。</p></div>
+            </div>
+        </section>
+
+        <section class="leather-card p-6 rounded-2xl" aria-labelledby="checklist-heading">
+            <h2 id="checklist-heading" class="text-3xl font-bold text-green-900 mb-6 text-center">✅ My Unit 7 Checklist · 学习清单</h2>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="todo-progress-track flex-1 rounded-full p-1 shadow-inner" role="progressbar" aria-label="学习清单完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="progressBar" class="h-4 bg-gradient-to-r from-green-600 to-emerald-700 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" class="font-bold text-green-900 whitespace-nowrap">0/4 完成</span>
+            </div>
+            <div class="space-y-3">
+                <label class="todo-item flex items-start gap-4 bg-white rounded-xl p-4 shadow-md border-l-4 border-green-500">
+                    <input class="todo-check shrink-0 mt-1 h-5 w-5 accent-green-700" type="checkbox" data-todo-check="phrases">
+                    <span><strong class="todo-title">我会读这些短语</strong><span class="block text-gray-600">能认读本课的重点表达，并理解中文意思。</span></span>
+                </label>
+                <label class="todo-item flex items-start gap-4 bg-white rounded-xl p-4 shadow-md border-l-4 border-sky-500">
+                    <input class="todo-check shrink-0 mt-1 h-5 w-5 accent-green-700" type="checkbox" data-todo-check="translate">
+                    <span><strong class="todo-title">我完成了中译英</strong><span class="block text-gray-600">完成 23 道短语翻译练习并核对答案。</span></span>
+                </label>
+                <label class="todo-item flex items-start gap-4 bg-white rounded-xl p-4 shadow-md border-l-4 border-amber-500">
+                    <input class="todo-check shrink-0 mt-1 h-5 w-5 accent-green-700" type="checkbox" data-todo-check="cloze">
+                    <span><strong class="todo-title">我完成了填空</strong><span class="block text-gray-600">完成 23 道单词填空并核对答案。</span></span>
+                </label>
+                <label class="todo-item flex items-start gap-4 bg-white rounded-xl p-4 shadow-md border-l-4 border-violet-500">
+                    <input class="todo-check shrink-0 mt-1 h-5 w-5 accent-green-700" type="checkbox" data-todo-check="retell">
+                    <span><strong class="todo-title">我准备好复述故事</strong><span class="block text-gray-600">读过 Student's Book 第 85 页的故事，并练习复述。</span></span>
+                </label>
+            </div>
+            <div class="mt-5 flex flex-col items-center gap-2">
+                <p id="todo-status" class="text-sm text-gray-600" aria-live="polite">进度会保存在这台设备上。</p>
+                <button type="button" class="bg-gradient-to-b from-gray-500 to-gray-600 text-white font-bold px-6 py-2 rounded-full shadow-lg hover:scale-105 transition-all" data-lesson-action="reset-todos"><i class="fas fa-redo mr-2" aria-hidden="true"></i>重置学习清单</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gradient-to-r from-green-800 to-emerald-900 mt-12 py-6">
+        <div class="max-w-4xl mx-auto px-4 text-center text-white">
+            <p class="text-lg font-bold mb-2">🏥 Super Minds 3 · Unit 7 Lesson 3</p>
+            <p class="text-sm opacity-80">In the Hospital · Phrases and vocabulary from the Unit 7-3 PDF</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var todoStorageKey = 'sm3Unit7HospitalTodos';
+            var todoStates = {};
+            var pendingTodos = {};
+            var checkboxes = document.querySelectorAll('[data-todo-check]');
+            var todoStatus = document.getElementById('todo-status');
+
+            function readTodoStates() {
+                try {
+                    var saved = localStorage.getItem(todoStorageKey);
+                    var parsed = saved ? JSON.parse(saved) : {};
+                    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+                } catch (error) {
+                    return null;
+                }
+            }
+
+            function saveTodoStates() {
+                // Another tab may have saved progress before its storage event reaches this page.
+                applyTodoStates(readTodoStates() || todoStates);
+                try {
+                    localStorage.setItem(todoStorageKey, JSON.stringify(todoStates));
+                    pendingTodos = {};
+                    return true;
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            function canUseStorage() {
+                var probeKey = todoStorageKey + ':probe';
+                try {
+                    localStorage.setItem(probeKey, '1');
+                    localStorage.removeItem(probeKey);
+                    return true;
+                } catch (error) {
+                    try { localStorage.removeItem(probeKey); } catch (cleanupError) { }
+                    return false;
+                }
+            }
+
+            function applyTodoStates(states) {
+                // Unsaved edits take precedence for the boxes changed in this tab.
+                todoStates = Object.assign({}, states, pendingTodos);
+                var completed = 0;
+                checkboxes.forEach(function (checkbox) {
+                    checkbox.checked = todoStates[checkbox.dataset.todoCheck] === true;
+                    checkbox.closest('.todo-item').classList.toggle('completed', checkbox.checked);
+                    if (checkbox.checked) completed += 1;
+                });
+                var percent = checkboxes.length ? Math.round((completed / checkboxes.length) * 100) : 0;
+                document.getElementById('progressBar').style.width = percent + '%';
+                document.getElementById('progress-text').textContent = completed + '/' + checkboxes.length + ' 完成';
+                document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', String(percent));
+            }
+
+            function toggleAnswer(button) {
+                var answer = document.getElementById(button.dataset.answerTarget);
+                if (!answer) return;
+                var isVisible = answer.hidden;
+                answer.hidden = !isVisible;
+                button.textContent = isVisible ? '隐藏答案' : '显示答案';
+                button.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+            }
+
+            var answerLines = document.getElementById('answer-line-template').content;
+            document.querySelectorAll('[data-lesson-action="toggle-answer"]').forEach(function (button) {
+                var prompt = button.closest('.practice-card').querySelector('p');
+                prompt.id = button.dataset.answerTarget + '-prompt';
+                button.setAttribute('aria-describedby', prompt.id);
+                button.setAttribute('aria-controls', button.dataset.answerTarget);
+
+                var sentence = prompt.querySelector('span');
+                var parts = sentence && sentence.textContent.split('________');
+                var isCloze = parts && parts.length === 2;
+                var line = answerLines.querySelector(isCloze ? 'input' : 'textarea').cloneNode();
+                if (isCloze) {
+                    line.setAttribute('aria-label', prompt.textContent.replace('________', '…'));
+                    sentence.replaceChildren(parts[0], line, parts[1]);
+                } else {
+                    line.setAttribute('aria-labelledby', prompt.id);
+                    prompt.after(line);
+                }
+            });
+
+            function runLessonAction(trigger) {
+                var action = trigger.dataset.lessonAction;
+                if (action === 'speak') {
+                    speak(trigger.dataset.word, trigger);
+                } else if (action === 'toggle-answer') {
+                    toggleAnswer(trigger);
+                } else if (action === 'reset-todos') {
+                    if (!window.confirm('确定要重置学习清单吗？')) return;
+                    checkboxes.forEach(function (checkbox) {
+                        pendingTodos[checkbox.dataset.todoCheck] = false;
+                    });
+                    todoStatus.textContent = saveTodoStates()
+                        ? '清单已重置。'
+                        : '清单已在本次浏览中重置，浏览器未能保存。';
+                }
+            }
+
+            document.addEventListener('click', function (event) {
+                var trigger = event.target.closest('[data-lesson-action]');
+                if (trigger) runLessonAction(trigger);
+            });
+
+            checkboxes.forEach(function (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    pendingTodos[checkbox.dataset.todoCheck] = checkbox.checked;
+                    todoStatus.textContent = saveTodoStates()
+                        ? '进度会保存在这台设备上。'
+                        : '浏览器未能保存，当前进度只保留在本次浏览中。';
+                });
+            });
+
+            window.addEventListener('storage', function (event) {
+                if (event.key !== todoStorageKey && event.key !== null) return;
+                var storedStates = readTodoStates();
+                if (storedStates !== null && event.storageArea === localStorage) {
+                    applyTodoStates(storedStates);
+                    if (!Object.keys(pendingTodos).length) {
+                        todoStatus.textContent = '已同步其他页面的学习进度。';
+                    }
+                }
+            });
+
+            var savedStates = readTodoStates();
+            applyTodoStates(savedStates === null ? todoStates : savedStates);
+            if (!canUseStorage()) {
+                todoStatus.textContent = '浏览器未能保存，当前进度只保留在本次浏览中。';
+            }
+        }());
+    </script>
+    <script src="../../js/common.js"></script>
+</body>
+</html>

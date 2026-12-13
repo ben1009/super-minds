@@ -19,6 +19,7 @@ SM3_U3_WATER = ROOT / 'sm3' / 'unit3' / 'saving-water.html'
 SM3_U5_PAST = ROOT / 'sm3' / 'unit5' / 'past-was-were.html'
 SM3_U6_COMPARATIVES = ROOT / 'sm3' / 'unit6' / 'comparatives-superlatives.html'
 SM3_U6_NUMBERS = ROOT / 'sm3' / 'unit6' / 'numbers-and-gadgets.html'
+SM3_U7_HOSPITAL = ROOT / 'sm3' / 'unit7' / 'in-the-hospital-vocabulary.html'
 SM3_U5_TRAP = ROOT / 'sm3' / 'unit5' / 'the-trap-vocabulary.html'
 
 # SM2 sample pages for cross-ref checks
@@ -85,7 +86,7 @@ class TestFolderStructure(unittest.TestCase):
                 self.assertTrue((ROOT / 'sm2' / d).is_dir())
 
     def test_sm3_unit_dirs(self):
-        for d in ['unit0', 'unit1', 'unit2', 'unit3', 'unit5']:
+        for d in ['unit0', 'unit1', 'unit2', 'unit3', 'unit5', 'unit6', 'unit7']:
             with self.subTest(dir=d):
                 self.assertTrue((ROOT / 'sm3' / d).is_dir())
 
@@ -125,6 +126,9 @@ class TestFolderStructure(unittest.TestCase):
         self.assertTrue(SM3_U3_WATER.exists())
         self.assertTrue(SM3_U5_PAST.exists())
         self.assertTrue(SM3_U5_TRAP.exists())
+        self.assertTrue(SM3_U6_COMPARATIVES.exists())
+        self.assertTrue(SM3_U6_NUMBERS.exists())
+        self.assertTrue(SM3_U7_HOSPITAL.exists())
 
 
 # ============================================================
@@ -1023,6 +1027,55 @@ class TestSM3Unit6NumbersAndGadgets(unittest.TestCase):
                 self.assertIn(text, self.html)
 
 
+class TestSM3Unit7Hospital(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read(SM3_U7_HOSPITAL)
+
+    def test_phrases_and_homework(self):
+        phrases = re.findall(r'<button[^>]+data-lesson-action="speak"[^>]*>([^<]+)</button>', self.html)
+        self.assertEqual(len(phrases), 24)
+        self.assertEqual(phrases[2:5], ['see you later', 'Thanks so much.', "There's no answer."])
+        self.assertIn('in hospital', phrases)
+        self.assertIn("Student's Book 第 85 页", self.html)
+        self.assertIn('In the Hospital', self.html)
+        self.assertNotIn('data-action=', self.html)
+
+    def test_cloze_prompts_keep_blanks_in_source_order(self):
+        cloze = self.html.split('aria-labelledby="cloze-heading"', 1)[1].split('</section>', 1)[0]
+        prompts = re.findall(r'<span[^>]*>([^<]*________[^<]*)</span>', cloze)
+        self.assertEqual(prompts, [
+            'Here we ________.', 'Go ________ in.', 'See you ________.',
+            'There ________ no answer.', 'Go in ________.', '________ you all right?',
+            'Get a text ________.', 'In ________.', 'Something ________ right.',
+            "It's a ________!", 'Play a ________ on sb.', "It's so nice ________ you to...",
+            'What do you want ________...?', 'Leave us ________!', 'You know what I ________.',
+            'No ________.', 'Go ________.', '________ a moment.', 'Need an ________.',
+            'I ________...', 'Lie ________ on the bed.', 'Have ________.', 'Get ________.',
+        ])
+
+    def test_worksheet_answers_in_source_order(self):
+        translations = [
+            'Here we are.', 'No way.', 'get a text message', 'Leave us alone!',
+            'Are you all right?', 'in hospital', 'for a moment', 'Go right in.',
+            'I mean...', "It's a trap!", "Something isn't right.", 'have to',
+            'See you later.', 'play a trick on somebody', 'need an injection',
+            'You know what I want.', 'Go in quietly.', 'Lie down on the bed.',
+            'Go outside.', 'What do you want from us?', 'get better',
+            "It's so nice of you to...", "There's no answer.",
+        ]
+        cloze = [
+            'are', 'right', 'later', 'is', 'quietly', 'Are', 'message', 'hospital',
+            "isn't", 'trap', 'trick', 'of', 'from', 'alone', 'want', 'way', 'outside',
+            'For', 'injection', 'mean', 'down', 'to', 'better',
+        ]
+        for section, answers in [('translation', translations), ('cloze', cloze)]:
+            with self.subTest(section=section):
+                items = re.findall(rf'<span id="({section}-answer-\d+)"[^>]*>([^<]+)</span>', self.html)
+                self.assertEqual(items, [(f'{section}-answer-{i:02}', answer)
+                                         for i, answer in enumerate(answers, 1)])
+
+
 class TestSM3Unit1Cloze(unittest.TestCase):
     """Test the inline cloze passage section."""
 
@@ -1116,7 +1169,8 @@ class TestCommonJSNavStructure(unittest.TestCase):
         self.assertEqual(self.js.count("buildSm3Menu('../../sm3/')"), 4)
         self.assertEqual(self.js.count("buildSm3Menu('../../../sm3/')"), 1)
         self.assertEqual(self.js.count("buildSm3CompactLinks('../../../sm3/')"), 2)
-        self.assertEqual(self.js.count("buildSm3Menu('../')"), 6)
+        sm3_units = {page.parent for page in (ROOT / 'sm3').glob('unit*/*.html')}
+        self.assertEqual(self.js.count("buildSm3Menu('../')"), len(sm3_units))
 
     def test_build_pattern_b_has_sm3_rendering(self):
         self.assertIn('hasSm3', self.js)
@@ -1199,7 +1253,8 @@ class TestAssetPathsDepth(unittest.TestCase):
     def test_sm3_pages_depth2(self):
         """SM3 pages are at depth 2, use ../../ for root."""
         for p in [SM3_U0, SM3_U1, SM3_U1_STORY, SM3_U2, SM3_U2_BREAKFAST,
-                  SM3_U3_ROUTINES, SM3_U3_WATER, SM3_U5_PAST]:
+                  SM3_U3_ROUTINES, SM3_U3_WATER, SM3_U5_PAST, SM3_U5_TRAP,
+                  SM3_U6_COMPARATIVES, SM3_U6_NUMBERS, SM3_U7_HOSPITAL]:
             html = read(p)
             with self.subTest(file=p.name):
                 self.assertIn('../../favicon.svg', html)
@@ -1330,6 +1385,7 @@ class TestIndexPage(unittest.TestCase):
                     'sm3/unit6/comparatives-superlatives.html',
                     'sm3/unit6/numbers-and-gadgets.html',
                 )),
+                ('sm3-unit-7-heading', ('sm3/unit7/in-the-hospital-vocabulary.html',)),
             )),
         )
 

@@ -2,6 +2,14 @@
 
 ## Recently Completed
 
+### SM3 Unit 7 In the Hospital Lesson From PDF ✅
+
+- [x] Created `sm3/unit7/in-the-hospital-vocabulary.html` from `Superminds 3 Unit 7-3.pdf`.
+- [x] Added all 23 numbered phrases, the extra “Thanks so much” phrase, usage notes, and speech playback.
+- [x] Added both 23-item exercises with space to type answers, “显示答案” / “隐藏答案” controls, and a saved study checklist.
+- [x] Added the lesson to the Unit 7 homepage group and shared SM3 dropdowns.
+- [x] Updated the README, TESTING guide, and AGENTS inventory, with regression checks for the worksheet answers, navigation, and checklist.
+
 ### Homepage Course and Unit Groups ✅
 
 - [x] Grouped lessons in expandable SM2 and SM3 course sections with unit headings and item counts.
