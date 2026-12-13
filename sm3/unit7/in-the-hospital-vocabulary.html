@@ -466,7 +466,7 @@
                     saveTodoStates().then(function (saved) {
                         todoStatus.textContent = saved
                             ? '清单已重置。'
-                            : '清单已在本次浏览中重置，浏览器未能安全保存。';
+                            : '清单已在本次浏览中重置，浏览器未能保存进度。';
                     });
                 }
             }
@@ -482,7 +482,7 @@
                     saveTodoStates().then(function (saved) {
                         todoStatus.textContent = saved
                             ? '进度会保存在这台设备上。'
-                            : '浏览器未能安全保存，当前进度只保留在本次浏览中。';
+                            : '浏览器未能保存进度，当前进度只保留在本次浏览中。';
                     });
                 });
             });
@@ -501,7 +501,7 @@
             var savedStates = readTodoStates();
             applyTodoStates(savedStates === null ? todoStates : savedStates);
             if (!canUseStorage() || !navigator.locks || typeof navigator.locks.request !== 'function') {
-                todoStatus.textContent = '浏览器未能安全保存，当前进度只保留在本次浏览中。';
+                todoStatus.textContent = '浏览器未能保存进度，当前进度只保留在本次浏览中。';
             }
         }());
     </script>
