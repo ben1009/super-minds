@@ -49,8 +49,9 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 │   ├── unit2/
 │   ├── unit3/
 │   ├── unit5/
-│   └── unit6/
-│       └── assets/
+│   ├── unit6/
+│   │   └── assets/
+│   └── unit7/
 ├── README.md
 ├── TESTING.md
 ├── todo.md
@@ -89,6 +90,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 | `sm3/unit5/the-trap-vocabulary.html` | SM3 Unit 5 The Trap 词汇、语言点与句子练习，基于新增 PDF |
 | `sm3/unit6/comparatives-superlatives.html` | SM3 Unit 6 比较级/最高级、家庭照片与 Friendly Farm 漫画、例句与练习，基于新增 PDF |
 | `sm3/unit6/numbers-and-gadgets.html` | SM3 Unit 6 数字词汇、Hindu-Arabic numbers、序数词与 Gadgets 作业，基于新增 PDF |
+| `sm3/unit7/in-the-hospital-vocabulary.html` | SM3 Unit 7 Lesson 3 In the Hospital 习惯用语、翻译与填空练习，基于新增 PDF |
 
 ## Shared Architecture
 
@@ -260,6 +262,20 @@ Required content:
 - Homework directions for Student's Book pages 78 and 81 and Grammar Book Unit 6.
 
 Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate.
+
+## SM3 Unit 7 In the Hospital Notes
+
+`sm3/unit7/in-the-hospital-vocabulary.html` is based on `Superminds 3 Unit 7-3.pdf`.
+
+Required content:
+
+- All 23 numbered phrases and the extra unnumbered `Thanks so much` phrase.
+- The PDF usage notes, including `right` in `go right in`, `quietly`, `in hospital`, `get`, and `It's so nice of you to...`.
+- Both 23-item source exercises: Chinese-to-English translation and missing-word cloze, preserving their order and blanks.
+- Homework directions to read and retell the Student's Book page 85 story, without inventing story text absent from the PDF.
+- Todo checklist using localStorage key `sm3Unit7HospitalTodos`.
+
+Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate. Answer buttons display “显示答案” and “隐藏答案” and update `aria-expanded`.
 
 ## Baseball Generation
 

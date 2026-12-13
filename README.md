@@ -127,6 +127,12 @@ The baseball Unit 8 page is generated from `sm2/unit8/gerunds-ball-sports.html` 
     - Numbers and Hindu-Arabic numerals vocabulary, grammar notes, and ordinals
     - Full bilingual translation practice and homework directions from the Unit 6-3 PDF
 
+12. **Unit 7 Lesson 3 - In the Hospital:** `sm3/unit7/in-the-hospital-vocabulary.html`
+    - 23 numbered phrases plus the extra “Thanks so much” phrase from the Unit 7-3 PDF
+    - Bilingual phrase notes, speech playback, and 23 questions each for translation and cloze practice
+    - Students can type their answers and compare them with the model answers before leaving the page
+    - Homework reminder for the Student's Book page 85 story and a saved study checklist
+
 ## Access
 
 Open the published site here:
@@ -163,8 +169,9 @@ https://ben1009.github.io/super-minds/
 │   │   └── assets/
 │   ├── unit3/
 │   ├── unit5/
-│   └── unit6/
-│       └── assets/
+│   ├── unit6/
+│   │   └── assets/
+│   └── unit7/
 ├── README.md
 ├── TESTING.md
 ├── AGENTS.md

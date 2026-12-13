@@ -254,6 +254,9 @@ jobs:
           echo "  ⚠️ test.sh not found"
         fi
         
+    - name: Check SM3 lessons and shared navigation
+      run: python3 -m unittest scripts/test_sm3_pages.py
+
     - name: Setup Node.js for Browser Test
       uses: actions/setup-node@v4
       with:

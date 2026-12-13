@@ -24,7 +24,9 @@ const HOMEWORK_CHECKBOX_SELECTOR = '[data-progress-checkbox="homework"], .check-
 function toggleMobileMenu() {
     const menu = document.getElementById('mobileMenu');
     if (menu) {
-        menu.classList.toggle('hidden');
+        const hidden = menu.classList.toggle('hidden');
+        const button = document.querySelector('#site-nav button[data-action="toggle-mobile-menu"]');
+        if (button) button.setAttribute('aria-expanded', String(!hidden));
     }
 }
 
@@ -379,7 +381,8 @@ const SM3_NAV_PAGES = [
     { key: 'sm3-unit5-past', path: 'unit5/past-was-were.html', label: '🕰️ Unit 5 Was / Were', compactLabel: '🕰️ SM3 Unit 5 Was / Were' },
     { key: 'sm3-unit5-trap', path: 'unit5/the-trap-vocabulary.html', label: '🦈 Unit 5 The Trap', compactLabel: '🦈 SM3 Unit 5 The Trap' },
     { key: 'sm3-unit6-comparatives', path: 'unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives', compactLabel: '📏 SM3 Unit 6 Comparatives' },
-    { key: 'sm3-unit6-numbers', path: 'unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers', compactLabel: '🔢 SM3 Unit 6 Numbers' }
+    { key: 'sm3-unit6-numbers', path: 'unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers', compactLabel: '🔢 SM3 Unit 6 Numbers' },
+    { key: 'sm3-unit7-hospital', path: 'unit7/in-the-hospital-vocabulary.html', label: '🏥 Unit 7 In the Hospital', compactLabel: '🏥 SM3 Unit 7 In the Hospital' }
 ];
 
 function buildSm3Menu(relativePrefix) {
@@ -771,6 +774,11 @@ NAV_LINKS.B_sm3_unit6 = {
     sm3: buildSm3Menu('../')
 };
 
+NAV_LINKS.B_sm3_unit7 = {
+    ...NAV_LINKS.B_sm3_unit6,
+    sm3: buildSm3Menu('../')
+};
+
 function getUnitFromActive(active) {
     if (active.startsWith('baseball-unit7')) return 'baseball-unit7';
     if (active.startsWith('baseball-unit8')) return 'baseball-unit8';
@@ -780,6 +788,7 @@ function getUnitFromActive(active) {
     if (active.startsWith('sm3-unit3')) return 'sm3_unit3';
     if (active.startsWith('sm3-unit5')) return 'sm3_unit5';
     if (active.startsWith('sm3-unit6')) return 'sm3_unit6';
+    if (active.startsWith('sm3-unit7')) return 'sm3_unit7';
     if (active.startsWith('unit7')) return 'unit7';
     if (active.startsWith('unit8')) return 'unit8';
     if (active.startsWith('unit9')) return 'unit9';
@@ -810,7 +819,24 @@ function renderNav(config) {
     // Bind mobile menu toggle via addEventListener instead of inline onclick
     const mobileBtn = document.querySelector('#site-nav button[data-action="toggle-mobile-menu"]');
     if (mobileBtn) {
+        const nav = mobileBtn.closest('nav');
+        mobileBtn.setAttribute('aria-controls', 'mobileMenu');
+        mobileBtn.setAttribute('aria-expanded', 'false');
         mobileBtn.addEventListener('click', toggleMobileMenu);
+        document.addEventListener('keydown', function(event) {
+            if (event.defaultPrevented || mobileBtn.getAttribute('aria-expanded') !== 'true') return;
+            if (event.key === 'Escape' && mobileBtn.getClientRects().length) {
+                toggleMobileMenu();
+                mobileBtn.focus();
+            } else if (event.key === 'Tab' && nav.contains(event.target)) {
+                // Wait for Tab to move focus. Closing on pointer blur moves the lesson before the click lands.
+                requestAnimationFrame(function() {
+                    if (!nav.contains(document.activeElement) && mobileBtn.getAttribute('aria-expanded') === 'true') {
+                        toggleMobileMenu();
+                    }
+                });
+            }
+        });
     }
 }
 
@@ -876,7 +902,8 @@ function buildNavPatternA(active) {
         sm2Group('Unit 2', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit2'); })),
         sm2Group('Unit 3', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit3'); })),
         sm2Group('Unit 5', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit5'); })),
-        sm2Group('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); }))
+        sm2Group('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); })),
+        sm2Group('Unit 7', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit7'); }))
     ].join('\n                            ') : '';
 
     var mobileSm3Groups = hasSm3 ? [
@@ -885,7 +912,8 @@ function buildNavPatternA(active) {
         mobileGroup('Unit 2', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit2'); })),
         mobileGroup('Unit 3', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit3'); })),
         mobileGroup('Unit 5', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit5'); })),
-        mobileGroup('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); }))
+        mobileGroup('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); })),
+        mobileGroup('Unit 7', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit7'); }))
     ].join('\n                        ') : '';
 
     var mobileSm2Content = [
@@ -1001,7 +1029,8 @@ function buildNavPatternB(active, brandIcon) {
         sm2Group('Unit 2', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit2'); })),
         sm2Group('Unit 3', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit3'); })),
         sm2Group('Unit 5', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit5'); })),
-        sm2Group('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); }))
+        sm2Group('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); })),
+        sm2Group('Unit 7', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit7'); }))
     ].join('\n                            ') : '';
 
     var mobileSm3Groups = hasSm3 ? [
@@ -1010,7 +1039,8 @@ function buildNavPatternB(active, brandIcon) {
         mobileGroup('Unit 2', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit2'); })),
         mobileGroup('Unit 3', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit3'); })),
         mobileGroup('Unit 5', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit5'); })),
-        mobileGroup('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); }))
+        mobileGroup('Unit 6', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit6'); })),
+        mobileGroup('Unit 7', links.sm3.pages.filter(function(p) { return p.key.startsWith('sm3-unit7'); }))
     ].join('\n                        ') : '';
 
     var mobileSm2Content = [

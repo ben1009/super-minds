@@ -626,8 +626,18 @@ jobs:
         });
 
         // ============================================
-        // SM3 Unit 6 Numbers Tests
+        // SM3 Unit 6 Numbers and Unit 7 navigation
         // ============================================
+        const hospitalPath = 'sm3/unit7/in-the-hospital-vocabulary.html';
+        const hospitalUrl = 'http://localhost:8000/' + hospitalPath;
+
+        async function expectHospitalLinks(page) {
+          const links = page.locator('#site-nav a[href$="in-the-hospital-vocabulary.html"]');
+          await expect(links).toHaveCount(2);
+          await expect(page.locator('#mobileMenu a[href$="in-the-hospital-vocabulary.html"]')).toHaveCount(1);
+          expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual([hospitalUrl, hospitalUrl]);
+        }
+
         test.describe('SM3 Unit 6 Numbers', () => {
           const lessonPath = 'sm3/unit6/numbers-and-gadgets.html';
           const lessonUrl = 'http://localhost:8000/' + lessonPath;
@@ -655,10 +665,12 @@ jobs:
             'sm3/unit3/daily-routines-frequency-adverbs.html',
             'sm3/unit5/past-was-were.html',
             'sm3/unit6/comparatives-superlatives.html',
+            hospitalPath,
           ]) {
             test(`desktop and mobile dropdowns reach Numbers from ${source}`, async ({ page }) => {
               await page.setViewportSize({ width: 1280, height: 720 });
               await page.goto('http://localhost:8000/' + source);
+              await expectHospitalLinks(page);
               const links = page.locator('#site-nav a[href$="numbers-and-gadgets.html"]');
               await expect(links).toHaveCount(2);
               for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
@@ -685,6 +697,7 @@ jobs:
             test(`Pattern C desktop and mobile navigation reaches Numbers from ${source}`, async ({ page }) => {
               const href = '../../../sm3/unit6/numbers-and-gadgets.html';
               await page.goto('http://localhost:8000/' + source);
+              await expectHospitalLinks(page);
               const links = page.locator('#site-nav a[href="' + href + '"]');
               await expect(links).toHaveCount(2);
               const trigger = page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' });
@@ -781,6 +794,149 @@ jobs:
             await expect(controls.nth(1).locator('.answer')).toBeHidden();
             await expect(menu).toHaveClass(/(^|\s)hidden(\s|$)/);
             expect(errors).toEqual([]);
+          });
+        });
+
+        test.describe('SM3 Unit 7 In the Hospital', () => {
+          test.use({ viewport: { width: 320, height: 568 } });
+
+          test('homepage and keyboard navigation lead into the lesson', async ({ page }) => {
+            await page.goto('http://localhost:8000/');
+            await page.locator('#sm3-course-list > summary').click();
+            await page.locator(`#sm3-course-list a[href="${hospitalPath}"]`).click();
+            await expect(page).toHaveURL(hospitalUrl);
+            const menu = page.locator('#mobileMenu');
+            const toggle = page.locator('#site-nav button[aria-controls="mobileMenu"]');
+            await toggle.press('Enter');
+            await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+            const lesson = menu.locator('a[href$="in-the-hospital-vocabulary.html"]');
+            await expect(lesson).toBeVisible();
+            await lesson.press('Escape');
+            await expect(toggle).toBeFocused();
+            await expect(menu).toBeHidden();
+            await toggle.press('Space');
+            await menu.locator('a:visible').last().press('Tab');
+            await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+            await expect(page.locator('[data-lesson-action="speak"]').first()).toBeFocused();
+          });
+
+          test('an open menu leaves phrase clicks alone and still responds to Escape', async ({ page }) => {
+            await page.setViewportSize({ width: 600, height: 1000 });
+            await page.goto(hospitalUrl);
+            await page.evaluate(() => {
+              window.playedPhrases = [];
+              window.speak = word => window.playedPhrases.push(word);
+            });
+            const toggle = page.locator('#site-nav button[aria-controls="mobileMenu"]');
+            await toggle.click();
+            await page.locator('#mobileMenu details[open] > summary').click();
+            await page.locator('[data-lesson-action="speak"]').first().click();
+            expect(await page.evaluate(() => window.playedPhrases)).toEqual(['Here we are.']);
+            await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+            await page.locator('#site-nav').getByText('Super Minds', { exact: true }).click();
+            await page.keyboard.press('Escape');
+            await expect(toggle).toBeFocused();
+            await expect(page.locator('#mobileMenu')).toBeHidden();
+          });
+
+          test('each worksheet button describes its prompt and controls its own answer', async ({ page }) => {
+            await page.goto(hospitalUrl);
+            const cards = page.locator('.practice-card');
+            await expect(cards).toHaveCount(46);
+            await expect(page.locator('[aria-labelledby="translation-heading"] .practice-card textarea')).toHaveCount(23);
+            await expect(page.locator('[aria-labelledby="cloze-heading"] .practice-card p input')).toHaveCount(23);
+            expect(await cards.evaluateAll(items => items.every(card => {
+              const toggle = card.querySelector('button');
+              const answer = card.querySelector('.answer-pill');
+              return document.getElementById(toggle.getAttribute('aria-describedby')) === card.querySelector('p')
+                && document.getElementById(toggle.getAttribute('aria-controls')) === answer && answer.hidden;
+            }))).toBe(true);
+            const translation = cards.first().locator('button');
+            const attempt = cards.first().getByRole('textbox', { name: /我们到了/ });
+            await attempt.fill('Here we are!');
+            await translation.click();
+            await expect(translation).toHaveText('隐藏答案');
+            await expect(attempt).toHaveValue('Here we are!');
+            const cloze = page.locator('button[aria-controls="cloze-answer-18"]');
+            const blank = page.getByRole('textbox', { name: /a moment/ });
+            await blank.fill('for');
+            await cloze.press('Enter');
+            await expect(page.locator('#cloze-answer-18')).toBeVisible();
+            await expect(cloze).toHaveAttribute('aria-expanded', 'true');
+            await cloze.press('Space');
+            await expect(cloze).toHaveText('显示答案');
+            await expect(page.locator('#cloze-answer-18')).toBeHidden();
+            await expect(blank).toHaveValue('for');
+            await expect(page.locator('#translation-answer-01')).toBeVisible();
+            await expect(page.locator('#mobileMenu')).toBeHidden();
+          });
+
+          test('checklist count stays readable and tapping the row padding saves progress', async ({ page }) => {
+            await page.goto(hospitalUrl);
+            const count = page.locator('#progress-text');
+            await expect(count).toHaveText('0/4 完成');
+            expect(await count.evaluate(el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight)))).toBe(true);
+            await page.locator('.todo-item').first().click({ position: { x: 12, y: 9 } });
+            await expect(count).toHaveText('1/4 完成');
+            await expect(page.locator('.todo-item.completed')).toHaveCSS('opacity', '1');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true });
+            await page.reload();
+            await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
+            page.once('dialog', dialog => dialog.accept());
+            await page.locator('[data-lesson-action="reset-todos"]').click();
+            await expect(count).toHaveText('0/4 完成');
+            await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+          });
+
+          test('a checklist change preserves progress saved before the storage event arrives', async ({ page }) => {
+            await page.goto(hospitalUrl);
+            // A same-page write updates storage without notifying this document.
+            await page.evaluate(() => localStorage.setItem('sm3Unit7HospitalTodos', JSON.stringify({ phrases: true })));
+            await page.locator('[data-todo-check="translate"]').check();
+            await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true });
+            await page.reload();
+            await expect(page.locator('[data-todo-check="phrases"]')).toBeChecked();
+            await expect(page.locator('[data-todo-check="translate"]')).toBeChecked();
+          });
+
+          test('a failed checklist save can recover alongside changes from another tab', async ({ page, context }) => {
+            const other = await context.newPage();
+            await page.goto(hospitalUrl);
+            await other.goto(hospitalUrl);
+            await page.evaluate(() => {
+              const write = Storage.prototype.setItem;
+              Storage.prototype.setItem = function() {
+                Storage.prototype.setItem = write;
+                throw new DOMException('Storage full', 'QuotaExceededError');
+              };
+            });
+            await page.locator('[data-todo-check="phrases"]').check();
+            await expect(page.locator('#todo-status')).toContainText('未能保存');
+            await expect(page.locator('#progress-text')).toHaveText('1/4 完成');
+            await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
+            await other.locator('[data-todo-check="translate"]').check();
+            await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
+            await expect(page.locator('#todo-status')).toContainText('未能保存');
+            await page.locator('[data-todo-check="cloze"]').check();
+            await expect(other.locator('#progress-text')).toHaveText('3/4 完成');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true, cloze: true });
+            await page.reload();
+            await expect(page.locator('#progress-text')).toHaveText('3/4 完成');
+          });
+
+          test('simultaneous checklist changes in two tabs keep both items saved', async ({ page, context }) => {
+            const other = await context.newPage();
+            await page.goto(hospitalUrl);
+            await other.goto(hospitalUrl);
+
+            await Promise.all([
+              page.locator('[data-todo-check="phrases"]').check(),
+              other.locator('[data-todo-check="translate"]').check(),
+            ]);
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true });
+            await page.reload();
+            await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
           });
         });
 
