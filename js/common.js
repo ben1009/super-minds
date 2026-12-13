@@ -1188,27 +1188,41 @@ window.toggleReveal = function(id) {
  * @param {string} text - The text to speak
  * @param {HTMLElement} cardElement - Optional card element to animate
  */
-if (typeof speak !== 'function') {
+if (typeof window.speak !== 'function') {
     window.speak = function(text, cardElement) {
-        if (!window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
+        var synthesis = window.speechSynthesis;
+        if (!synthesis || typeof window.SpeechSynthesisUtterance !== 'function' || !text) return false;
 
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new window.SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
         utter.rate = 0.8;
 
         if (cardElement) {
-            // Clear speaking state from all other cards
-            document.querySelectorAll('.speaking').forEach(function(c) {
-                if (c !== cardElement) c.classList.remove('speaking');
-            });
-            cardElement.classList.add('speaking');
+            utter.onstart = function() {
+                document.querySelectorAll('.speaking').forEach(function(c) {
+                    if (c !== cardElement) c.classList.remove('speaking');
+                });
+                cardElement.classList.add('speaking');
+            };
             utter.onend = utter.onerror = function() {
                 cardElement.classList.remove('speaking');
             };
         }
 
-        window.speechSynthesis.speak(utter);
+        try {
+            if (typeof synthesis.resume === 'function') {
+                try {
+                    synthesis.resume();
+                } catch (resumeError) {
+                    // Continue to speak even if this browser cannot resume playback.
+                }
+            }
+            synthesis.speak(utter);
+            return true;
+        } catch (error) {
+            if (cardElement) cardElement.classList.remove('speaking');
+            return false;
+        }
     };
 }
 

@@ -848,27 +848,52 @@ jobs:
             expect(await cards.evaluateAll(items => items.every(card => {
               const toggle = card.querySelector('button');
               const answer = card.querySelector('.answer-pill');
+              const line = card.querySelector('.answer-line');
               return document.getElementById(toggle.getAttribute('aria-describedby')) === card.querySelector('p')
-                && document.getElementById(toggle.getAttribute('aria-controls')) === answer && answer.hidden;
+                && document.getElementById(toggle.getAttribute('aria-controls')) === line && answer.hidden;
             }))).toBe(true);
             const translation = cards.first().locator('button');
             const attempt = cards.first().getByRole('textbox', { name: /我们到了/ });
-            await attempt.fill('Here we are!');
+            await attempt.fill('Here is home.');
             await translation.click();
             await expect(translation).toHaveText('隐藏答案');
-            await expect(attempt).toHaveValue('Here we are!');
-            const cloze = page.locator('button[aria-controls="cloze-answer-18"]');
+            await expect(attempt).toHaveValue('Here we are.');
+            await expect(attempt).toHaveAttribute('readonly', '');
+            await translation.click();
+            await expect(translation).toHaveText('显示答案');
+            await expect(attempt).toHaveValue('Here is home.');
+            const cloze = page.locator('button[aria-controls="cloze-answer-18-line"]');
             const blank = page.getByRole('textbox', { name: /a moment/ });
             await blank.fill('for');
             await cloze.press('Enter');
-            await expect(page.locator('#cloze-answer-18')).toBeVisible();
+            await expect(blank).toHaveValue('For');
+            await expect(page.locator('#cloze-answer-18')).toBeHidden();
             await expect(cloze).toHaveAttribute('aria-expanded', 'true');
             await cloze.press('Space');
             await expect(cloze).toHaveText('显示答案');
             await expect(page.locator('#cloze-answer-18')).toBeHidden();
             await expect(blank).toHaveValue('for');
-            await expect(page.locator('#translation-answer-01')).toBeVisible();
+            await expect(page.locator('#translation-answer-01')).toBeHidden();
             await expect(page.locator('#mobileMenu')).toBeHidden();
+          });
+
+          test('pronunciation buttons speak the phrase without cancelling playback', async ({ page }) => {
+            await page.goto(hospitalUrl);
+            await page.evaluate(() => {
+              window.__spokenPhrases = [];
+              window.__speechCancelCalls = 0;
+              Object.defineProperty(window.speechSynthesis, 'speak', {
+                configurable: true,
+                value: utterance => window.__spokenPhrases.push(utterance.text),
+              });
+              Object.defineProperty(window.speechSynthesis, 'cancel', {
+                configurable: true,
+                value: () => window.__speechCancelCalls += 1,
+              });
+            });
+            await page.locator('.phrase-play').first().click();
+            await expect.poll(() => page.evaluate(() => window.__spokenPhrases)).toEqual(['Here we are.']);
+            await expect.poll(() => page.evaluate(() => window.__speechCancelCalls)).toBe(0);
           });
 
           test('checklist count stays readable and tapping the row padding saves progress', async ({ page }) => {

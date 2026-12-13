@@ -52,6 +52,12 @@
         }
         input.answer-line { width: 11ch; max-width: 100%; text-align: center; }
         textarea.answer-line { display: block; resize: vertical; field-sizing: content; }
+        .answer-line-revealed {
+            border-bottom-color: #16a34a;
+            background: #f0fdf4;
+            color: #166534;
+            font-weight: 700;
+        }
         .answer-pill {
             border-radius: .75rem;
             background: #f0fdf4;
@@ -424,9 +430,20 @@
 
             function toggleAnswer(button) {
                 var answer = document.getElementById(button.dataset.answerTarget);
-                if (!answer) return;
-                var isVisible = answer.hidden;
-                answer.hidden = !isVisible;
+                var line = document.getElementById(button.dataset.answerTarget + '-line');
+                if (!answer || !line) return;
+                var isVisible = button.getAttribute('aria-expanded') !== 'true';
+                if (isVisible) {
+                    button.dataset.previousValue = line.value;
+                    line.value = answer.textContent.trim();
+                    line.readOnly = true;
+                    line.classList.add('answer-line-revealed');
+                } else {
+                    line.value = button.dataset.previousValue || '';
+                    line.readOnly = false;
+                    line.classList.remove('answer-line-revealed');
+                    delete button.dataset.previousValue;
+                }
                 button.textContent = isVisible ? '隐藏答案' : '显示答案';
                 button.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
             }
@@ -436,12 +453,13 @@
                 var prompt = button.closest('.practice-card').querySelector('p');
                 prompt.id = button.dataset.answerTarget + '-prompt';
                 button.setAttribute('aria-describedby', prompt.id);
-                button.setAttribute('aria-controls', button.dataset.answerTarget);
+                button.setAttribute('aria-controls', button.dataset.answerTarget + '-line');
 
                 var sentence = prompt.querySelector('span');
                 var parts = sentence && sentence.textContent.split('________');
                 var isCloze = parts && parts.length === 2;
                 var line = answerLines.querySelector(isCloze ? 'input' : 'textarea').cloneNode();
+                line.id = button.dataset.answerTarget + '-line';
                 if (isCloze) {
                     line.setAttribute('aria-label', prompt.textContent.replace('________', '…'));
                     sentence.replaceChildren(parts[0], line, parts[1]);
@@ -454,7 +472,7 @@
             function runLessonAction(trigger) {
                 var action = trigger.dataset.lessonAction;
                 if (action === 'speak') {
-                    speak(trigger.dataset.word, trigger);
+                    if (typeof window.speak === 'function') window.speak(trigger.dataset.word, trigger);
                 } else if (action === 'toggle-answer') {
                     toggleAnswer(trigger);
                 } else if (action === 'reset-todos') {
