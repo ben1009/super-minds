@@ -1,8 +1,5 @@
 // Unit 8 Grammar Homework - Interactive Functions
 
-let currentUtter = null;
-
-
 function toggleTrans(card) {
     const content = card.querySelector('.trans-content');
     const toggle = card.querySelector('.trans-toggle');
@@ -31,42 +28,13 @@ function toggleDialog(card) {
 }
 
 function speakText(btn, text) {
-    if (!('speechSynthesis' in window)) {
-        alert('您的浏览器不支持发音功能');
-        return;
-    }
-    const synth = window.speechSynthesis;
-    const isSpeaking = btn.classList.contains('speaking');
-    
-    if (currentUtter) synth.cancel();
-    
-    document.querySelectorAll('.audio-btn').forEach(b => {
-        b.classList.remove('speaking');
-        b.textContent = '🔊 点击发音';
+    window.speak(text, btn, {
+        rate: 0.85,
+        toggle: true,
+        onPlayingChange(playing) {
+            btn.textContent = playing ? '⏹ 停止发音' : '🔊 点击发音';
+        }
     });
-    
-    if (isSpeaking) {
-        currentUtter = null;
-        return;
-    }
-    
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
-    utter.rate = 0.85;
-    utter.pitch = 1;
-    
-    utter.onstart = () => {
-        btn.classList.add('speaking');
-        btn.textContent = '⏹ 停止发音';
-    };
-    utter.onend = () => {
-        btn.classList.remove('speaking');
-        btn.textContent = '🔊 点击发音';
-        currentUtter = null;
-    };
-    
-    currentUtter = utter;
-    synth.speak(utter);
 }
 
 function toggleBlank(wrapper) {
