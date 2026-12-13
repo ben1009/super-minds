@@ -479,6 +479,8 @@
             checkboxes.forEach(function (checkbox) {
                 checkbox.addEventListener('change', function () {
                     pendingTodos[checkbox.dataset.todoCheck] = checkbox.checked;
+                    var latestStates = readTodoStates();
+                    applyTodoStates(latestStates === null ? todoStates : latestStates);
                     saveTodoStates().then(function (saved) {
                         todoStatus.textContent = saved
                             ? '进度会保存在这台设备上。'

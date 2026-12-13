@@ -913,6 +913,8 @@ jobs:
             });
             await page.locator('[data-todo-check="phrases"]').check();
             await expect(page.locator('#todo-status')).toContainText('未能保存');
+            await expect(page.locator('#progress-text')).toHaveText('1/4 完成');
+            await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
             await other.locator('[data-todo-check="translate"]').check();
             await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
             await expect(page.locator('#todo-status')).toContainText('未能保存');
