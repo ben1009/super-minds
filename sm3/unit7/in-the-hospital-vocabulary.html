@@ -368,15 +368,31 @@
             }
 
             function saveTodoStates() {
-                // Another tab may have saved progress before its storage event reaches this page.
-                applyTodoStates(readTodoStates() || todoStates);
-                try {
-                    localStorage.setItem(todoStorageKey, JSON.stringify(todoStates));
-                    pendingTodos = {};
-                    return true;
-                } catch (error) {
-                    return false;
+                if (!navigator.locks || typeof navigator.locks.request !== 'function') {
+                    return Promise.resolve(false);
                 }
+
+                // Web Locks serialize the full read–merge–write transaction across tabs.
+                return navigator.locks.request(todoStorageKey, function () {
+                    var storedStates = readTodoStates();
+                    if (storedStates === null) return false;
+
+                    var savedChanges = Object.assign({}, pendingTodos);
+                    var mergedStates = Object.assign({}, storedStates, savedChanges);
+                    try {
+                        localStorage.setItem(todoStorageKey, JSON.stringify(mergedStates));
+                    } catch (error) {
+                        return false;
+                    }
+
+                    Object.keys(savedChanges).forEach(function (key) {
+                        if (pendingTodos[key] === savedChanges[key]) delete pendingTodos[key];
+                    });
+                    applyTodoStates(mergedStates);
+                    return true;
+                }).catch(function () {
+                    return false;
+                });
             }
 
             function canUseStorage() {
@@ -446,9 +462,12 @@
                     checkboxes.forEach(function (checkbox) {
                         pendingTodos[checkbox.dataset.todoCheck] = false;
                     });
-                    todoStatus.textContent = saveTodoStates()
-                        ? '清单已重置。'
-                        : '清单已在本次浏览中重置，浏览器未能保存。';
+                    applyTodoStates(todoStates);
+                    saveTodoStates().then(function (saved) {
+                        todoStatus.textContent = saved
+                            ? '清单已重置。'
+                            : '清单已在本次浏览中重置，浏览器未能安全保存。';
+                    });
                 }
             }
 
@@ -460,9 +479,11 @@
             checkboxes.forEach(function (checkbox) {
                 checkbox.addEventListener('change', function () {
                     pendingTodos[checkbox.dataset.todoCheck] = checkbox.checked;
-                    todoStatus.textContent = saveTodoStates()
-                        ? '进度会保存在这台设备上。'
-                        : '浏览器未能保存，当前进度只保留在本次浏览中。';
+                    saveTodoStates().then(function (saved) {
+                        todoStatus.textContent = saved
+                            ? '进度会保存在这台设备上。'
+                            : '浏览器未能安全保存，当前进度只保留在本次浏览中。';
+                    });
                 });
             });
 
@@ -479,8 +500,8 @@
 
             var savedStates = readTodoStates();
             applyTodoStates(savedStates === null ? todoStates : savedStates);
-            if (!canUseStorage()) {
-                todoStatus.textContent = '浏览器未能保存，当前进度只保留在本次浏览中。';
+            if (!canUseStorage() || !navigator.locks || typeof navigator.locks.request !== 'function') {
+                todoStatus.textContent = '浏览器未能安全保存，当前进度只保留在本次浏览中。';
             }
         }());
     </script>

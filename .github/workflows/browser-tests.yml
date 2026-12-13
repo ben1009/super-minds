@@ -879,6 +879,7 @@ jobs:
             await page.locator('.todo-item').first().click({ position: { x: 12, y: 9 } });
             await expect(count).toHaveText('1/4 完成');
             await expect(page.locator('.todo-item.completed')).toHaveCSS('opacity', '1');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true });
             await page.reload();
             await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
             page.once('dialog', dialog => dialog.accept());
@@ -893,6 +894,7 @@ jobs:
             await page.evaluate(() => localStorage.setItem('sm3Unit7HospitalTodos', JSON.stringify({ phrases: true })));
             await page.locator('[data-todo-check="translate"]').check();
             await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true });
             await page.reload();
             await expect(page.locator('[data-todo-check="phrases"]')).toBeChecked();
             await expect(page.locator('[data-todo-check="translate"]')).toBeChecked();
@@ -916,8 +918,23 @@ jobs:
             await expect(page.locator('#todo-status')).toContainText('未能保存');
             await page.locator('[data-todo-check="cloze"]').check();
             await expect(other.locator('#progress-text')).toHaveText('3/4 完成');
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true, cloze: true });
             await page.reload();
             await expect(page.locator('#progress-text')).toHaveText('3/4 完成');
+          });
+
+          test('simultaneous checklist changes in two tabs keep both items saved', async ({ page, context }) => {
+            const other = await context.newPage();
+            await page.goto(hospitalUrl);
+            await other.goto(hospitalUrl);
+
+            await Promise.all([
+              page.locator('[data-todo-check="phrases"]').check(),
+              other.locator('[data-todo-check="translate"]').check(),
+            ]);
+            await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('sm3Unit7HospitalTodos')))).toEqual({ phrases: true, translate: true });
+            await page.reload();
+            await expect(page.locator('#progress-text')).toHaveText('2/4 完成');
           });
         });
 
