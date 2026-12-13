@@ -1183,38 +1183,82 @@ window.toggleReveal = function(id) {
 // Speech / Audio Utilities
 // ============================================
 
-/**
- * Speak text using Web Speech API with optional card animation
- * @param {string} text - The text to speak
- * @param {HTMLElement} cardElement - Optional card element to animate
- */
 if (typeof window.speak !== 'function') {
-    window.speak = function(text, cardElement) {
-        var synthesis = window.speechSynthesis;
-        if (!synthesis || typeof window.SpeechSynthesisUtterance === 'undefined' || !text) return false;
+    let activeSpeech = null;
+    let speechNotice;
+    const showSpeechError = function(message = '暂时无法朗读，请再点一次试试。') {
+        const notice = document.createElement('div');
+        notice.className = 'speech-notice';
+        notice.setAttribute('role', 'status');
+        notice.textContent = message;
+        document.body.appendChild(notice);
+        speechNotice = notice;
+        setTimeout(function() {
+            notice.remove();
+            if (speechNotice === notice) speechNotice = null;
+        }, 5000);
+    };
 
-        const utter = new window.SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = 0.8;
+    const finishSpeech = function() {
+        if (!activeSpeech) return;
+        const { card, onPlayingChange } = activeSpeech;
+        activeSpeech = null;
+        if (card) card.classList.remove('speaking');
+        if (onPlayingChange) onPlayingChange(false);
+    };
 
-        if (cardElement) {
-            document.querySelectorAll('.speaking').forEach(function(c) {
-                if (c !== cardElement) c.classList.remove('speaking');
-            });
-            cardElement.classList.add('speaking');
-            utter.onend = utter.onerror = function() {
-                cardElement.classList.remove('speaking');
-            };
-        }
-
+    /**
+     * Speak a phrase, replacing any previous request.
+     * @param {string} text
+     * @param {HTMLElement} [cardElement] - Highlighted during playback.
+     * @param {{rate?: number, toggle?: boolean, onPlayingChange?: Function}} [options]
+     * @returns {boolean} Whether the play or stop request was accepted.
+     */
+    window.speak = function(text, cardElement, options = {}) {
+        if (!text) return false;
+        if (speechNotice) speechNotice.remove();
         try {
-            // Keep cancellation and speak in the same user gesture. This is needed by
-            // browsers that leave the Web Speech queue paused or stuck after playback.
-            synthesis.cancel();
+            const synthesis = window.speechSynthesis;
+            if (!synthesis || !window.SpeechSynthesisUtterance) {
+                showSpeechError('当前浏览器不支持朗读，请换一个浏览器试试。');
+                return false;
+            }
+
+            if (activeSpeech || synthesis.speaking || synthesis.pending) {
+                const stopOnly = options.toggle && cardElement && cardElement.matches('.speaking');
+                // cancel() can report the old error immediately or after the next start.
+                finishSpeech();
+                synthesis.cancel();
+                if (stopOnly) return true;
+            }
+
+            const utter = new window.SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            if (options.rate) utter.rate = options.rate;
+            else utter.rate = 0.8;
+
+            const request = { utter, card: cardElement, onPlayingChange: options.onPlayingChange };
+            activeSpeech = request;
+            utter.onstart = function() {
+                if (activeSpeech !== request) return;
+                if (cardElement) cardElement.classList.add('speaking');
+                if (options.onPlayingChange) options.onPlayingChange(true);
+            };
+            utter.onend = utter.onerror = function(event) {
+                if (activeSpeech !== request) return;
+                finishSpeech();
+                if (event && event.type === 'error' && !['canceled', 'interrupted'].includes(event.error)) {
+                    showSpeechError();
+                }
+            };
+
+            // Clearing the queue does not unpause it. Keep playback in the user gesture.
+            if (synthesis.paused && typeof synthesis.resume === 'function') synthesis.resume();
             synthesis.speak(utter);
             return true;
         } catch (error) {
-            if (cardElement) cardElement.classList.remove('speaking');
+            finishSpeech();
+            showSpeechError();
             return false;
         }
     };
@@ -1231,10 +1275,9 @@ document.addEventListener('click', function(e) {
 document.addEventListener('keydown', function(e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var el = e.target;
-    if (!el.hasAttribute('data-speak')) return;
+    if (!el.hasAttribute('data-speak') || el.matches('button, a[href]')) return;
     e.preventDefault();
-    var text = el.getAttribute('data-speak');
-    if (text) window.speak(text, el);
+    if (!e.repeat) el.click();
 });
 
 // ============================================
@@ -1493,6 +1536,15 @@ function initCommon() {
     
     // Convert inline onclick to addEventListener + add keyboard accessibility
     deinlineOnclick();
+
+    // Keep review table cells semantic while giving each word a keyboard target.
+    document.querySelectorAll('td[data-speak], span[data-speak]').forEach(function(el) {
+        if (el.childElementCount) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = el.textContent;
+        el.replaceChildren(button);
+    });
     
     // Bind copy-to-clipboard buttons via data attribute
     document.querySelectorAll('[data-copy-text]').forEach(function(btn) {

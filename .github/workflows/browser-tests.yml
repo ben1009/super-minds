@@ -877,23 +877,23 @@ jobs:
             await expect(page.locator('#mobileMenu')).toBeHidden();
           });
 
-          test('pronunciation buttons reset a stuck queue and speak the phrase', async ({ page }) => {
+          test('a phrase click clears pending speech and resumes a paused queue before requesting speech', async ({ page }) => {
             await page.goto(hospitalUrl);
             await page.evaluate(() => {
-              window.__spokenPhrases = [];
-              window.__speechCancelCalls = 0;
-              Object.defineProperty(window.speechSynthesis, 'speak', {
+              window.speechCalls = [];
+              Object.defineProperty(window, 'speechSynthesis', {
                 configurable: true,
-                value: utterance => window.__spokenPhrases.push(utterance.text),
-              });
-              Object.defineProperty(window.speechSynthesis, 'cancel', {
-                configurable: true,
-                value: () => window.__speechCancelCalls += 1,
+                value: {
+                  pending: true,
+                  paused: true,
+                  cancel() { this.pending = false; window.speechCalls.push('cancel'); },
+                  resume() { this.paused = false; window.speechCalls.push('resume'); },
+                  speak(utterance) { window.speechCalls.push(utterance.text); },
+                },
               });
             });
             await page.locator('.phrase-play').first().click();
-            await expect.poll(() => page.evaluate(() => window.__spokenPhrases)).toEqual(['Here we are.']);
-            await expect.poll(() => page.evaluate(() => window.__speechCancelCalls)).toBe(1);
+            expect(await page.evaluate(() => window.speechCalls)).toEqual(['cancel', 'resume', 'Here we are.']);
           });
 
           test('checklist count stays readable and tapping the row padding saves progress', async ({ page }) => {
