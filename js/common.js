@@ -1191,32 +1191,26 @@ window.toggleReveal = function(id) {
 if (typeof window.speak !== 'function') {
     window.speak = function(text, cardElement) {
         var synthesis = window.speechSynthesis;
-        if (!synthesis || typeof window.SpeechSynthesisUtterance !== 'function' || !text) return false;
+        if (!synthesis || typeof window.SpeechSynthesisUtterance === 'undefined' || !text) return false;
 
         const utter = new window.SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
         utter.rate = 0.8;
 
         if (cardElement) {
-            utter.onstart = function() {
-                document.querySelectorAll('.speaking').forEach(function(c) {
-                    if (c !== cardElement) c.classList.remove('speaking');
-                });
-                cardElement.classList.add('speaking');
-            };
+            document.querySelectorAll('.speaking').forEach(function(c) {
+                if (c !== cardElement) c.classList.remove('speaking');
+            });
+            cardElement.classList.add('speaking');
             utter.onend = utter.onerror = function() {
                 cardElement.classList.remove('speaking');
             };
         }
 
         try {
-            if (typeof synthesis.resume === 'function') {
-                try {
-                    synthesis.resume();
-                } catch (resumeError) {
-                    // Continue to speak even if this browser cannot resume playback.
-                }
-            }
+            // Keep cancellation and speak in the same user gesture. This is needed by
+            // browsers that leave the Web Speech queue paused or stuck after playback.
+            synthesis.cancel();
             synthesis.speak(utter);
             return true;
         } catch (error) {

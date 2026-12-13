@@ -877,7 +877,7 @@ jobs:
             await expect(page.locator('#mobileMenu')).toBeHidden();
           });
 
-          test('pronunciation buttons speak the phrase without cancelling playback', async ({ page }) => {
+          test('pronunciation buttons reset a stuck queue and speak the phrase', async ({ page }) => {
             await page.goto(hospitalUrl);
             await page.evaluate(() => {
               window.__spokenPhrases = [];
@@ -893,7 +893,7 @@ jobs:
             });
             await page.locator('.phrase-play').first().click();
             await expect.poll(() => page.evaluate(() => window.__spokenPhrases)).toEqual(['Here we are.']);
-            await expect.poll(() => page.evaluate(() => window.__speechCancelCalls)).toBe(0);
+            await expect.poll(() => page.evaluate(() => window.__speechCancelCalls)).toBe(1);
           });
 
           test('checklist count stays readable and tapping the row padding saves progress', async ({ page }) => {
