@@ -133,6 +133,11 @@ The baseball Unit 8 page is generated from `sm2/unit8/gerunds-ball-sports.html` 
     - Students can type their answers and compare them with the model answers before leaving the page
     - Homework reminder for the Student's Book page 85 story and a saved study checklist
 
+13. **Unit 7 - Sophia Saves the Day:** `sm3/unit7/sophia-saves-the-day.html`
+    - All 51 vocabulary entries and story examples from the newer Unit 7-3 PDF
+    - The 79-gap Sophia story cloze with answers revealed on the blanks
+    - Past simple reminders and the five-question “Leo Saves the Shop” reading
+
 ## Access
 
 Open the published site here:

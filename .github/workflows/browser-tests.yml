@@ -630,12 +630,21 @@ jobs:
         // ============================================
         const hospitalPath = 'sm3/unit7/in-the-hospital-vocabulary.html';
         const hospitalUrl = 'http://localhost:8000/' + hospitalPath;
+        const sophiaPath = 'sm3/unit7/sophia-saves-the-day.html';
+        const sophiaUrl = 'http://localhost:8000/' + sophiaPath;
 
         async function expectHospitalLinks(page) {
           const links = page.locator('#site-nav a[href$="in-the-hospital-vocabulary.html"]');
           await expect(links).toHaveCount(2);
           await expect(page.locator('#mobileMenu a[href$="in-the-hospital-vocabulary.html"]')).toHaveCount(1);
           expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual([hospitalUrl, hospitalUrl]);
+        }
+
+        async function expectSophiaLinks(page) {
+          const links = page.locator('#site-nav a[href$="sophia-saves-the-day.html"]');
+          await expect(links).toHaveCount(2);
+          await expect(page.locator('#mobileMenu a[href$="sophia-saves-the-day.html"]')).toHaveCount(1);
+          expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual([sophiaUrl, sophiaUrl]);
         }
 
         test.describe('SM3 Unit 6 Numbers', () => {
@@ -666,11 +675,13 @@ jobs:
             'sm3/unit5/past-was-were.html',
             'sm3/unit6/comparatives-superlatives.html',
             hospitalPath,
+            sophiaPath,
           ]) {
             test(`desktop and mobile dropdowns reach Numbers from ${source}`, async ({ page }) => {
               await page.setViewportSize({ width: 1280, height: 720 });
               await page.goto('http://localhost:8000/' + source);
               await expectHospitalLinks(page);
+              await expectSophiaLinks(page);
               const links = page.locator('#site-nav a[href$="numbers-and-gadgets.html"]');
               await expect(links).toHaveCount(2);
               for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
@@ -698,6 +709,7 @@ jobs:
               const href = '../../../sm3/unit6/numbers-and-gadgets.html';
               await page.goto('http://localhost:8000/' + source);
               await expectHospitalLinks(page);
+              await expectSophiaLinks(page);
               const links = page.locator('#site-nav a[href="' + href + '"]');
               await expect(links).toHaveCount(2);
               const trigger = page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' });
@@ -795,6 +807,158 @@ jobs:
             await expect(menu).toHaveClass(/(^|\s)hidden(\s|$)/);
             expect(errors).toEqual([]);
           });
+        });
+
+        test.describe('SM3 Unit 7 Sophia Saves the Day', () => {
+          test('homepage card and desktop/mobile menus reach Sophia', async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 720 });
+            await page.goto('http://localhost:8000/');
+            const group = page.locator('#sm3-course-list');
+            await group.locator('summary').click();
+            await expect(group.locator('#sm3-unit-7-heading')).toContainText('2 项');
+            const card = group.locator(`a[href="${sophiaPath}"]`);
+            await expect(card).toHaveCount(1);
+            await card.click();
+            await expect(page).toHaveURL(sophiaUrl);
+            await expect(page).toHaveTitle('Super Minds 3 Unit 7 · Sophia Saves the Day');
+
+            await page.goto(hospitalUrl);
+            await expectSophiaLinks(page);
+            const desktopLink = page.locator('#site-nav a[href$="sophia-saves-the-day.html"]').first();
+            await page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' }).hover();
+            await desktopLink.click();
+            await expect(page).toHaveURL(sophiaUrl);
+
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(hospitalUrl);
+            const toggle = page.locator('#site-nav button[data-action="toggle-mobile-menu"]');
+            await toggle.click();
+            const mobileLink = page.locator('#mobileMenu a[href$="sophia-saves-the-day.html"]');
+            await expect(mobileLink).toBeVisible();
+            await mobileLink.click();
+            await expect(page).toHaveURL(sophiaUrl);
+          });
+
+          test('pronunciation, independent cloze answers, and reading feedback work', async ({ page }) => {
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(sophiaUrl);
+            await expect(page.locator('#vocabulary-list .vocabulary-card')).toHaveCount(51);
+            await expect(page.locator('.cloze-part')).toHaveCount(7);
+            await expect(page.locator('.gap-input')).toHaveCount(79);
+
+            await page.evaluate(() => {
+              window.playedUtterances = [];
+              Object.defineProperty(window, 'speechSynthesis', {
+                configurable: true,
+                value: {
+                  speak(utterance) {
+                    window.playedUtterances.push(utterance);
+                    utterance.dispatchEvent(new Event('start'));
+                  },
+                },
+              });
+            });
+            const phrase = page.locator('[data-lesson-action="speak"]').first();
+            const idleBackground = await phrase.evaluate(button => getComputedStyle(button).backgroundColor);
+            await phrase.click();
+            expect(await page.evaluate(() => window.playedUtterances.map(utterance => utterance.text))).toEqual(['saves the day']);
+            await expect(phrase).toHaveClass(/speaking/);
+            await expect(phrase).not.toHaveCSS('background-color', idleBackground);
+            await page.evaluate(() => window.playedUtterances[0].dispatchEvent(new Event('end')));
+            await expect(phrase).not.toHaveClass(/speaking/);
+
+            const firstPart = page.locator('.cloze-part').first();
+            const firstAnswer = firstPart.locator('.gap-input').first();
+            const otherAnswer = page.locator('.cloze-part').nth(1).locator('.gap-input').first();
+            const firstToggle = firstPart.locator('.answer-toggle');
+            await firstAnswer.fill('my attempt');
+            await otherAnswer.fill('another attempt');
+            await firstToggle.click();
+            await expect(firstAnswer).toHaveValue(await firstAnswer.getAttribute('data-answer'));
+            await expect(firstAnswer).toHaveAttribute('readonly', '');
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'true');
+            await expect(firstToggle).toHaveText('隐藏答案');
+            await expect(otherAnswer).toHaveValue('another attempt');
+            await expect(otherAnswer).toBeEditable();
+            await firstToggle.press('Tab');
+            await expect(firstAnswer).toBeFocused();
+            await expect(firstAnswer).toHaveCSS('outline-style', 'solid');
+            await expect(firstPart.locator('.gap-input').nth(1)).toHaveCSS('outline-style', 'none');
+            await firstToggle.press('Enter');
+            await expect(firstAnswer).toHaveValue('my attempt');
+            await expect(firstAnswer).not.toHaveAttribute('readonly', '');
+            await firstToggle.press('Space');
+            await expect(firstAnswer).toHaveValue(await firstAnswer.getAttribute('data-answer'));
+            await firstToggle.click();
+            await expect(firstAnswer).toHaveValue('my attempt');
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
+            await expect(otherAnswer).toHaveValue('another attempt');
+
+            const question = page.locator('.comprehension-question').first();
+            await expect(page.locator('.comprehension-question')).toHaveCount(5);
+            await question.locator('[data-choice="A"]').click();
+            await expect(question.locator('.question-feedback')).toHaveText('再想一想，试试别的选项。');
+            const correct = question.locator('[data-choice="B"]');
+            await correct.press('Enter');
+            await expect(correct).toHaveAttribute('aria-pressed', 'true');
+            await expect(correct).toHaveClass(/choice-correct/);
+            await expect(question.locator('.question-feedback')).toHaveText('答对了！');
+          });
+
+          for (const tailwindAvailable of [true, false]) {
+            const styles = tailwindAvailable ? 'with Tailwind' : 'without Tailwind';
+            test(`answers and cues fit on a narrow screen ${styles}`, async ({ page }) => {
+              if (!tailwindAvailable) {
+                await page.route('https://cdn.tailwindcss.com', route => route.abort());
+              }
+              await page.setViewportSize({ width: 320, height: 568 });
+              await page.goto(sophiaUrl);
+              const menu = page.locator('#mobileMenu');
+              const toggle = page.locator('#site-nav button[aria-controls="mobileMenu"]');
+              await expect(page.locator('#site-nav a[aria-haspopup="true"]').first()).toBeHidden();
+              await expect(menu).toBeHidden();
+              await toggle.click();
+              await expect(menu).toBeVisible();
+              const lessonLink = menu.locator('a[href$="sophia-saves-the-day.html"]');
+              await lessonLink.scrollIntoViewIfNeeded();
+              await expect(lessonLink).toBeInViewport({ ratio: 1 });
+              await toggle.click();
+              await expect(menu).toBeHidden();
+
+              await page.evaluate(async () => { await document.fonts.ready; });
+              for (const button of await page.locator('.cloze-part .answer-toggle').all()) {
+                await button.click();
+              }
+
+              const answers = page.locator('.gap-input.answer-shown');
+              await expect(answers).toHaveCount(79);
+              await expect(answers.first()).toHaveCSS('font-size', '16px');
+              for (const textSize of ['100%', '200%']) {
+                await page.evaluate(size => { document.documentElement.style.fontSize = size; }, textSize);
+                const clippedAnswers = await answers.evaluateAll(inputs => {
+                  const canvas = document.createElement('canvas').getContext('2d');
+                  return inputs.filter(input => {
+                    const style = getComputedStyle(input);
+                    canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                    const textWidth = canvas.measureText(input.value).width;
+                    const usableWidth = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                    return textWidth > usableWidth + 1;
+                  }).map(input => input.getAttribute('aria-label'));
+                });
+                expect(clippedAnswers, `Answers fit at ${textSize} text size`).toEqual([]);
+                const [phraseCueLines, verbCueLines] = await page.locator('#gap-cue-56, #gap-cue-67').evaluateAll(cues => {
+                  return cues.map(cue => {
+                    const text = document.createRange();
+                    text.selectNodeContents(cue);
+                    return text.getClientRects().length;
+                  });
+                });
+                expect(phraseCueLines, `The phrase cue fits at ${textSize} text size`).toBeLessThanOrEqual(2);
+                expect(verbCueLines, `The interview cue fits at ${textSize} text size`).toBe(1);
+                expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+              }
+            });
+          }
         });
 
         test.describe('SM3 Unit 7 In the Hospital', () => {
