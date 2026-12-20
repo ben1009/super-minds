@@ -20,6 +20,7 @@ SM3_U5_PAST = ROOT / 'sm3' / 'unit5' / 'past-was-were.html'
 SM3_U6_COMPARATIVES = ROOT / 'sm3' / 'unit6' / 'comparatives-superlatives.html'
 SM3_U6_NUMBERS = ROOT / 'sm3' / 'unit6' / 'numbers-and-gadgets.html'
 SM3_U7_HOSPITAL = ROOT / 'sm3' / 'unit7' / 'in-the-hospital-vocabulary.html'
+SM3_U7_SOPHIA = ROOT / 'sm3' / 'unit7' / 'sophia-saves-the-day.html'
 SM3_U5_TRAP = ROOT / 'sm3' / 'unit5' / 'the-trap-vocabulary.html'
 
 # SM2 sample pages for cross-ref checks
@@ -129,6 +130,7 @@ class TestFolderStructure(unittest.TestCase):
         self.assertTrue(SM3_U6_COMPARATIVES.exists())
         self.assertTrue(SM3_U6_NUMBERS.exists())
         self.assertTrue(SM3_U7_HOSPITAL.exists())
+        self.assertTrue(SM3_U7_SOPHIA.exists())
 
 
 # ============================================================
@@ -1076,6 +1078,44 @@ class TestSM3Unit7Hospital(unittest.TestCase):
                                          for i, answer in enumerate(answers, 1)])
 
 
+class TestSM3Unit7SophiaStory(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read(SM3_U7_SOPHIA)
+
+    def test_source_vocabulary_and_cloze_order(self):
+        phrases = re.findall(r'\{ phrase: "([^"]+)"', self.html)
+        self.assertEqual(len(phrases), 51)
+        self.assertEqual(phrases[23], 'look at the computer')
+        gaps = re.findall(r'\[\[(\d+)\|([^|]+)\|', self.html)
+        gap_numbers = [int(number) for number, _answer in gaps]
+        self.assertEqual(gap_numbers, list(range(1, 80)))
+        self.assertEqual([answer for _number, answer in gaps], [
+            'was', 'was', 'in', 'kicked', 'shouted', 'was', 'in', 'were', 'was', 'was', 'had', 'in',
+            'went', 'with', 'was', 'looked', 'at', 'said', 'checked', 'shouted', 'said', 'with', 'said',
+            'said', 'went', 'of', 'helped', 'onto', 'was', 'took', 'go', 'asked', 'answered', 'came',
+            'into', 'looked', 'for', 'said', 'is', 'with', 'stay', 'for', 'was', 'in', 'were', 'on',
+            'came', 'gave', 'of', 'were', 'watched', 'on', 'on', 'watched', 'playing', 'in front of',
+            'was', 'was', 'saw', 'in', 'was', 'got', 'was', 'of', 'took', 'of', 'interviewed', 'for',
+            'came', 'gave', 'On', 'was', 'of', 'in', 'said', 'looked', 'at', 'looked', 'smiled',
+        ])
+        self.assertIn('The first two days [[44|in|', self.html)
+        self.assertIn('[[79|smiled|smile]]', self.html)
+        self.assertIn('[[3|in|搭配：在……前面]] front of the goalkeeper', self.html)
+        self.assertIn('aria-expanded="false">显示答案</button>', self.html)
+        self.assertIn("showAnswers ? '隐藏答案' : '显示答案'", self.html)
+        self.assertNotIn('data-action=', self.html)
+
+    def test_reading_and_navigation_entries(self):
+        self.assertIn('Leo Saves the Shop', self.html)
+        self.assertEqual(len(re.findall(r'\{ question: "', self.html)), 5)
+        self.assertEqual(re.findall(r'answer: "([A-D])"', self.html), ['B', 'B', 'C', 'B', 'A'])
+        common = read(COMMON_JS)
+        self.assertIn("key: 'sm3-unit7-sophia'", common)
+        self.assertIn("path: 'unit7/sophia-saves-the-day.html'", common)
+        self.assertIn('sm3/unit7/sophia-saves-the-day.html', read(INDEX_HTML))
+
+
 class TestSM3Unit1Cloze(unittest.TestCase):
     """Test the inline cloze passage section."""
 
@@ -1254,7 +1294,7 @@ class TestAssetPathsDepth(unittest.TestCase):
         """SM3 pages are at depth 2, use ../../ for root."""
         for p in [SM3_U0, SM3_U1, SM3_U1_STORY, SM3_U2, SM3_U2_BREAKFAST,
                   SM3_U3_ROUTINES, SM3_U3_WATER, SM3_U5_PAST, SM3_U5_TRAP,
-                  SM3_U6_COMPARATIVES, SM3_U6_NUMBERS, SM3_U7_HOSPITAL]:
+                  SM3_U6_COMPARATIVES, SM3_U6_NUMBERS, SM3_U7_HOSPITAL, SM3_U7_SOPHIA]:
             html = read(p)
             with self.subTest(file=p.name):
                 self.assertIn('../../favicon.svg', html)
@@ -1385,7 +1425,10 @@ class TestIndexPage(unittest.TestCase):
                     'sm3/unit6/comparatives-superlatives.html',
                     'sm3/unit6/numbers-and-gadgets.html',
                 )),
-                ('sm3-unit-7-heading', ('sm3/unit7/in-the-hospital-vocabulary.html',)),
+                ('sm3-unit-7-heading', (
+                    'sm3/unit7/in-the-hospital-vocabulary.html',
+                    'sm3/unit7/sophia-saves-the-day.html',
+                )),
             )),
         )
 

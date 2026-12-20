@@ -75,7 +75,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Desktop navigation remains visible at desktop width and the mobile menu is hidden
 - [ ] SM3 dropdowns include both Unit 5 lessons on desktop and mobile
 - [ ] SM3 dropdowns include Unit 6 on desktop and mobile, and its links work from both SM2 and SM3 pages
-- [ ] SM3 dropdowns include Unit 7 on desktop and mobile, and its links open the In the Hospital lesson
+- [ ] SM3 dropdowns include both Unit 7 lessons on desktop and mobile
 - [ ] Long mobile menus scroll within the viewport so the final unit link remains reachable
 - [ ] SM3 Unit 2 lesson clicks do not open or close the mobile nav accidentally
 
@@ -86,6 +86,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Each unit heading appears above its lesson cards, and item counts match the cards
 - [ ] SM2 course cards link to `sm2/unit7/`, `sm2/unit8/`, `sm2/unit9/`, and `sm2/review/`
 - [ ] SM3 course cards link to `sm3/unit0/`, `sm3/unit1/`, `sm3/unit2/`, both Unit 3 lessons, `sm3/unit5/`, `sm3/unit6/`, and `sm3/unit7/`
+- [ ] SM3 homepage summary matches 13 cards, with both Unit 7 lessons grouped under Unit 7
 - [ ] Opened course groups fit mobile and desktop viewports without horizontal scrolling
 - [ ] Baseball entry links to `sm2/baseball/`
 
@@ -227,9 +228,8 @@ Open http://localhost:8000 in the browser.
 - [ ] Baseball Unit 7 desktop navigation fits at 768, 1024, and 1280 pixels; its SM3 dropdown opens with hover and keyboard focus, and Numbers stays reachable
 - [ ] Baseball Unit 7 mobile navigation fits short screens and scrolls internally to reach Numbers
 - [ ] Numbers lesson cards, ordinal grid, and table scrolling remain usable when the Tailwind CDN fails
-- [ ] SM3 homepage summary count matches the 12 lesson cards
 
-The browser workflow checks the Numbers and In the Hospital links from 12 shared navigation contexts and both baseball Unit 7 menus. It also covers the Numbers answer controls and layout fallback. The focused Python checks verify the 14 source prompt-answer pairs in both directions.
+The browser workflow checks the Numbers, In the Hospital, and Sophia links from 13 shared navigation contexts and both baseball Unit 7 menus. It also covers the Numbers answer controls and layout fallback, plus Sophia pronunciation, cloze answer toggles, and reading feedback. The focused Python checks verify the 14 source prompt-answer pairs in both directions and the ordered 79-item Sophia answer key.
 
 #### Unit 7 In the Hospital
 
@@ -244,7 +244,18 @@ The browser workflow checks the Numbers and In the Hospital links from 12 shared
 - [ ] The checklist saves with `sm3Unit7HospitalTodos` and still works if browser storage is unavailable
 - [ ] The checklist count fits on one line at 320 px, tapping the row padding toggles the checkbox, and a second tab updates the count and status
 - [ ] Completed tasks remain legible and checking a new task preserves changes already saved in another tab
-- [ ] The SM3 homepage summary shows 12 lessons, with Unit 7 grouped under its own heading
+
+#### Unit 7 Sophia Saves the Day
+
+- [ ] `http://localhost:8000/sm3/unit7/sophia-saves-the-day.html` loads with the shared navigation
+- [ ] The vocabulary section displays all 51 entries in PDF order, and a tapped phrase is highlighted during pronunciation
+- [ ] Parts A–G display gaps 1–79 in order, with the verb or Chinese cue beside each blank
+- [ ] Each part's answer button fills its underlined blanks, changes to “隐藏答案”, and restores typed attempts when hidden. Other parts stay editable.
+- [ ] Keyboard focus is visible on a single blank when a part's answers are shown
+- [ ] At 320 px and with text size doubled, the 79 answers fit their underlines and cues wrap without splitting into single characters
+- [ ] The mobile menu and cloze remain usable when the Tailwind CDN fails
+- [ ] All five Leo comprehension questions accept choices, show immediate feedback, and allow a new choice after an incorrect answer
+- [ ] The new lesson is listed under Unit 7 on the homepage and in desktop and mobile SM3 dropdowns
 
 ## Regression Matrix
 

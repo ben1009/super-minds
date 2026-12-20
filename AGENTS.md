@@ -91,6 +91,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 | `sm3/unit6/comparatives-superlatives.html` | SM3 Unit 6 比较级/最高级、家庭照片与 Friendly Farm 漫画、例句与练习，基于新增 PDF |
 | `sm3/unit6/numbers-and-gadgets.html` | SM3 Unit 6 数字词汇、Hindu-Arabic numbers、序数词与 Gadgets 作业，基于新增 PDF |
 | `sm3/unit7/in-the-hospital-vocabulary.html` | SM3 Unit 7 Lesson 3 In the Hospital 习惯用语、翻译与填空练习，基于新增 PDF |
+| `sm3/unit7/sophia-saves-the-day.html` | SM3 Unit 7 Sophia 故事词汇、79 题过去时完形填空与 Leo 阅读理解，基于新增 PDF |
 
 ## Shared Architecture
 
@@ -276,6 +277,18 @@ Required content:
 - Todo checklist using localStorage key `sm3Unit7HospitalTodos`.
 
 Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate. Answer buttons display “显示答案” and “隐藏答案” and update `aria-expanded`.
+
+`sm3/unit7/sophia-saves-the-day.html` is based on the newer `Superminds 3 unit 7-3.pdf`.
+
+Required content:
+
+- All 51 numbered vocabulary entries with their Chinese meanings and story examples.
+- Sophia's 79-gap story cloze, split into Parts A–G and kept in PDF order.
+- Past simple reminders for was / were, irregular verbs, verb forms after can and have to, and the listed fixed phrases.
+- The full “Leo Saves the Shop” reading and all five multiple-choice comprehension questions.
+- Answer controls that show model answers on the blanks and update “显示答案” / “隐藏答案” with `aria-expanded`.
+
+Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate. Pronunciation uses the shared `window.speak` helper.
 
 ## Baseball Generation
 

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Minds 3 Unit 7: Sophia Saves the Day vocabulary, past simple cloze practice, and reading comprehension.">
+    <title>Super Minds 3 Unit 7 · Sophia Saves the Day</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <script src="../../ga.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/baseball-theme.css">
+    <style>
+        /* Keep the shared compact menu usable when the utility stylesheet is unavailable. */
+        @layer sophia-fallback {
+            body { margin: 0; }
+            #site-nav { position: sticky; top: 0; z-index: 50; color: #fff; background-color: #234d30; }
+            #site-nav > div { margin-inline: auto; padding-inline: 1rem; }
+            #site-nav > div > div:first-child {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 4rem;
+            }
+            #site-nav [class~="md:flex"], #mobileMenu.hidden { display: none; }
+            #site-nav button[aria-controls="mobileMenu"] {
+                padding: .5rem;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font-size: 1.25rem;
+                cursor: pointer;
+            }
+            #site-nav .fa-bars { font-family: sans-serif; font-style: normal; }
+            #site-nav .fa-bars::before { content: "☰"; }
+            #mobileMenu {
+                max-height: calc(100dvh - 4rem);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            #mobileMenu a { display: block; color: inherit; }
+            #mobileMenu a, #mobileMenu summary { padding: .45rem .5rem; }
+            #mobileMenu summary { cursor: pointer; }
+        }
+        .story-panel { min-width: 0; overflow-wrap: anywhere; border: 2px solid #d1fae5; border-radius: 1.5rem; background: #fff; box-shadow: 0 12px 28px rgb(15 23 42 / 8%); }
+        .section-kicker { color: #475569; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .vocabulary-card { min-width: 0; border-left: 5px solid #16a34a; }
+        .vocabulary-card:nth-child(3n + 2) { border-left-color: #0ea5e9; }
+        .vocabulary-card:nth-child(3n) { border-left-color: #f59e0b; }
+        .phrase-play { color: #14532d; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-color: #86efac; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        .phrase-play:hover { color: #15803d; }
+        .cloze-part { min-width: 0; border: 1px solid #d1fae5; border-radius: 1.1rem; background: #fff; padding: 1rem; }
+        .inline-gap { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .15rem; max-width: 100%; }
+        .gap-number { color: #64748b; font-size: .68em; font-weight: 700; vertical-align: super; }
+        .gap-input {
+            flex-shrink: 0;
+            box-sizing: border-box;
+            max-width: calc(100% - 2ch);
+            height: 1.8em;
+            padding: 0 .15rem;
+            border: 0;
+            border-bottom: 2px solid #64748b;
+            border-radius: .2rem .2rem 0 0;
+            background: #f8fafc;
+            color: #1f2937;
+            font: inherit;
+            font-size: max(1em, 16px);
+            text-align: center;
+        }
+        .gap-input.answer-shown { border-bottom-color: #16a34a; background: #f0fdf4; }
+        .gap-input:focus-visible { outline: 2px solid #047857; outline-offset: 2px; }
+        .gap-cue { flex: none; max-width: 100%; color: #64748b; font-size: .7em; overflow-wrap: anywhere; }
+        .answer-toggle { border: 0; border-radius: 9999px; background: #dcfce7; color: #166534; font-weight: 700; padding: .45rem .85rem; transition: background-color .2s, transform .2s; }
+        .answer-toggle:hover { background: #bbf7d0; transform: translateY(-1px); }
+        .answer-toggle:focus-visible, .choice-button:focus-visible, .phrase-play:focus-visible { outline: 3px solid #047857; outline-offset: 3px; }
+        .choice-button { width: 100%; border: 1px solid #d1d5db; border-radius: .8rem; background: #fff; padding: .7rem .85rem; text-align: left; transition: border-color .15s, background-color .15s; }
+        .choice-button:hover { border-color: #16a34a; background: #f0fdf4; }
+        .choice-button[aria-pressed="true"].choice-correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+        .choice-button[aria-pressed="true"].choice-incorrect { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+        .question-feedback { min-height: 1.5rem; font-weight: 700; }
+        @media (max-width: 640px) {
+            header, #main-content { padding-inline: min(1rem, 5vw); }
+            header .stitch-border { padding-inline: min(1.5rem, 6vw); overflow-wrap: anywhere; }
+            #main-content > section { padding-inline: min(1.25rem, 4vw); }
+            .cloze-part { padding: .8rem min(.8rem, 3vw); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <script>window.NAV_CONFIG = {pattern: 'B', active: 'sm3-unit7-sophia', brandIcon: 'fa-hospital'};</script>
+    <nav id="site-nav"></nav>
+
+    <header class="relative overflow-hidden px-4 py-10">
+        <div class="mx-auto max-w-5xl text-center">
+            <div class="stitch-border rounded-3xl bg-white/95 p-6 shadow-2xl sm:p-8">
+                <div class="mb-3 flex justify-center gap-3 text-4xl" aria-hidden="true"><span>⚽</span><span>🏥</span><span>📰</span></div>
+                <p class="mb-2 text-lg font-bold text-green-700" lang="en">Super Minds 3 · Unit 7</p>
+                <h1 class="mb-3 text-4xl font-bold text-green-900 md:text-5xl" lang="en">Sophia Saves the Day</h1>
+                <p class="text-xl text-gray-600">故事词汇 · 一般过去时填空 · 阅读理解</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-6xl space-y-8 px-4 pb-16">
+        <div class="mx-auto max-w-4xl">
+            <div class="hint-bar">
+                <div class="mb-2 text-2xl" aria-hidden="true">🔊📖✍️</div>
+                <p class="text-sm md:text-base">点带下划线的英文短语听发音。完成每一部分后，点“显示答案”，答案会显示在横线上；再点“隐藏答案”可收起答案并保留你的填写。</p>
+            </div>
+        </div>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="vocabulary-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Story Vocabulary</p>
+                <h2 id="vocabulary-heading" class="mt-1 text-3xl font-bold text-green-900">⚽ 故事单词与短语</h2>
+                <p class="mt-2 text-gray-600">按 PDF 顺序复习 51 个词语。点英文听发音，并结合故事例句记忆。</p>
+            </div>
+            <div id="vocabulary-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="cloze-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Past Simple</p>
+                <h2 id="cloze-heading" class="mt-1 text-3xl font-bold text-green-900">📝 完形填空 · <span lang="en">Sophia saves the day</span></h2>
+                <p class="mt-2 text-gray-600">根据故事补全 79 个空。先自己填写，再逐部分核对答案。</p>
+            </div>
+            <div id="cloze-parts" class="grid gap-4 xl:grid-cols-2"></div>
+        </section>
+
+        <section class="story-panel p-5 sm:p-7" aria-labelledby="grammar-heading">
+            <p class="section-kicker" lang="en">Remember</p>
+            <h2 id="grammar-heading" class="mb-5 mt-1 text-3xl font-bold text-green-900">💡 重点提醒</h2>
+            <div class="grid gap-4 md:grid-cols-2">
+                <article class="rounded-xl bg-green-50 p-4"><h3 class="font-bold text-green-900"><span lang="en">Be</span> 动词过去式</h3><p class="mt-2 text-gray-700"><strong lang="en">I / he / she / it</strong> 和单数名词用 <strong lang="en">was</strong>；<strong lang="en">you / we / they</strong> 和复数名词用 <strong lang="en">were</strong>。</p></article>
+                <article class="rounded-xl bg-sky-50 p-4"><h3 class="font-bold text-sky-900">不规则过去式</h3><p class="mt-2 text-gray-700" lang="en">go → went · have → had · say → said · take → took · come → came · give → gave · see → saw · get → got</p></article>
+                <article class="rounded-xl bg-amber-50 p-4"><h3 class="font-bold text-amber-900">情态动词和 <span lang="en">have to</span></h3><p class="mt-2 text-gray-700"><strong lang="en">can go</strong>、<strong lang="en">have to stay</strong>：<span lang="en">can</span> 和 <span lang="en">have to</span> 后面接动词原形。</p></article>
+                <article class="rounded-xl bg-violet-50 p-4">
+                    <h3 class="font-bold text-violet-900">固定搭配</h3>
+                    <p class="mt-2 text-gray-700">
+                        <span lang="en">in front of</span>（在……前面）、<span lang="en">look at</span>（看）、<span lang="en">a pair of</span>（一副）、
+                        <span lang="en">full of</span>（充满）、<span lang="en">out of</span>（从……出来）、<span lang="en">on the first page</span>（在头版）
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="reading-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Reading Comprehension</p>
+                <h2 id="reading-heading" class="mt-1 text-3xl font-bold text-green-900" lang="en">📖 Leo Saves the Shop</h2>
+                <p class="mt-2 text-gray-600">读短文，再选择答案。选错后可以重新尝试。</p>
+            </div>
+            <article class="story-panel mx-auto max-w-4xl space-y-4 p-5 text-lg leading-relaxed text-gray-700" lang="en">
+                <p>Leo was eleven years old and loved basketball. Last Friday, his team played in the school final. The score was 48–48 with only ten seconds left. Leo got the ball and jumped high. He threw it into the basket and scored! Everyone cheered loudly. But when Leo landed, he fell down. His right foot hurt badly.</p>
+                <p>The next morning, his mother took him to the hospital. The doctor looked at his foot carefully and took an X-ray. “There is a small crack in your bone,” the doctor said. “You must stay in hospital for a week.”</p>
+                <p>Leo felt sad. The first two days were really boring. On the third day, his sister brought him a small camera to keep him busy. Leo took pictures from his window. Suddenly, he saw thick smoke coming from a small shop across the street. Nobody was outside, and the fire was getting bigger.</p>
+                <p>Leo was worried and quickly called 119 on his mobile phone. Ten minutes later, two fire engines arrived and put out the fire. The firemen thanked Leo and said he was very brave.</p>
+                <p>The next morning, a local newspaper wrote a story about Leo. His photo was on the front page with big letters: “BRAVE BOY SAVES THE SHOP!”</p>
+            </article>
+            <div id="comprehension-questions" class="mx-auto mt-5 grid max-w-4xl gap-4 md:grid-cols-2"></div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var vocabulary = [
+                { phrase: "saves the day", meaning: "挽救局面；解围；拯救这一天", example: "Sophia saves the day." },
+                { phrase: "score", meaning: "比分；得分", example: "The score was 5–5." },
+                { phrase: "in front of", meaning: "在……前面", example: "Suddenly, Sophia was in front of the goalkeeper." },
+                { phrase: "goalkeeper", meaning: "守门员", example: "...in front of the goalkeeper." },
+                { phrase: "kick the ball very hard", meaning: "非常用力地踢球", example: "She kicked the ball very hard." },
+                { phrase: "shouted", meaning: "大喊；喊道（过去式）", example: "'Goal! Great! Super, Sophia!' her friends shouted." },
+                { phrase: "the best player", meaning: "最好的球员；最佳球员", example: "Sophia was the best player in her team." },
+                { phrase: "There was a problem", meaning: "有一个问题；出了状况", example: "But there was a problem." },
+                { phrase: "pain", meaning: "疼", example: "She had a pain in her leg." },
+                { phrase: "went to hospital", meaning: "去医院（过去式）", example: "The next morning Sophia went to hospital with her dad." },
+                { phrase: "friendly", meaning: "友好的", example: "The doctor was very friendly." },
+                { phrase: "look at", meaning: "看……", example: "She looked at the leg. / She looked at a computer screen..." },
+                { phrase: "check", meaning: "检查", example: "Then she checked Sophia's knee." },
+                { phrase: "have to", meaning: "必须；不得不", example: "'We have to X-ray your knee,' said the doctor." },
+                { phrase: "tomorrow", meaning: "明天", example: "'I want to play football with my friends tomorrow,' Sophia said." },
+                { phrase: "again", meaning: "再次；又", example: "Again, the doctor said 'Hmm!'" },
+                { phrase: "Then she went out of the room", meaning: "然后她走出了房间", example: "Then she went out of the room." },
+                { phrase: "helped", meaning: "帮助（过去式）", example: "A nurse helped Sophia onto the X-ray machine." },
+                { phrase: "a little scared", meaning: "有点害怕", example: "Sophia was a little scared..." },
+                { phrase: "take two minutes", meaning: "花两分钟", example: "...but the X-ray only took two minutes." },
+                { phrase: "asked", meaning: "问（过去式）", example: "'Can we go home now, Dad?' Sophia asked." },
+                { phrase: "answered", meaning: "回答（过去式）", example: "'I'm not sure,' her dad answered." },
+                { phrase: "came back into the room", meaning: "回到房间里", example: "Then the doctor came back into the room." },
+                { phrase: "look at the computer", meaning: "看电脑（屏幕）", example: "She looked at a computer screen for a long time." },
+                { phrase: "You can't go home", meaning: "你不能回家", example: "'You can't go home,' she said." },
+                { phrase: "stay in hospital for two weeks", meaning: "在医院住两周", example: "You have to stay in hospital for two weeks." },
+                { phrase: "the first two days", meaning: "头两天；最初两天", example: "The first two days in hospital were so boring." },
+                { phrase: "binoculars", meaning: "双筒望远镜", example: "She gave Sophia a pair of binoculars." },
+                { phrase: "fantastic", meaning: "极好的；太棒了", example: "They were fantastic." },
+                { phrase: "She watched her friends playing football in front of school", meaning: "她看着她的朋友们在学校前面踢足球", example: "She watched her friends playing football in front of the school!", note: "词组表写作 “in front of school”，课文例句写作 “in front of the school”。" },
+                { phrase: "She was very happy", meaning: "她非常开心", example: "She was very happy." },
+                { phrase: "But what was that?", meaning: "但那是什么？", example: "But what was that?" },
+                { phrase: "Suddenly", meaning: "突然", example: "Suddenly, Sophia saw something..." },
+                { phrase: "saw something", meaning: "看到了什么东西（saw 是 see 的过去式）", example: "Sophia saw something in the wood..." },
+                { phrase: "in the wood behind the school", meaning: "在学校后面的树林里", example: "...in the wood behind the school." },
+                { phrase: "worried", meaning: "担心的；发愁的", example: "She was very worried..." },
+                { phrase: "got her mobile phone", meaning: "拿出 / 拿到她的手机（got 是 get 的过去式）", example: "...and got her mobile phone." },
+                { phrase: "That evening", meaning: "那天晚上", example: "That evening, Sophia's hospital room..." },
+                { phrase: "hospital room", meaning: "病房", example: "Sophia's hospital room was full of people." },
+                { phrase: "full of people", meaning: "挤满了人；满是人们", example: "...was full of people." },
+                { phrase: "took photos of Sophia", meaning: "给索菲亚拍照", example: "They took photos of Sophia..." },
+                { phrase: "interviewed her for TV", meaning: "为她做电视采访", example: "...and they interviewed her for TV." },
+                { phrase: "The next morning", meaning: "第二天早上", example: "The next morning the doctor came..." },
+                { phrase: "gave Sophia a newspaper", meaning: "给索菲亚一份报纸", example: "...and gave Sophia a newspaper." },
+                { phrase: "On the first page", meaning: "在第一页", example: "On the first page there was a photo..." },
+                { phrase: "a photo of Sophia", meaning: "索菲亚的一张照片", example: "...there was a photo of Sophia..." },
+                { phrase: "in big letters it said", meaning: "上面用大字写着", example: "...and in big letters it said," },
+                { phrase: "10-year-old saves school!", meaning: "10 岁孩子拯救学校！", example: "10-year-old saves school!" },
+                { phrase: "looked at the photo", meaning: "看着照片", example: "Sophia looked at the photo." },
+                { phrase: "looked at her binoculars", meaning: "看着她的双筒望远镜", example: "She looked at her binoculars..." },
+                { phrase: "then she smiled", meaning: "然后她笑了", example: "...and then she smiled." }
+            ];
+
+            var clozeParts = [
+                { name: "A", text: [
+                    "The score [[1|was|be]] 5–5. Suddenly, Sophia [[2|was|be]] [[3|in|搭配：在……前面]] front of the goalkeeper. She [[4|kicked|kick]] the ball very hard.",
+                    "'Goal! Great! Super, Sophia!' her friends [[5|shouted|shout]]. Sophia [[6|was|be]] the best player [[7|in|介词：在……里]] her team. Sophia's friends [[8|were|be]] very happy. Sophia [[9|was|be]] happy too. But there [[10|was|be]] a problem. She [[11|had|have]] a pain [[12|in|介词：在……里]] her leg."
+                ] },
+                { name: "B", text: [
+                    "The next morning Sophia [[13|went|go]] to hospital [[14|with|介词：和]] her dad. The doctor [[15|was|be]] very friendly. She [[16|looked|look]] [[17|at|介词：看]] the leg. 'Hmm!' she [[18|said|say]]. Then she [[19|checked|check]] Sophia's knee. 'Ouch!' Sophia [[20|shouted|shout]].",
+                    "'We have to X-ray your knee,' [[21|said|say]] the doctor. 'I want to play football [[22|with|介词：和]] my friends tomorrow,' Sophia [[23|said|say]]. Again, the doctor [[24|said|say]] 'Hmm!' Then she [[25|went|go]] out [[26|of|介词：的]] the room."
+                ] },
+                { name: "C", text: [
+                    "A nurse [[27|helped|help]] Sophia [[28|onto|介词：到……上面]] the X-ray machine. Sophia [[29|was|be]] a little scared, but the X-ray only [[30|took|take]] two minutes.",
+                    "'Can we [[31|go|go]] home now, Dad?' Sophia [[32|asked|ask]]. 'I'm not sure,' her dad [[33|answered|answer]]. Then the doctor [[34|came|come]] back [[35|into|介词：进入]] the room. She [[36|looked|look]] at a computer screen [[37|for|介词：持续]] a long time.",
+                    "'You can't go home,' she [[38|said|say]]. 'There [[39|is|be]] a problem [[40|with|介词：关于 / 和]] your knee. You have to [[41|stay|stay]] in hospital [[42|for|介词：持续]] two weeks.'"
+                ] },
+                { name: "D", text: [
+                    "Sophia [[43|was|be]] very unhappy. The first two days [[44|in|介词：在……里]] hospital [[45|were|be]] so boring. Then [[46|on|介词：在]] day three, the doctor [[47|came|come]] to see her. She [[48|gave|give]] Sophia a pair [[49|of|介词：的]] binoculars. They [[50|were|be]] fantastic.",
+                    "Sophia [[51|watched|watch]] the people [[52|on|介词：在……上]] the streets and the boats [[53|on|介词：在……上]] the river. And she [[54|watched|watch]] her friends [[55|playing|play]] football [[56|in front of|介词短语：在……前面]] the school!"
+                ] },
+                { name: "E", text: [
+                    "She [[57|was|be]] very happy. But what [[58|was|be]] that? Suddenly, Sophia [[59|saw|see]] something [[60|in|介词：在……里]] the wood behind the school. She [[61|was|be]] very worried and [[62|got|get]] her mobile phone."
+                ] },
+                { name: "F", text: [
+                    "That evening, Sophia's hospital room [[63|was|be]] full [[64|of|介词：的]] people. They [[65|took|take]] photos [[66|of|介词：的]] Sophia and they [[67|interviewed|interview]] her [[68|for|介词：为了]] TV."
+                ] },
+                { name: "G", text: [
+                    "The next morning the doctor [[69|came|come]] and [[70|gave|give]] Sophia a newspaper. [[71|On|介词：在……上]] the first page there [[72|was|be]] a photo [[73|of|介词：的]] Sophia and [[74|in|介词：用]] big letters it [[75|said|say]], '10-year-old saves school!'",
+                    "Sophia [[76|looked|look]] [[77|at|介词：看]] the photo. She [[78|looked|look]] at her binoculars, and then she [[79|smiled|smile]]."
+                ] }
+            ];
+
+            var questions = [
+                { question: "1. Why did Leo fall down during the basketball game?", answer: "B", options: { A: "He was pushed by another player.", B: "He landed badly after scoring.", C: "The ball hit his head.", D: "His mother called him away." } },
+                { question: "2. What did the doctor find after taking the X-ray?", answer: "B", options: { A: "Leo's foot was completely fine.", B: "Leo had a small crack in his bone.", C: "Leo needed an operation on his leg.", D: "Leo could go home the next day." } },
+                { question: "3. How did Leo feel during his first two days in hospital?", answer: "C", options: { A: "Excited.", B: "Angry.", C: "Bored.", D: "Afraid." } },
+                { question: "4. What did Leo see from his window on the third day?", answer: "B", options: { A: "His friends playing basketball outside.", B: "A fire in a shop across the street.", C: "His sister buying a new camera.", D: "Firemen visiting another patient." } },
+                { question: "5. Which of the following is TRUE according to the story?", answer: "A", options: { A: "Leo called the fire station with his mobile phone.", B: "Leo stayed in hospital for only two days.", C: "Leo's photo was on the last page of the newspaper.", D: "The fire engines arrived after twenty minutes." } }
+            ];
+
+            function escapeHtml(value) {
+                return String(value).replace(/[&<>"']/g, function (character) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+                });
+            }
+
+            document.getElementById('vocabulary-list').innerHTML = vocabulary.map(function (item, index) {
+                return '<article class="vocabulary-card rounded-xl bg-white p-3 shadow-sm">' +
+                    '<div class="mb-1 text-xs font-bold text-gray-500">' + String(index + 1).padStart(2, '0') + '</div>' +
+                    '<h3><button type="button" class="phrase-play" lang="en" data-lesson-action="speak" data-word="' + escapeHtml(item.phrase) + '">' + escapeHtml(item.phrase) + '</button></h3>' +
+                    '<p class="mt-1 text-sm font-medium text-gray-700">' + escapeHtml(item.meaning) + '</p>' +
+                    '<p class="mt-2 text-sm text-gray-500" lang="en">' + escapeHtml(item.example) + '</p>' +
+                    (item.note ? '<p class="mt-2 text-xs text-amber-700">' + escapeHtml(item.note) + '</p>' : '') +
+                    '</article>';
+            }).join('');
+
+            function renderGaps(text) {
+                return escapeHtml(text).replace(/\[\[(\d+)\|([^|]+)\|([^\]]+)\]\]/g, function (_match, number, answer, cue) {
+                    var inputWidth = answer.length + 4;
+                    var cueId = 'gap-cue-' + number;
+                    var cueLang = cue.includes('：') ? 'zh-CN' : 'en';
+                    return '<span class="inline-gap"><sup class="gap-number" aria-hidden="true">' + number + '</sup>' +
+                        '<input class="gap-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" ' +
+                        'aria-label="Blank ' + number + '" aria-describedby="' + cueId + '" data-answer="' + escapeHtml(answer) + '" style="width:' + inputWidth + 'ch">' +
+                        '<span class="gap-cue" id="' + cueId + '" lang="' + cueLang + '">(' + escapeHtml(cue) + ')</span></span>';
+                });
+            }
+
+            document.getElementById('cloze-parts').innerHTML = clozeParts.map(function (part) {
+                var partId = 'part-' + part.name.toLowerCase();
+                var paragraphs = part.text.map(function (paragraph) {
+                    return '<p class="text-base leading-relaxed text-gray-800" lang="en">' + renderGaps(paragraph) + '</p>';
+                }).join('');
+                return '<article class="cloze-part" aria-labelledby="' + partId + '-heading">' +
+                    '<div class="mb-3 flex flex-wrap items-center justify-between gap-3">' +
+                    '<h3 id="' + partId + '-heading" class="text-xl font-bold text-green-900" lang="en">Part ' + part.name + '</h3>' +
+                    '<button type="button" class="answer-toggle" data-lesson-action="toggle-part-answers" aria-controls="' + partId + '-answers" aria-describedby="' + partId + '-heading" aria-expanded="false">显示答案</button>' +
+                    '</div><div id="' + partId + '-answers" class="space-y-3">' + paragraphs + '</div></article>';
+            }).join('');
+
+            document.getElementById('comprehension-questions').innerHTML = questions.map(function (item, index) {
+                var questionId = 'leo-question-' + (index + 1);
+                var options = Object.keys(item.options).map(function (letter) {
+                    return '<button type="button" class="choice-button" data-lesson-action="choose-answer" data-choice="' + letter + '" aria-pressed="false">' +
+                        '<span class="mr-2 font-bold">' + letter + '.</span>' + escapeHtml(item.options[letter]) + '</button>';
+                }).join('');
+                return '<article class="story-panel comprehension-question p-4" data-correct="' + item.answer + '" aria-labelledby="' + questionId + '">' +
+                    '<h3 id="' + questionId + '" class="mb-3 font-bold text-gray-800" lang="en">' + escapeHtml(item.question) + '</h3>' +
+                    '<div class="grid gap-2" lang="en">' + options + '</div><p class="question-feedback mt-2" aria-live="polite"></p></article>';
+            }).join('');
+
+            document.addEventListener('click', function (event) {
+                var button = event.target.closest('button[data-lesson-action]');
+                if (!button) return;
+
+                if (button.dataset.lessonAction === 'speak') {
+                    if (typeof window.speak === 'function') window.speak(button.dataset.word, button);
+                    return;
+                }
+
+                if (button.dataset.lessonAction === 'toggle-part-answers') {
+                    var part = button.closest('.cloze-part');
+                    var showAnswers = button.getAttribute('aria-expanded') !== 'true';
+                    part.querySelectorAll('.gap-input').forEach(function (input) {
+                        if (showAnswers) {
+                            input.dataset.previousValue = input.value;
+                            input.value = input.dataset.answer;
+                            input.readOnly = true;
+                            input.classList.add('answer-shown');
+                        } else {
+                            input.value = input.dataset.previousValue || '';
+                            input.readOnly = false;
+                            input.classList.remove('answer-shown');
+                            delete input.dataset.previousValue;
+                        }
+                    });
+                    button.textContent = showAnswers ? '隐藏答案' : '显示答案';
+                    button.setAttribute('aria-expanded', String(showAnswers));
+                    return;
+                }
+
+                if (button.dataset.lessonAction === 'choose-answer') {
+                    var question = button.closest('.comprehension-question');
+                    var isCorrect = button.dataset.choice === question.dataset.correct;
+                    question.querySelectorAll('.choice-button').forEach(function (choice) {
+                        choice.setAttribute('aria-pressed', String(choice === button));
+                        choice.classList.remove('choice-correct', 'choice-incorrect');
+                    });
+                    button.classList.add(isCorrect ? 'choice-correct' : 'choice-incorrect');
+                    question.querySelector('.question-feedback').textContent = isCorrect ? '答对了！' : '再想一想，试试别的选项。';
+                }
+            });
+        }());
+    </script>
+    <script src="../../js/common.js"></script>
+</body>
+</html>

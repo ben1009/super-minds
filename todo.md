@@ -10,6 +10,13 @@
 - [x] Added the lesson to the Unit 7 homepage group and shared SM3 dropdowns.
 - [x] Updated the README, TESTING guide, and AGENTS inventory, with regression checks for the worksheet answers, navigation, and checklist.
 
+### SM3 Unit 7 Sophia Saves the Day From PDF ✅
+
+- [x] Added a separate lesson page for the newer Unit 7-3 PDF, keeping the earlier In the Hospital lesson intact.
+- [x] Included all 51 vocabulary entries, the 79-gap story cloze, past simple reminders, and the Leo reading with five interactive questions.
+- [x] Added the lesson to the Unit 7 homepage group and shared SM3 dropdowns.
+- [x] Updated the course inventory and manual testing notes.
+
 ### Homepage Course and Unit Groups ✅
 
 - [x] Grouped lessons in expandable SM2 and SM3 course sections with unit headings and item counts.
