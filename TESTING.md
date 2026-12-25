@@ -75,7 +75,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Desktop navigation remains visible at desktop width and the mobile menu is hidden
 - [ ] SM3 dropdowns include both Unit 5 lessons on desktop and mobile
 - [ ] SM3 dropdowns include Unit 6 on desktop and mobile, and its links work from both SM2 and SM3 pages
-- [ ] SM3 dropdowns include both Unit 7 lessons on desktop and mobile
+- [ ] SM3 dropdowns include all three Unit 7 lessons on desktop and mobile
 - [ ] Long mobile menus scroll within the viewport so the final unit link remains reachable
 - [ ] SM3 Unit 2 lesson clicks do not open or close the mobile nav accidentally
 
@@ -86,7 +86,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Each unit heading appears above its lesson cards, and item counts match the cards
 - [ ] SM2 course cards link to `sm2/unit7/`, `sm2/unit8/`, `sm2/unit9/`, and `sm2/review/`
 - [ ] SM3 course cards link to `sm3/unit0/`, `sm3/unit1/`, `sm3/unit2/`, both Unit 3 lessons, `sm3/unit5/`, `sm3/unit6/`, and `sm3/unit7/`
-- [ ] SM3 homepage summary matches 13 cards, with both Unit 7 lessons grouped under Unit 7
+- [ ] SM3 homepage summary matches 14 cards, with all three Unit 7 lessons grouped under Unit 7
 - [ ] Opened course groups fit mobile and desktop viewports without horizontal scrolling
 - [ ] Baseball entry links to `sm2/baseball/`
 
@@ -229,7 +229,7 @@ Open http://localhost:8000 in the browser.
 - [ ] Baseball Unit 7 mobile navigation fits short screens and scrolls internally to reach Numbers
 - [ ] Numbers lesson cards, ordinal grid, and table scrolling remain usable when the Tailwind CDN fails
 
-The browser workflow checks the Numbers, In the Hospital, and Sophia links from 13 shared navigation contexts and both baseball Unit 7 menus. It also covers the Numbers answer controls and layout fallback, plus Sophia pronunciation, cloze answer toggles, and reading feedback. The focused Python checks verify the 14 source prompt-answer pairs in both directions and the ordered 79-item Sophia answer key.
+The browser workflow checks the Numbers, In the Hospital, Sophia, and What is a Fever? links from shared navigation contexts and both baseball Unit 7 menus. It also covers the Numbers answer controls and layout fallback, Sophia pronunciation, cloze answer toggles, and reading feedback, plus What is a Fever? pronunciation, answer reveals, and narrow-screen layout. The focused Python checks verify the 14 source prompt-answer pairs in both directions, the ordered 79-item Sophia answer key, and the What is a Fever? dialogue, vocabulary, and reading questions.
 
 #### Unit 7 In the Hospital
 
@@ -256,6 +256,13 @@ The browser workflow checks the Numbers, In the Hospital, and Sophia links from 
 - [ ] The mobile menu and cloze remain usable when the Tailwind CDN fails
 - [ ] All five Leo comprehension questions accept choices, show immediate feedback, and allow a new choice after an incorrect answer
 - [ ] The new lesson is listed under Unit 7 on the homepage and in desktop and mobile SM3 dropdowns
+
+#### Unit 7 What is a Fever?
+
+- [ ] `http://localhost:8000/sm3/unit7/what-is-a-fever.html` loads with the shared navigation
+- [ ] All 9 past-simple medical dialogue lines and 15 vocabulary entries appear in PDF order and play audio via `window.speak`
+- [ ] The “What is a Fever?” reading and all 6 open-ended questions preserve typed input while toggling “显示答案” / “隐藏答案” and `aria-expanded`
+- [ ] The lesson is listed under Unit 7 on the homepage and in desktop and mobile SM3 dropdowns, and fits 320 px viewports with or without Tailwind
 
 ## Regression Matrix
 

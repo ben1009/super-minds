@@ -2,6 +2,12 @@
 
 ## Recently Completed
 
+### SM3 Unit 7 What is a Fever? From PDF ✅
+
+- [x] Created `sm3/unit7/what-is-a-fever.html` from `Superminds 3 Unit 7-4.pdf`.
+- [x] Included all 9 past-simple dialogue lines, 15 fever vocabulary entries, language summary, and the “What is a Fever?” reading with 6 open-ended Q&A cards.
+- [x] Added the lesson to the Unit 7 homepage group, shared SM3 dropdowns, browser workflow checks, and documentation.
+
 ### SM3 Unit 7 In the Hospital Lesson From PDF ✅
 
 - [x] Created `sm3/unit7/in-the-hospital-vocabulary.html` from `Superminds 3 Unit 7-3.pdf`.

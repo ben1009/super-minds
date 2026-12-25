@@ -632,6 +632,8 @@ jobs:
         const hospitalUrl = 'http://localhost:8000/' + hospitalPath;
         const sophiaPath = 'sm3/unit7/sophia-saves-the-day.html';
         const sophiaUrl = 'http://localhost:8000/' + sophiaPath;
+        const feverPath = 'sm3/unit7/what-is-a-fever.html';
+        const feverUrl = 'http://localhost:8000/' + feverPath;
 
         async function expectHospitalLinks(page) {
           const links = page.locator('#site-nav a[href$="in-the-hospital-vocabulary.html"]');
@@ -645,6 +647,13 @@ jobs:
           await expect(links).toHaveCount(2);
           await expect(page.locator('#mobileMenu a[href$="sophia-saves-the-day.html"]')).toHaveCount(1);
           expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual([sophiaUrl, sophiaUrl]);
+        }
+
+        async function expectFeverLinks(page) {
+          const links = page.locator('#site-nav a[href$="what-is-a-fever.html"]');
+          await expect(links).toHaveCount(2);
+          await expect(page.locator('#mobileMenu a[href$="what-is-a-fever.html"]')).toHaveCount(1);
+          expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual([feverUrl, feverUrl]);
         }
 
         test.describe('SM3 Unit 6 Numbers', () => {
@@ -676,12 +685,14 @@ jobs:
             'sm3/unit6/comparatives-superlatives.html',
             hospitalPath,
             sophiaPath,
+            feverPath,
           ]) {
             test(`desktop and mobile dropdowns reach Numbers from ${source}`, async ({ page }) => {
               await page.setViewportSize({ width: 1280, height: 720 });
               await page.goto('http://localhost:8000/' + source);
               await expectHospitalLinks(page);
               await expectSophiaLinks(page);
+              await expectFeverLinks(page);
               const links = page.locator('#site-nav a[href$="numbers-and-gadgets.html"]');
               await expect(links).toHaveCount(2);
               for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
@@ -710,6 +721,7 @@ jobs:
               await page.goto('http://localhost:8000/' + source);
               await expectHospitalLinks(page);
               await expectSophiaLinks(page);
+              await expectFeverLinks(page);
               const links = page.locator('#site-nav a[href="' + href + '"]');
               await expect(links).toHaveCount(2);
               const trigger = page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' });
@@ -815,7 +827,7 @@ jobs:
             await page.goto('http://localhost:8000/');
             const group = page.locator('#sm3-course-list');
             await group.locator('summary').click();
-            await expect(group.locator('#sm3-unit-7-heading')).toContainText('2 项');
+            await expect(group.locator('#sm3-unit-7-heading')).toContainText('3 项');
             const card = group.locator(`a[href="${sophiaPath}"]`);
             await expect(card).toHaveCount(1);
             await card.click();
@@ -957,6 +969,115 @@ jobs:
                 expect(verbCueLines, `The interview cue fits at ${textSize} text size`).toBe(1);
                 expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
               }
+            });
+          }
+        });
+
+        test.describe('SM3 Unit 7 What is a Fever?', () => {
+          test('homepage card and desktop/mobile menus reach What is a Fever?', async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 720 });
+            await page.goto('http://localhost:8000/');
+            const group = page.locator('#sm3-course-list');
+            await group.locator('summary').click();
+            await expect(group.locator('#sm3-unit-7-heading')).toContainText('3 项');
+            const card = group.locator(`a[href="${feverPath}"]`);
+            await expect(card).toHaveCount(1);
+            await card.click();
+            await expect(page).toHaveURL(feverUrl);
+            await expect(page).toHaveTitle('Super Minds 3 Unit 7 · What is a Fever?');
+
+            await page.goto(sophiaUrl);
+            await expectFeverLinks(page);
+            const desktopLink = page.locator('#site-nav a[href$="what-is-a-fever.html"]').first();
+            await page.locator('#site-nav a[aria-haspopup="true"]').filter({ hasText: 'SM3' }).hover();
+            await desktopLink.click();
+            await expect(page).toHaveURL(feverUrl);
+
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(sophiaUrl);
+            const toggle = page.locator('#site-nav button[data-action="toggle-mobile-menu"]');
+            await toggle.click();
+            const mobileLink = page.locator('#mobileMenu a[href$="what-is-a-fever.html"]');
+            await expect(mobileLink).toBeVisible();
+            await mobileLink.click();
+            await expect(page).toHaveURL(feverUrl);
+          });
+
+          test('pronunciation and independent reading answers work', async ({ page }) => {
+            await page.setViewportSize({ width: 375, height: 667 });
+            await page.goto(feverUrl);
+            await expect(page.locator('#dialogue-list .dialogue-card')).toHaveCount(9);
+            await expect(page.locator('#vocabulary-list .vocabulary-card')).toHaveCount(15);
+            await expect(page.locator('#reading-questions .question-card')).toHaveCount(6);
+
+            await page.evaluate(() => {
+              window.playedUtterances = [];
+              Object.defineProperty(window, 'speechSynthesis', {
+                configurable: true,
+                value: {
+                  speak(utterance) {
+                    window.playedUtterances.push(utterance);
+                    utterance.dispatchEvent(new Event('start'));
+                  },
+                },
+              });
+            });
+            const phrase = page.locator('[data-lesson-action="speak"]').first();
+            const idleBackground = await phrase.evaluate(button => getComputedStyle(button).backgroundColor);
+            await phrase.click();
+            expect(await page.evaluate(() => window.playedUtterances.map(utterance => utterance.text))).toEqual(['When did you last feel ill?']);
+            await expect(phrase).toHaveClass(/speaking/);
+            await expect(phrase).not.toHaveCSS('background-color', idleBackground);
+            await page.evaluate(() => window.playedUtterances[0].dispatchEvent(new Event('end')));
+            await expect(phrase).not.toHaveClass(/speaking/);
+
+            const firstCard = page.locator('.question-card').first();
+            const secondCard = page.locator('.question-card').nth(1);
+            const firstInput = firstCard.locator('.question-input');
+            const firstToggle = firstCard.locator('.answer-toggle');
+            const firstAnswer = firstCard.locator('.answer-box');
+            const secondAnswer = secondCard.locator('.answer-box');
+
+            await firstInput.fill('about 37°C');
+            await expect(firstAnswer).toBeHidden();
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
+            await firstToggle.click();
+            await expect(firstAnswer).toBeVisible();
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'true');
+            await expect(firstToggle).toHaveText('隐藏答案');
+            await expect(secondAnswer).toBeHidden();
+            await firstToggle.press('Enter');
+            await expect(firstAnswer).toBeHidden();
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
+            await expect(firstToggle).toHaveText('显示答案');
+            await firstToggle.press('Space');
+            await expect(firstAnswer).toBeVisible();
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'true');
+            await firstToggle.click();
+            await expect(firstAnswer).toBeHidden();
+            await expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
+            await expect(firstToggle).toHaveText('显示答案');
+            await expect(firstInput).toHaveValue('about 37°C');
+          });
+
+          for (const tailwindAvailable of [true, false]) {
+            const styles = tailwindAvailable ? 'with Tailwind' : 'without Tailwind';
+            test(`lesson fits on a narrow screen ${styles}`, async ({ page }) => {
+              if (!tailwindAvailable) {
+                await page.route('https://cdn.tailwindcss.com', route => route.abort());
+              }
+              await page.setViewportSize({ width: 320, height: 568 });
+              await page.goto(feverUrl);
+              const menu = page.locator('#mobileMenu');
+              const toggle = page.locator('#site-nav button[aria-controls="mobileMenu"]');
+              await toggle.click();
+              await expect(menu).toBeVisible();
+              const lessonLink = menu.locator('a[href$="what-is-a-fever.html"]');
+              await lessonLink.scrollIntoViewIfNeeded();
+              await expect(lessonLink).toBeInViewport({ ratio: 1 });
+              await toggle.click();
+              await expect(menu).toBeHidden();
+              expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
             });
           }
         });
