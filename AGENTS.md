@@ -92,6 +92,7 @@ Super Minds 是一个面向儿童的互动式英语学习网站，涵盖 Super M
 | `sm3/unit6/numbers-and-gadgets.html` | SM3 Unit 6 数字词汇、Hindu-Arabic numbers、序数词与 Gadgets 作业，基于新增 PDF |
 | `sm3/unit7/in-the-hospital-vocabulary.html` | SM3 Unit 7 Lesson 3 In the Hospital 习惯用语、翻译与填空练习，基于新增 PDF |
 | `sm3/unit7/sophia-saves-the-day.html` | SM3 Unit 7 Sophia 故事词汇、79 题过去时完形填空与 Leo 阅读理解，基于新增 PDF |
+| `sm3/unit7/what-is-a-fever.html` | SM3 Unit 7 What is a Fever? 过去时对话、发烧词汇、要点总结与阅读问答，基于新增 PDF |
 
 ## Shared Architecture
 
@@ -287,6 +288,17 @@ Required content:
 - Past simple reminders for was / were, irregular verbs, verb forms after can and have to, and the listed fixed phrases.
 - The full “Leo Saves the Shop” reading and all five multiple-choice comprehension questions.
 - Answer controls that show model answers on the blanks and update “显示答案” / “隐藏答案” with `aria-expanded`.
+
+Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate. Pronunciation uses the shared `window.speak` helper.
+
+`sm3/unit7/what-is-a-fever.html` is based on `Superminds 3 Unit 7-4.pdf`.
+
+Required content:
+
+- All 9 past-simple medical dialogue sentences with Chinese translations, notes, and speech playback.
+- All 15 numbered fever vocabulary entries in PDF order, marking highlighted items and notes.
+- Language summary cards for past simple tense, temperature expressions, and health care phrases.
+- The full “What is a Fever?” reading passage and all 6 open-ended comprehension questions with student input fields and independent “显示答案” / “隐藏答案” controls.
 
 Lesson controls use `data-lesson-action`, keeping shared navigation's `data-action` separate. Pronunciation uses the shared `window.speak` helper.
 

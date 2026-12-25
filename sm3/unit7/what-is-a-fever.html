@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Minds 3 Unit 7: What is a Fever? past simple dialogue, fever vocabulary, language summary, and reading comprehension.">
+    <title>Super Minds 3 Unit 7 · What is a Fever?</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <script src="../../ga.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/baseball-theme.css">
+    <style>
+        /* Keep the shared compact menu usable when the utility stylesheet is unavailable. */
+        @layer fever-fallback {
+            body { margin: 0; }
+            #site-nav { position: sticky; top: 0; z-index: 50; color: #fff; background-color: #234d30; }
+            #site-nav > div { margin-inline: auto; padding-inline: 1rem; }
+            #site-nav > div > div:first-child {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 4rem;
+            }
+            #site-nav [class~="md:flex"], #mobileMenu.hidden { display: none; }
+            #site-nav button[aria-controls="mobileMenu"] {
+                padding: .5rem;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font-size: 1.25rem;
+                cursor: pointer;
+            }
+            #site-nav .fa-bars { font-family: sans-serif; font-style: normal; }
+            #site-nav .fa-bars::before { content: "☰"; }
+            #mobileMenu {
+                box-sizing: border-box;
+                max-height: calc(100dvh - 4.5rem);
+                padding-bottom: 1rem;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            #mobileMenu a { display: block; color: inherit; }
+            #mobileMenu a, #mobileMenu summary { padding: .45rem .5rem; }
+            #mobileMenu summary { cursor: pointer; }
+            #dialogue-list, #vocabulary-list, #reading-questions { display: grid; gap: .75rem; }
+            .vocabulary-card {
+                border-radius: .75rem;
+                background: #fff;
+                padding: .75rem;
+                box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+            }
+            .phrase-play {
+                border: 0;
+                background: transparent;
+                padding: 0;
+                cursor: pointer;
+            }
+        }
+        .story-panel { min-width: 0; overflow-wrap: anywhere; border: 2px solid #d1fae5; border-radius: 1.5rem; background: #fff; box-shadow: 0 12px 28px rgb(15 23 42 / 8%); }
+        .section-kicker { color: #475569; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .dialogue-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid #d1fae5; border-left: 5px solid #0ea5e9; border-radius: 1rem; background: #fff; padding: 1rem; box-shadow: 0 4px 12px rgb(15 23 42 / 5%); }
+        .dialogue-card:nth-child(even) { border-left-color: #16a34a; }
+        .vocabulary-card { min-width: 0; overflow-wrap: anywhere; border-left: 5px solid #16a34a; }
+        .vocabulary-card:nth-child(3n + 2) { border-left-color: #0ea5e9; }
+        .vocabulary-card:nth-child(3n) { border-left-color: #f59e0b; }
+        .vocabulary-card.vocab-highlight { background: #fefce8; }
+        .vocab-badge { display: inline-block; margin-left: .4rem; border-radius: 9999px; background: #fef08a; color: #854d0e; font-size: .72rem; font-weight: 700; padding: .1rem .45rem; vertical-align: middle; }
+        .phrase-play { color: #14532d; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-color: #86efac; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+        .phrase-play:hover { color: #15803d; }
+        .question-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid #d1fae5; border-radius: 1.1rem; background: #fff; padding: 1rem; }
+        .question-input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: .65rem;
+            padding: .55rem .75rem;
+            border: 1px solid #cbd5e1;
+            border-bottom: 2px solid #64748b;
+            border-radius: .6rem;
+            background: #f8fafc;
+            color: #1f2937;
+            font: inherit;
+            font-size: max(1em, 16px);
+        }
+        .question-input:focus-visible { outline: 2px solid #047857; outline-offset: 2px; }
+        .answer-toggle { border: 0; border-radius: 9999px; background: #dcfce7; color: #166534; font-weight: 700; padding: .45rem .85rem; transition: background-color .2s, transform .2s; cursor: pointer; }
+        .answer-toggle:hover { background: #bbf7d0; transform: translateY(-1px); }
+        .answer-toggle:focus-visible, .phrase-play:focus-visible { outline: 3px solid #047857; outline-offset: 3px; }
+        .answer-box { margin-top: .65rem; border-radius: .75rem; border: 1px solid #86efac; background: #f0fdf4; padding: .7rem .85rem; color: #14532d; }
+        @media (max-width: 640px) {
+            header, #main-content { padding-inline: min(1rem, 5vw); }
+            header .stitch-border { padding-inline: min(1.5rem, 6vw); overflow-wrap: anywhere; }
+            #main-content > section { padding-inline: min(1.25rem, 4vw); }
+            .dialogue-card, .question-card { padding: .85rem min(.85rem, 3vw); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <script>window.NAV_CONFIG = {pattern: 'B', active: 'sm3-unit7-fever', brandIcon: 'fa-hospital'};</script>
+    <nav id="site-nav"></nav>
+
+    <header class="relative overflow-hidden px-4 py-10">
+        <div class="mx-auto max-w-5xl text-center">
+            <div class="stitch-border rounded-3xl bg-white/95 p-6 shadow-2xl sm:p-8">
+                <div class="mb-3 flex justify-center gap-3 text-4xl" aria-hidden="true"><span>🌡️</span><span>🤒</span><span>🩺</span></div>
+                <p class="mb-2 text-lg font-bold text-green-700" lang="en">Super Minds 3 · Unit 7</p>
+                <h1 class="mb-3 text-4xl font-bold text-green-900 md:text-5xl" lang="en">What is a Fever?</h1>
+                <p class="text-xl text-gray-600">过去时对话 · 发烧词汇 · 阅读理解</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-6xl space-y-8 px-4 pb-16">
+        <div class="mx-auto max-w-4xl">
+            <div class="hint-bar">
+                <div class="mb-2 text-2xl" aria-hidden="true">🔊📖✍️</div>
+                <p class="text-sm md:text-base">点带下划线的英文句子或短语听发音。阅读理解可先自己输入回答，再点“显示答案”核对；点“隐藏答案”可收起参考答案并保留你的填写。</p>
+            </div>
+        </div>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="dialogue-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Past Simple Dialogue</p>
+                <h2 id="dialogue-heading" class="mt-1 text-3xl font-bold text-green-900">🩺 过去时问诊对话</h2>
+                <p class="mt-2 text-gray-600">按课本顺序复习 9 组问病史与体温对话。点英文听发音，对照中文译文和补充说明。</p>
+            </div>
+            <div id="dialogue-list" class="grid gap-3 md:grid-cols-2"></div>
+        </section>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="vocabulary-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Vocabulary &amp; Phrases</p>
+                <h2 id="vocabulary-heading" class="mt-1 text-3xl font-bold text-green-900">🌡️ 词汇与短语部分</h2>
+                <p class="mt-2 text-gray-600">按 PDF 顺序复习 15 个核心词汇与短语（黄色底纹为重点标出词条）。点英文听发音。</p>
+            </div>
+            <div id="vocabulary-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+
+        <section class="story-panel p-5 sm:p-7" aria-labelledby="summary-heading">
+            <p class="section-kicker" lang="en">Language Summary</p>
+            <h2 id="summary-heading" class="mb-5 mt-1 text-3xl font-bold text-green-900">💡 语言学习要点总结</h2>
+            <div class="grid gap-4 md:grid-cols-3">
+                <article class="rounded-xl bg-green-50 p-4">
+                    <h3 class="font-bold text-green-900">时态重点</h3>
+                    <p class="mt-2 text-gray-700">上半段对话使用一般过去时（<strong lang="en">did</strong>, <strong lang="en">felt</strong>, <strong lang="en">was</strong>, <strong lang="en">had</strong>）询问既往病史或症状。</p>
+                </article>
+                <article class="rounded-xl bg-sky-50 p-4">
+                    <h3 class="font-bold text-sky-900">体温表达</h3>
+                    <p class="mt-2 text-gray-700"><strong lang="en">37 degrees Celsius</strong>（37°C）是正常体温（<span lang="en">normal body temperature</span>）；<strong lang="en">39 degrees Celsius</strong>（39°C）属于高烧（<span lang="en">high fever / high temperature</span>）。</p>
+                </article>
+                <article class="rounded-xl bg-amber-50 p-4">
+                    <h3 class="font-bold text-amber-900">健康护理表达</h3>
+                    <p class="mt-2 text-gray-700">多休息（<strong lang="en">get plenty of rest</strong>）、防脱水（<strong lang="en">avoid being dehydrated</strong>）、注意保暖（<strong lang="en">wear pyjamas / use a blanket</strong>）。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="leather-card rounded-2xl p-5 sm:p-7" aria-labelledby="reading-heading">
+            <div class="mb-5 text-center">
+                <p class="section-kicker" lang="en">Reading Comprehension</p>
+                <h2 id="reading-heading" class="mt-1 text-3xl font-bold text-green-900" lang="en">📖 What is a Fever?</h2>
+                <p class="mt-2 text-gray-600">阅读短文并回答下面的 6 个问题，再点“显示答案”对照参考回答。</p>
+            </div>
+            <article class="story-panel mx-auto max-w-4xl space-y-4 p-5 text-lg leading-relaxed text-gray-700" lang="en">
+                <p>Our body likes to be at about 37°C. At this temperature, we feel good and happy. But sometimes a virus gets into our body. It makes us sick. Our body wants to fight the virus, so it gets hotter. Viruses do not like high heat, so this helps our body win.</p>
+                <p>A small fever starts at about 38°C. When you have a fever, you may feel tired and want to sleep. A fever above 41°C is very dangerous. You must see a doctor right away.</p>
+                <p>A fever is also a warning. It tells us that something is wrong. Then we know what to do. We should drink a lot of water and stay in bed. We can take some medicine too. When we get better, our body will go back to 37°C again.</p>
+            </article>
+            <div id="reading-questions" class="mx-auto mt-5 grid max-w-4xl gap-4 md:grid-cols-2"></div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var dialogue = [
+                {
+                    english: "When did you last feel ill?",
+                    chinese: "你上次感到不舒服是什么时候？",
+                    note: "也可译为“你上次生病是什么时候？”"
+                },
+                {
+                    english: "I felt ill last week!",
+                    chinese: "我上周感到不舒服！",
+                    note: ""
+                },
+                {
+                    english: "What was the matter?",
+                    chinese: "怎么了？",
+                    note: "固定句型：What's the matter? 的过去式"
+                },
+                {
+                    english: "I had a headache.",
+                    chinese: "我头疼。",
+                    note: "have a headache 头疼"
+                },
+                {
+                    english: "Did you feel hot?",
+                    chinese: "你觉得发热吗？",
+                    note: "“你觉得身上烫/发烧吗？”"
+                },
+                {
+                    english: "Yes, I felt hot!",
+                    chinese: "是的，我觉得发热！",
+                    note: ""
+                },
+                {
+                    english: "Did you have a high temperature?",
+                    chinese: "你发高烧了吗？",
+                    note: "high temperature 高烧；fever 发烧"
+                },
+                {
+                    english: "Yes, it was 39 degrees celsius.",
+                    chinese: "是的，体温有 39 摄氏度。",
+                    note: "注意 Celsius 首字母通常大写"
+                },
+                {
+                    english: "I had 37 degrees celsius. -ok",
+                    speakText: "I had 37 degrees celsius.",
+                    chinese: "我当时是 37 摄氏度。",
+                    note: "-ok 表示 37℃是正常体温（不发烧）"
+                }
+            ];
+
+            var vocabulary = [
+                { phrase: "fever.", speakText: "fever", meaning: "发烧。" },
+                { phrase: "temperature", meaning: "温度" },
+                { phrase: "body temperature", meaning: "体温" },
+                { phrase: "perfect.", speakText: "perfect", meaning: "完美的 / 太好了。", highlight: true },
+                { phrase: "makes us feel good.", meaning: "（这）让我们感觉很好。" },
+                { phrase: "A virus makes us sick.", meaning: "病毒会让我们生病。" },
+                { phrase: "dangerous.", speakText: "dangerous", meaning: "危险的。" },
+                { phrase: "something wrong.", meaning: "出问题了 / （身体）不对劲。", note: "常用搭配：There is something wrong with...（……出了毛病）" },
+                { phrase: "helps us get better.", meaning: "有助于我们康复。" },
+                { phrase: "get plenty of rest.", meaning: "多休息 / 充分休息。", highlight: true },
+                { phrase: "body fights germs,", speakText: "body fights germs", meaning: "身体在对抗病菌，", highlight: true, note: "完整表达：Our body fights germs.（fight against germs 对抗病菌）" },
+                { phrase: "dehydrated.", speakText: "dehydrated", meaning: "脱水的。", highlight: true, note: "常用搭配：get/be dehydrated（脱水）" },
+                { phrase: "not enough", meaning: "不够（如：not enough sleep 睡眠不足）", highlight: true },
+                { phrase: "wear pyjamas.", meaning: "穿上睡衣。", highlight: true, note: "注意拼写：pyjamas 为英式拼写，美式为 pajamas" },
+                { phrase: "use a blanket.", meaning: "盖上毯子 / 使用毛毯。" }
+            ];
+
+            var readingQuestions = [
+                {
+                    question: "What temperature does our body like to be at?",
+                    answer: "Our body likes to be at about 37°C.",
+                    answerZh: "我们的身体喜欢保持在大约 37°C。"
+                },
+                {
+                    question: "1. What gets into our body and makes us sick?",
+                    answer: "A virus gets into our body and makes us sick.",
+                    answerZh: "病毒进入我们的身体并让我们生病。"
+                },
+                {
+                    question: "2. Why does our body get hotter when we are sick?",
+                    answer: "Because our body wants to fight the virus, and viruses do not like high heat.",
+                    answerZh: "因为我们的身体想要对抗病毒，而病毒不喜欢高温。"
+                },
+                {
+                    question: "3. When does a small fever start?",
+                    answer: "A small fever starts at about 38°C.",
+                    answerZh: "低烧从大约 38°C 开始。"
+                },
+                {
+                    question: "4. How do you feel when you have a fever?",
+                    answer: "You may feel tired and want to sleep.",
+                    answerZh: "你可能会觉得累并且想睡觉。"
+                },
+                {
+                    question: "5. What temperature is very dangerous?",
+                    answer: "A fever above 41°C is very dangerous.",
+                    answerZh: "41°C 以上的高烧非常危险。"
+                }
+            ];
+
+            function escapeHtml(value) {
+                return String(value).replace(/[&<>"']/g, function (character) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+                });
+            }
+
+            document.getElementById('dialogue-list').innerHTML = dialogue.map(function (item, index) {
+                var spoken = item.speakText || item.english;
+                return '<article class="dialogue-card">' +
+                    '<div class="mb-1 text-xs font-bold text-gray-500">' + String(index + 1).padStart(2, '0') + '</div>' +
+                    '<h3><button type="button" class="phrase-play" lang="en" data-lesson-action="speak" data-word="' + escapeHtml(spoken) + '">' + escapeHtml(item.english) + '</button></h3>' +
+                    '<p class="mt-2 text-base font-medium text-gray-700">' + escapeHtml(item.chinese) + '</p>' +
+                    (item.note ? '<p class="mt-2 text-xs text-amber-700">' + escapeHtml(item.note) + '</p>' : '') +
+                    '</article>';
+            }).join('');
+
+            document.getElementById('vocabulary-list').innerHTML = vocabulary.map(function (item, index) {
+                var spoken = item.speakText || item.phrase;
+                var cardClass = 'vocabulary-card rounded-xl bg-white p-3 shadow-sm' + (item.highlight ? ' vocab-highlight' : '');
+                return '<article class="' + cardClass + '">' +
+                    '<div class="mb-1 text-xs font-bold text-gray-500">' + String(index + 1).padStart(2, '0') +
+                    (item.highlight ? '<span class="vocab-badge">重点</span>' : '') + '</div>' +
+                    '<h3><button type="button" class="phrase-play" lang="en" data-lesson-action="speak" data-word="' + escapeHtml(spoken) + '">' + escapeHtml(item.phrase) + '</button></h3>' +
+                    '<p class="mt-1 text-sm font-medium text-gray-700">' + escapeHtml(item.meaning) + '</p>' +
+                    (item.note ? '<p class="mt-2 text-xs text-amber-700">' + escapeHtml(item.note) + '</p>' : '') +
+                    '</article>';
+            }).join('');
+
+            document.getElementById('reading-questions').innerHTML = readingQuestions.map(function (item, index) {
+                var number = index + 1;
+                var questionId = 'fever-question-' + number;
+                var answerId = 'fever-answer-' + number;
+                return '<article class="question-card" aria-labelledby="' + questionId + '">' +
+                    '<h3 id="' + questionId + '" class="font-bold text-gray-800" lang="en">' + escapeHtml(item.question) + '</h3>' +
+                    '<input id="fever-input-' + number + '" class="question-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-labelledby="' + questionId + '" placeholder="写下你的回答 / Type your answer">' +
+                    '<div class="mt-3 flex flex-wrap items-center gap-2">' +
+                    '<button type="button" class="answer-toggle" data-lesson-action="toggle-answer" aria-controls="' + answerId + '" aria-describedby="' + questionId + '" aria-expanded="false">显示答案</button>' +
+                    '</div>' +
+                    '<div id="' + answerId + '" class="answer-box" hidden>' +
+                    '<p class="font-bold" lang="en">' + escapeHtml(item.answer) + '</p>' +
+                    '<p class="mt-1 text-sm text-green-800">' + escapeHtml(item.answerZh) + '</p>' +
+                    '</div>' +
+                    '</article>';
+            }).join('');
+
+            document.addEventListener('click', function (event) {
+                var button = event.target.closest('button[data-lesson-action]');
+                if (!button) return;
+
+                if (button.dataset.lessonAction === 'speak') {
+                    if (typeof window.speak === 'function') window.speak(button.dataset.word, button);
+                    return;
+                }
+
+                if (button.dataset.lessonAction === 'toggle-answer') {
+                    var answerBox = document.getElementById(button.getAttribute('aria-controls'));
+                    if (!answerBox) return;
+                    var showAnswer = button.getAttribute('aria-expanded') !== 'true';
+                    answerBox.hidden = !showAnswer;
+                    button.textContent = showAnswer ? '隐藏答案' : '显示答案';
+                    button.setAttribute('aria-expanded', String(showAnswer));
+                }
+            });
+        }());
+    </script>
+    <script src="../../js/common.js"></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ SM3_U6_COMPARATIVES = ROOT / 'sm3' / 'unit6' / 'comparatives-superlatives.html'
 SM3_U6_NUMBERS = ROOT / 'sm3' / 'unit6' / 'numbers-and-gadgets.html'
 SM3_U7_HOSPITAL = ROOT / 'sm3' / 'unit7' / 'in-the-hospital-vocabulary.html'
 SM3_U7_SOPHIA = ROOT / 'sm3' / 'unit7' / 'sophia-saves-the-day.html'
+SM3_U7_FEVER = ROOT / 'sm3' / 'unit7' / 'what-is-a-fever.html'
 SM3_U5_TRAP = ROOT / 'sm3' / 'unit5' / 'the-trap-vocabulary.html'
 
 # SM2 sample pages for cross-ref checks
@@ -131,6 +132,7 @@ class TestFolderStructure(unittest.TestCase):
         self.assertTrue(SM3_U6_NUMBERS.exists())
         self.assertTrue(SM3_U7_HOSPITAL.exists())
         self.assertTrue(SM3_U7_SOPHIA.exists())
+        self.assertTrue(SM3_U7_FEVER.exists())
 
 
 # ============================================================
@@ -1116,6 +1118,67 @@ class TestSM3Unit7SophiaStory(unittest.TestCase):
         self.assertIn('sm3/unit7/sophia-saves-the-day.html', read(INDEX_HTML))
 
 
+class TestSM3Unit7Fever(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read(SM3_U7_FEVER)
+
+    def test_dialogue_and_vocabulary_order(self):
+        dialogue_lines = re.findall(r'english: "([^"]+)"', self.html)
+        self.assertEqual(dialogue_lines, [
+            'When did you last feel ill?',
+            'I felt ill last week!',
+            'What was the matter?',
+            'I had a headache.',
+            'Did you feel hot?',
+            'Yes, I felt hot!',
+            'Did you have a high temperature?',
+            'Yes, it was 39 degrees celsius.',
+            'I had 37 degrees celsius. -ok',
+        ])
+        phrases = re.findall(r'\{ phrase: "([^"]+)"', self.html)
+        self.assertEqual(phrases, [
+            'fever.',
+            'temperature',
+            'body temperature',
+            'perfect.',
+            'makes us feel good.',
+            'A virus makes us sick.',
+            'dangerous.',
+            'something wrong.',
+            'helps us get better.',
+            'get plenty of rest.',
+            'body fights germs,',
+            'dehydrated.',
+            'not enough',
+            'wear pyjamas.',
+            'use a blanket.',
+        ])
+        self.assertIn('What is a Fever?', self.html)
+        self.assertIn('时态重点', self.html)
+        self.assertIn('体温表达', self.html)
+        self.assertIn('健康护理表达', self.html)
+        self.assertIn('aria-expanded="false">显示答案</button>', self.html)
+        self.assertIn("showAnswer ? '隐藏答案' : '显示答案'", self.html)
+        self.assertNotIn('data-action=', self.html)
+
+    def test_reading_and_navigation_entries(self):
+        self.assertIn('Our body likes to be at about 37°C.', self.html)
+        questions = re.findall(r'question:\s*"([^"]+)"', self.html)
+        self.assertEqual(questions, [
+            'What temperature does our body like to be at?',
+            '1. What gets into our body and makes us sick?',
+            '2. Why does our body get hotter when we are sick?',
+            '3. When does a small fever start?',
+            '4. How do you feel when you have a fever?',
+            '5. What temperature is very dangerous?',
+        ])
+        common = read(COMMON_JS)
+        self.assertIn("key: 'sm3-unit7-fever'", common)
+        self.assertIn("path: 'unit7/what-is-a-fever.html'", common)
+        self.assertIn('sm3/unit7/what-is-a-fever.html', read(INDEX_HTML))
+
+
 class TestSM3Unit1Cloze(unittest.TestCase):
     """Test the inline cloze passage section."""
 
@@ -1294,7 +1357,7 @@ class TestAssetPathsDepth(unittest.TestCase):
         """SM3 pages are at depth 2, use ../../ for root."""
         for p in [SM3_U0, SM3_U1, SM3_U1_STORY, SM3_U2, SM3_U2_BREAKFAST,
                   SM3_U3_ROUTINES, SM3_U3_WATER, SM3_U5_PAST, SM3_U5_TRAP,
-                  SM3_U6_COMPARATIVES, SM3_U6_NUMBERS, SM3_U7_HOSPITAL, SM3_U7_SOPHIA]:
+                  SM3_U6_COMPARATIVES, SM3_U6_NUMBERS, SM3_U7_HOSPITAL, SM3_U7_SOPHIA, SM3_U7_FEVER]:
             html = read(p)
             with self.subTest(file=p.name):
                 self.assertIn('../../favicon.svg', html)
@@ -1428,6 +1491,7 @@ class TestIndexPage(unittest.TestCase):
                 ('sm3-unit-7-heading', (
                     'sm3/unit7/in-the-hospital-vocabulary.html',
                     'sm3/unit7/sophia-saves-the-day.html',
+                    'sm3/unit7/what-is-a-fever.html',
                 )),
             )),
         )

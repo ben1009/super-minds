@@ -138,6 +138,10 @@ The baseball Unit 8 page is generated from `sm2/unit8/gerunds-ball-sports.html` 
     - The 79-gap Sophia story cloze with answers revealed on the blanks
     - Past simple reminders and the five-question “Leo Saves the Shop” reading
 
+14. **Unit 7 - What is a Fever?:** `sm3/unit7/what-is-a-fever.html`
+    - All 9 past-simple medical dialogue lines, 15 fever vocabulary entries, and language summary from `Superminds 3 Unit 7-4.pdf`
+    - The “What is a Fever?” reading passage with 6 open-ended questions and independent model-answer reveals
+
 ## Access
 
 Open the published site here:

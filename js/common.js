@@ -383,7 +383,8 @@ const SM3_NAV_PAGES = [
     { key: 'sm3-unit6-comparatives', path: 'unit6/comparatives-superlatives.html', label: '📏 Unit 6 Comparatives', compactLabel: '📏 SM3 Unit 6 Comparatives' },
     { key: 'sm3-unit6-numbers', path: 'unit6/numbers-and-gadgets.html', label: '🔢 Unit 6 Numbers', compactLabel: '🔢 SM3 Unit 6 Numbers' },
     { key: 'sm3-unit7-hospital', path: 'unit7/in-the-hospital-vocabulary.html', label: '🏥 Unit 7 In the Hospital', compactLabel: '🏥 SM3 Unit 7 In the Hospital' },
-    { key: 'sm3-unit7-sophia', path: 'unit7/sophia-saves-the-day.html', label: '⚽ Unit 7 Sophia Story', compactLabel: '⚽ SM3 Unit 7 Sophia Story' }
+    { key: 'sm3-unit7-sophia', path: 'unit7/sophia-saves-the-day.html', label: '⚽ Unit 7 Sophia Story', compactLabel: '⚽ SM3 Unit 7 Sophia Story' },
+    { key: 'sm3-unit7-fever', path: 'unit7/what-is-a-fever.html', label: '🌡️ Unit 7 What is a Fever?', compactLabel: '🌡️ SM3 Unit 7 What is a Fever?' }
 ];
 
 function buildSm3Menu(relativePrefix) {
