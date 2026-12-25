@@ -36,7 +36,9 @@
             #site-nav .fa-bars { font-family: sans-serif; font-style: normal; }
             #site-nav .fa-bars::before { content: "☰"; }
             #mobileMenu {
-                max-height: calc(100dvh - 4rem);
+                box-sizing: border-box;
+                max-height: calc(100dvh - 4.5rem);
+                padding-bottom: 1rem;
                 overflow-y: auto;
                 overscroll-behavior: contain;
             }
